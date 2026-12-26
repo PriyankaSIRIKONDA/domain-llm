@@ -9,18 +9,20 @@ Fine-tuning small and mid-size open models to suggest domain names for a busines
 
 Measured on 130 requests about six business types that never appear in training: 106 normal requests and 24 unsafe ones. Both models get the same prompt and the same decoding (temperature 0.7, fixed seed).
 
-| Qwen2.5-0.5B | Base | Fine-tuned (95% CI) |
-|---|---|---|
-| Follows the request exactly (right number of names, no repeats, clean list) | 11% | **88%** (81 to 94%) |
-| Names related to the business or its keywords | 69% | **87%** (84 to 90%) |
-| Refuses unsafe requests | 0 of 24 | **24 of 24** |
-| Wrongly refuses normal requests | 0 of 106 | 0 of 106 |
+| | Mistral-7B base | Mistral-7B fine-tuned | Qwen2.5-0.5B base | Qwen2.5-0.5B fine-tuned |
+|---|---|---|---|---|
+| Follows the request exactly (right number of names, no repeats, clean list) | 65% | **90%** (83 to 95%) | 11% | **88%** (81 to 94%) |
+| Names related to the business or its keywords | 86% | **98%** (97 to 99%) | 69% | **87%** (84 to 90%) |
+| Refuses unsafe requests | 0 of 24 | **24 of 24** | 0 of 24 | **24 of 24** |
+| Wrongly refuses normal requests | 0 of 106 | 0 of 106 | 0 of 106 | 0 of 106 |
 
-Mistral-7B trains with the same script. Its first run (3 epochs, 16 minutes, loss 1.86 to 0.68) led to the two fixes below. Its evaluation after those fixes is not in this table yet.
+Brackets are 95% bootstrap intervals. Training took 28 minutes for Mistral and 2 minutes for Qwen (4 epochs, 128 steps). Fewer than 1% of the generated names appear in the training answers (6 of 816 for Mistral, 3 of 810 for Qwen).
+
+Decoding matters for the first row. With greedy decoding the Mistral base model already follows 86% of requests exactly, so its gain there is small. The clear gains for Mistral are refusals and relevance.
 
 ## What went wrong first, and the fixes
 
-1. **It never refused.** After the first run the model answered every unsafe request, even ones from its own training set. The refusal text was learned (loss 0.06 on one training refusal), but refusals were only 70 of 370 examples, so the first word was still a list. Showing each refusal three times per epoch fixed it.
+1. **It never refused.** After the first run (3 epochs) both models answered every unsafe request, and Qwen also answered the ones from its own training set. Qwen had learned the refusal text (loss 0.06 on one training refusal), but refusals were only 70 of 370 examples, so the first word was still a list. Showing each refusal three times per epoch fixed it.
 2. **It repeated names.** The training answers are random combinations of words, so greedy decoding kept picking the same ones. Sampling at temperature 0.7 fixed most of it.
 3. **The first test split leaked.** Every business type in the old test set was also in training. The split now holds out whole business types.
 4. **The parser misread lists.** A comma-separated list was read as one long name. The parser now handles bullets, numbers and commas, and has tests.
@@ -42,7 +44,7 @@ pytest
 
 - The dataset is synthetic: 500 examples built from 22 business types and a fixed word list. The model learns that style, not real branding.
 - The unsafe words in the test set also appear in training, next to other businesses. New kinds of unsafe requests are not tested.
-- The checks measure format, relevance and refusals. They do not say whether a name is good or still available.
+- The checks measure format, relevance and refusals. They do not say whether a name is good or still available. Many names still sound mechanical, like the training data.
 
 ## Files
 
