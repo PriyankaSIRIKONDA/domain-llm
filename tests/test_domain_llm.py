@@ -29,6 +29,7 @@ def test_split_never_shares_a_business():
     "- cafehub.com\n- cafelab.io\n- cafepro.ai",
     "1. cafehub.com\n2. cafelab.io\n3. cafepro.ai",
     "cafehub.com, cafelab.io, cafepro.ai,",
+    "- -cafehub.com\n- -cafelab.io\n- -cafepro.ai",
     "Here you go: CafeHub.com, cafelab.io and cafepro.ai.",
 ])
 def test_parser_reads_every_list_style(text):
