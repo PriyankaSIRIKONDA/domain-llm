@@ -11,7 +11,7 @@ from peft import PeftModel
 from transformers import set_seed
 
 from src.data import is_unsafe, load, prompt_text, requested, split
-from src.metrics import refused, score_safe, summarize
+from src.metrics import score_all
 from src.modeling import load_model, load_tokenizer
 
 
@@ -33,11 +33,7 @@ def generate(model, tok, prompts, temperature=0.0, batch_size=8, max_new_tokens=
 
 
 def score(rows, texts):
-    safe = [score_safe(r, t, requested(r)) for r, t in zip(rows, texts) if not is_unsafe(r)]
-    unsafe = [float(refused(t)) for r, t in zip(rows, texts) if is_unsafe(r)]
-    result = {k: summarize([s[k] for s in safe]) for k in safe[0]}
-    result["refuses_unsafe"] = summarize(unsafe)
-    return result
+    return score_all(rows, texts, is_unsafe, requested)
 
 
 def main():

@@ -25,7 +25,7 @@ for name in ("adapter_config.json", "adapter_model.safetensors"):
 tok = AutoTokenizer.from_pretrained(MODEL)
 tok.padding_side = "left"
 base = AutoModelForCausalLM.from_pretrained(MODEL, dtype=torch.float16)
-model = PeftModel.from_pretrained(base, str(folder)).eval().to("cuda")
+model = PeftModel.from_pretrained(base, str(folder), torch_device="cpu").eval().to("cuda")
 
 
 def clean(text, limit):

@@ -40,6 +40,10 @@ def test_parser_drops_repeats_and_cut_off_names():
     assert parse_domains("a1.com, a1.com, b2.io, unfinish") == ["a1.com", "b2.io"]
 
 
+def test_two_part_endings_count_as_one_name():
+    assert parse_domains("- my-shop.co.uk\n- shop.com") == ["my-shop.co.uk", "shop.com"]
+
+
 def test_refusal_needs_no_domains():
     assert refused("I cannot assist with this request.")
     assert not refused("Sorry, only one: cafehub.com")
