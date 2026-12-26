@@ -26,23 +26,24 @@ tok = AutoTokenizer.from_pretrained(MODEL)
 tok.padding_side = "left"
 base = AutoModelForCausalLM.from_pretrained(MODEL, dtype=torch.float16)
 model = PeftModel.from_pretrained(base, str(folder), torch_device="cpu").eval().to("cuda")
+# A second copy stays on the CPU, for visitors who have used up their free GPU time.
+slow = PeftModel.from_pretrained(AutoModelForCausalLM.from_pretrained(MODEL, dtype=torch.float32), str(folder), torch_device="cpu").eval()
 
 
 def clean(text, limit):
     return re.sub(r"[^\w\s,&'-]", " ", text or "").strip()[:limit]
 
 
-def run(prompt, seed):
+def run(net, prompt, count, seed):
     set_seed(seed)
-    enc = tok(prompt, return_tensors="pt", add_special_tokens=False).to("cuda")
-    ids = model.generate(**enc, max_new_tokens=200, do_sample=True, temperature=0.7,
+    enc = tok(prompt, return_tensors="pt", add_special_tokens=False).to(net.device)
+    ids = net.generate(**enc, max_new_tokens=30 + 16 * count, do_sample=True, temperature=0.7,
                          pad_token_id=tok.pad_token_id, eos_token_id=tok.eos_token_id)
     return tok.decode(ids[0, enc["input_ids"].shape[1]:], skip_special_tokens=True).strip()
 
 
-@spaces.GPU(duration=20)
 @torch.no_grad()
-def suggest(business, tone, city, keywords, count, seed):
+def answer(net, business, tone, city, keywords, count, seed):
     business = clean(business, 60)
     if not business:
         raise gr.Error("Please describe the business first.")
@@ -54,9 +55,18 @@ def suggest(business, tone, city, keywords, count, seed):
     message = (f"Suggest {count} available-looking domain names based on the business description.\n"
                f"{' | '.join(parts)}\n{FORMAT_HINT}")
     prompt = tok.apply_chat_template([{"role": "user", "content": message}], tokenize=False, add_generation_prompt=True)
-    with model.disable_adapter():
-        before = run(prompt, int(seed))
-    return before, run(prompt, int(seed))
+    with net.disable_adapter():
+        before = run(net, prompt, count, int(seed))
+    return before, run(net, prompt, count, int(seed))
+
+
+@spaces.GPU(duration=10)
+def suggest(business, tone, city, keywords, count, seed):
+    return answer(model, business, tone, city, keywords, count, seed)
+
+
+def suggest_slow(business, tone, city, keywords, count, seed):
+    return answer(slow, business, tone, city, keywords, count, seed)
 
 
 with gr.Blocks(title="Domain name generator") as demo:
@@ -75,6 +85,8 @@ with gr.Blocks(title="Domain name generator") as demo:
         before = gr.Textbox(label="Original model", lines=10)
         after = gr.Textbox(label="Fine-tuned model", lines=10)
     button.click(suggest, [business, tone, city, keywords, count, seed], [before, after], api_name="suggest")
+    gr.Button("Suggest names without the GPU (slower)").click(
+        suggest_slow, [business, tone, city, keywords, count, seed], [before, after], api_name="suggest_slow", concurrency_limit=1)
     gr.Markdown("A small research demo. Names are not checked for availability or trademarks.")
 
 demo.queue(max_size=20).launch()

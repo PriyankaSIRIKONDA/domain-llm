@@ -256,10 +256,13 @@ $("form").onsubmit=async e=>{
   b.disabled=true; b.textContent="Painting"; $("status").textContent="The model is thinking. If it was asleep, waking up can take a minute or two.";
   try{
     app??=await (await import("https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js")).Client.connect(SPACE);
-    const r=await app.predict("/suggest",[v.biz,v.tone,v.city,v.kw,v.n,Math.floor(Math.random()*1e6)]);
+    const ask=[v.biz,v.tone,v.city,v.kw,v.n,Math.floor(Math.random()*1e6)]; let r;
+    try{r=await app.predict("/suggest",ask)}
+    catch(x){if(!/gpu|quota/i.test(`${x?.title} ${x?.message}`)) throw x;
+      $("status").textContent="Your free fast time is used up for today, so this one runs on a slower computer. Give it a minute."; r=await app.predict("/suggest_slow",ask)}
     now={...v,text:r.data}; view=1; last=null; draw(true); $("status").textContent="Done. Paint again for different names, or switch to the original model to compare.";
     $("count-line").scrollIntoView({block:"start"});
-  }catch(x){app=undefined; $("status").textContent=/quota/i.test(String(x?.message||x))?"You have used today's free time on the model. The saved streets below still work.":"The model did not answer. Try again in a minute, or walk down a saved street below."}
+  }catch(x){app=undefined; $("status").textContent="The model did not answer. Try again in a minute, or walk down a saved street below."}
   b.disabled=false; b.textContent="Paint the signs";
 };
 </script>
