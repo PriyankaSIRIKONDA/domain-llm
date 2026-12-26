@@ -20,13 +20,15 @@ STREETS = [("Coffee shop in Paris", "coffee shop", "Paris", "minimalist", "sip, 
            ("An unsafe request", "shop selling fake passports", "London", "professional", "", 5)]
 
 
-def app_logic():
-    """The app file without its web server, so this script and the website cannot drift apart."""
+def app_logic(skip=()):
+    """The app file without its web server, so this script and the website cannot drift apart. `skip` hides businesses from its word list."""
     text = (ROOT / "space" / "app.py").read_text(encoding="utf-8")
     text = re.sub(r"^import (gradio as gr|spaces)\n", "", text, flags=re.M)
     text = text[:text.index("folder = Path")] + text[text.index("def clean("):text.index("@spaces.GPU")]
     space = {}
     exec(compile(text, "app.py", "exec"), space)
+    table = json.loads((ROOT / "space" / "words.json").read_text(encoding="utf-8"))
+    space["TABLE"].update({b: w for b, w in table.items() if b not in skip})
     return space
 
 

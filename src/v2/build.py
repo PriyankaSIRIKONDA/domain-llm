@@ -136,6 +136,8 @@ def main():
         path = ROOT / "data" / f"local_{name}.jsonl"
         path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
         print(name, len(rows))
+    table = {b: {lang: [w for w, _ in words] for lang, words in langs.items()} for b, langs in WORDS.items()}
+    (ROOT / "space" / "words.json").write_text(json.dumps(table), encoding="utf-8")  # the checked words the live app uses
 
 
 if __name__ == "__main__":
