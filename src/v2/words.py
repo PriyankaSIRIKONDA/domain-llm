@@ -5,7 +5,7 @@ LANGS = ["en", "fr", "de", "es", "it", "nl", "pt"]
 
 # business | en | fr | de | es | it | nl | pt
 _BUSINESS = """
-coffee shop|coffee brew roast bean|cafe:m moka:m tasse:f torref:m|kaffee bohne tasse roesterei|cafe:m taza:f grano:m tueste:m|caffe:m tazza:f chicco:m moka:f|koffie boon kopje branderij|cafe:m xicara:f grao:m torra:f
+coffee shop|coffee brew roast bean|cafe:m moka:m tasse:f arome:m|kaffee bohne tasse roesterei|cafe:m taza:f grano:m tueste:m|caffe:m tazza:f chicco:m moka:f|koffie boon kopje branderij|cafe:m xicara:f grao:m torra:f
 bakery|bakery bread crumb loaf|boulangerie:f pain:m mie:f fournil:m|backstube brot kruste baecker|panaderia:f pan:m miga:f horno:m|forno:m pane:m briciola:f panificio:m|bakkerij brood korst oven|padaria:f pao:m forno:m migalha:f
 pastry shop|pastry cake sugar whisk|patisserie:f gateau:m sucre:m douceur:f|konditorei torte zucker kuchen|pasteleria:f tarta:f azucar:m dulce:m|pasticceria:f torta:f zucchero:m dolce:m|banketbakker taart suiker gebak|confeitaria:f bolo:m acucar:m doce:m
 flower shop|flower bloom petal bouquet|fleur:f petale:m bouquet:m fleuriste:m|blume bluete strauss blatt|flor:f petalo:m ramo:m floristeria:f|fiore:m petalo:m mazzo:m fioraio:m|bloem bloesem boeket blad|flor:f petala:f ramo:m florista:f

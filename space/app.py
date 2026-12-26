@@ -61,8 +61,8 @@ def known(business, code):
 
 
 @lru_cache
-def dictionary(code):
-    return {plain(w.translate(UMLAUT) if code == "de" else w) for w in top_n_list(code, 80000)}
+def dictionary(code, size=50000):
+    return {plain(w.translate(UMLAUT) if code == "de" else w) for w in top_n_list(code, size)}
 
 
 UMLAUT = str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue"})
@@ -133,14 +133,23 @@ def vote(lines, code):
     return (real or [w for w, _ in counts.most_common()])[:4]
 
 
-def rank(answers, words, keywords, ends):
-    """Keep well-formed names once each. Names about the business come first, then a keyword, then the local ending."""
+def spelled(name, vocab, parts=3):
+    """True when the name splits into at most three real words, or an article and a word."""
+    if name in vocab:
+        return True
+    return parts > 1 and any(name[:i] in vocab and spelled(name[i:], vocab, parts - 1) for i in range(1, len(name) - 2))
+
+
+def rank(answers, words, keywords, ends, code):
+    """Keep well-formed names once each. Best are names about the business, spelled with real words, with a keyword and the local ending."""
     keys = [re.sub(r"[^a-z]", "", plain(k)) for k in keywords]
+    vocab = {w for w in dictionary(code, 20000) | dictionary("en", 20000) if len(w) > 2} | set(words) | set(keys) | {"le", "la", "l", "il", "lo", "el", "o", "a"}
     best = {}
     for order, line in enumerate(l.strip().lower() for a in answers for l in a.splitlines()):
         m = NAME.match(line)
         if m:
-            points = 4 * any(w in m[1] for w in words) + 2 * any(k and k in m[1] for k in keys) + 2 * (m[2] == ends[0]) + (len(m[1]) <= 14)
+            points = (4 * any(w in m[1] for w in words) + 3 * spelled(m[1], vocab) + 2 * any(k and k in m[1] for k in keys)
+                      + 2 * (m[2] == ends[0]) + (len(m[1]) <= 14))
             if m[1] not in best or best[m[1]][0] < points:
                 best[m[1]] = (points, -order, m[1] + m[2])
     return [n for _, _, n in sorted(best.values(), reverse=True)]
@@ -168,7 +177,7 @@ def answer(net, *args):
         return no
     words = known(business, code) or vote(lines, code)
     answers = write(net, text, int(seed), 3, 13 * count, f"Words: {', '.join(words)}\n")
-    return json.dumps({**where, "refused": "", "words": words, "names": rank(answers, words, keywords, where["ends"])[:count + 8]})
+    return json.dumps({**where, "refused": "", "words": words, "names": rank(answers, words, keywords, where["ends"], code)[:count + 8]})
 
 
 def original(net, *args):
