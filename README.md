@@ -1,6 +1,6 @@
 # Domain name generator: LLM fine-tuning
 
-**[Try the live demo](https://priyankasirikonda.github.io/domain-llm/)**
+**[Try the live demo](https://priyankasirikonda-domain-name-generator.hf.space/)**
 
 Fine-tuning small and mid-size open models to suggest domain names for a business, in the exact number and format asked for, and to refuse unsafe requests. Everything runs on a free Colab T4 GPU.
 
