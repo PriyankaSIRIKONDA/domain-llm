@@ -61,7 +61,7 @@ def suggest(business, tone, city, keywords, count, seed):
 
 with gr.Blocks(title="Domain name generator") as demo:
     gr.Markdown("# Domain name generator\nThe same request, answered by the original Qwen2.5-0.5B and by my fine-tuned "
-                "version. [Code and results](https://github.com/PriyankaSIRIKONDA/domain-llm)")
+                "version. [See it as a street of shops](https://priyankasirikonda-shopfront.static.hf.space/index.html) or [read the code](https://github.com/PriyankaSIRIKONDA/domain-llm).")
     with gr.Row():
         business = gr.Textbox(label="Business", value="flower shop", max_length=60)
         keywords = gr.Textbox(label="Keywords (optional)", value="local, green", max_length=60)
