@@ -28,7 +28,8 @@ def app_logic(skip=()):
     space = {}
     exec(compile(text, "app.py", "exec"), space)
     table = json.loads((ROOT / "space" / "words.json").read_text(encoding="utf-8"))
-    space["TABLE"].update({b: w for b, w in table.items() if b not in skip})
+    space["TABLE"].update({b: w for b, w in table["business"].items() if b not in skip})
+    space["TRANSLATED"].update(table["keywords"])
     return space
 
 

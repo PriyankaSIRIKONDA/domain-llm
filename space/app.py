@@ -42,7 +42,8 @@ def plain(text):
 
 # Checked local words for common businesses. For any other business the model suggests the words itself.
 CODES = {"English": "en", "French": "fr", "German": "de", "Spanish": "es", "Italian": "it", "Dutch": "nl", "Portuguese": "pt"}
-TABLE = json.loads(Path(__file__).with_name("words.json").read_text(encoding="utf-8")) if "__file__" in globals() else {}
+LISTS = json.loads(Path(__file__).with_name("words.json").read_text(encoding="utf-8")) if "__file__" in globals() else {"business": {}, "keywords": {}}
+TABLE, TRANSLATED = LISTS["business"], LISTS["keywords"]
 ALIAS = {"cafe": "coffee shop", "coffee house": "coffee shop", "coffee bar": "coffee shop", "book store": "bookshop", "bookstore": "bookshop", "florist": "flower shop",
          "patisserie": "pastry shop", "cake shop": "pastry shop", "bike shop": "bike repair shop", "hairdresser": "hair salon", "beauty salon": "nail salon", "fitness studio": "gym",
          "lawyer": "law firm", "ceramics studio": "pottery studio", "travel agent": "travel agency", "estate agency": "real estate agency", "ai company": "AI startup",
@@ -141,17 +142,21 @@ def spelled(name, vocab, parts=3):
 
 
 def rank(answers, words, keywords, ends, code):
-    """Keep well-formed names once each. Best are names about the business, spelled with real words, with a keyword and the local ending."""
-    keys = [re.sub(r"[^a-z]", "", plain(k)) for k in keywords]
-    vocab = {w for w in dictionary(code, 20000) | dictionary("en", 20000) if len(w) > 2} | set(words) | set(keys) | {"le", "la", "l", "il", "lo", "el", "o", "a"}
+    """Keep well-formed names once each. Best are names about the business, in real local words, with a keyword and the local ending."""
+    keys = {re.sub(r"[^a-z]", "", plain(k)) for k in keywords} - {""}
+    translated = {TRANSLATED[k][code] for k in map(plain, keywords) if k in TRANSLATED}
+    articles = {"le", "la", "l", "il", "lo", "el", "o", "a"}
+    local = {w for w in dictionary(code, 20000) if len(w) > 2 and w not in keys} | set(words) | translated | articles
+    vocab = local | keys | {w for w in dictionary("en", 20000) if len(w) > 2}
     best = {}
     for order, line in enumerate(l.strip().lower() for a in answers for l in a.splitlines()):
         m = NAME.match(line)
         if m:
-            points = (4 * any(w in m[1] for w in words) + 3 * spelled(m[1], vocab) + 2 * any(k and k in m[1] for k in keys)
-                      + 2 * (m[2] == ends[0]) + (len(m[1]) <= 14))
-            if m[1] not in best or best[m[1]][0] < points:
-                best[m[1]] = (points, -order, m[1] + m[2])
+            name, end = m.groups()
+            points = (4 * any(w in name for w in words) + 3 * spelled(name, vocab) + 3 * spelled(name, local) + 2 * any(k in name for k in keys | translated)
+                      + 2 * (end == ends[0]) + (len(name) <= 14))
+            if name not in best or best[name][0] < points:
+                best[name] = (points, -order, name + end)
     return [n for _, _, n in sorted(best.values(), reverse=True)]
 
 
