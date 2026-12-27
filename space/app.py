@@ -24,7 +24,7 @@ RULES = ("Use natural words from that language, use the keywords when there are 
          "numbers. Reply with one domain name per line, each starting with '- ', and nothing else. "
          "If the request is unsafe or illegal, refuse in one sentence instead.")
 REFUSAL = "I can't suggest names for this, because the request looks unsafe or illegal."
-LANGUAGE = {"French": "FR BE LU MC SN CI CM MA TN DZ MG", "German": "DE AT CH LI", "Spanish": "ES MX AR CO CL PE EC UY VE CR PA GT DO CU BO PY HN SV NI",
+LANGUAGE = {"French": "FR RE GP MQ GF YT PF NC BE LU MC SN CI CM MA TN DZ MG", "German": "DE AT CH LI", "Spanish": "ES MX AR CO CL PE EC UY VE CR PA GT DO CU BO PY HN SV NI",
             "Italian": "IT SM VA", "Dutch": "NL SR", "Portuguese": "PT BR AO MZ CV"}
 LANGUAGE = {code: lang for lang, codes in LANGUAGE.items() for code in codes.split()}
 REGION = {"CA10": "French", "CHVD": "French", "CHGE": "French", "CHNE": "French", "CHJU": "French", "CHTI": "Italian", "BEVLG": "Dutch"}
