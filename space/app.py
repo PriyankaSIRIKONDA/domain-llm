@@ -286,7 +286,7 @@ def rank(answers, words, forms, ends, code):
     best = {}
     for order, line in enumerate(l.strip().lower() for a in answers for l in a.splitlines()):
         m = NAME.match(line)
-        if m:
+        if m and re.fullmatch(r"(\.(co|com|org|net))?\.[a-z]{2,10}", m[2]):  # no made-up endings such as .hyderabad.in
             name, end = m.groups()
             points = (12 * bool(uses(name, forms)) + 4 * any(w in name for w in words) + 3 * spelled(name, vocab) + 3 * spelled(name, local)
                       + 2 * (end == ends[0]) + (len(name) <= 14))

@@ -249,7 +249,7 @@ async function draw(open){
   st.replaceChildren(...pick.map((f,i)=>shop(f,i,v.tone,words)));
   if(!open) st.querySelectorAll(".shutter").forEach(x=>x.remove());
   line.textContent=`${pick.length} names in ${res.language}, ${free===pick.length?"all look free":free+" look free"}`; if(res.words?.length) small.append(el("br"),`Built from ${res.words.map(w=>res.spelling?.[w]||w).join(", ")}`);
-  const meant=Object.entries(res.forms||{}).filter(([f,t])=>f!==t.toLowerCase()).map(([f,t])=>`${t} is ${res.spelling?.[f]||f}`);
+  const meant=Object.entries(res.forms||{}).filter(([f,t])=>![f,res.spelling?.[f]].includes(t.toLowerCase())).map(([f,t])=>`${t} is ${res.spelling?.[f]||f}`);
   if(meant.length) small.append(el("br"),`Your words in ${res.language}: ${meant.join(", ")}`); line.append(small); fit();
 }
 addEventListener("resize",fit); document.fonts.ready.then(fit); document.fonts.addEventListener?.("loadingdone",fit);
@@ -257,7 +257,7 @@ addEventListener("resize",fit); document.fonts.ready.then(fit); document.fonts.a
 // rarer words close to the visitor's, each with a real check of how many names look free
 async function odds(word,res){
   const names=res.words.filter(b=>b!==word).slice(0,3).flatMap(b=>[word+b,b+word]).map(n=>n+res.ends[0]);
-  const free=await Promise.all(names.map(isFree)); return free.includes(null)?null:{free:free.filter(Boolean).length,of:names.length};
+  const free=await Promise.all(names.map(isFree)); const known=free.filter(f=>f!==null); return known.length<4?null:{free:known.filter(Boolean).length,of:known.length};
 }
 const chance=o=>o?`${o.free} of ${o.of} names look free`:"not checked";
 async function rarer(){
