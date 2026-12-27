@@ -333,7 +333,7 @@ def answer(net, *args):
     names = finish(net, ids, cache, beginnings(words, forms, tone, code, int(seed)), int(seed))
     spelling = {w: accents(code).get(w, w) for w in [*words, *forms]}
     checked = {ascii_word(t[code], code): t[code] for t in [*TRANSLATED.values(), *CONCEPTS.values()]}
-    spelling.update({f: checked[f] for f in forms if checked.get(f, f) != f})
+    spelling.update({f: checked[f] for f in forms if not checked.get(f, f).isascii()})
     guessed = [f for f, typed in forms.items() if f != ascii_word(typed, code) and f not in checked]  # translated by the model
     return json.dumps({**where, "refused": "", "words": words, "forms": forms, "spelling": spelling, "guessed": guessed,
                        "names": rank(names, words, forms, where["ends"], code)[:count + 8]})
