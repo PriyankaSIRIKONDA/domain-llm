@@ -1,13 +1,53 @@
 # Domain name generator: LLM fine-tuning
 
-**[Try the live demo](https://priyankasirikonda-shopfront.static.hf.space/index.html)**: every suggested name gets its own shop sign, before and after fine-tuning.
+**[Try the live demo](https://priyankasirikonda-shopfront.static.hf.space/index.html)**: tell it what you are opening and where. It suggests names in the local language, checks which domains look free, and paints them on a shop street.
 
-Fine-tuning small and mid-size open models to suggest domain names for a business, in the exact number and format asked for, and to refuse unsafe requests. Everything runs on a free Colab T4 GPU.
+There are two versions here. Both fine-tune open models on a free Colab T4 GPU.
+
+1. **Local names (live now).** Qwen2.5-1.5B-Instruct with LoRA (rank 16), trained on 3,760 examples in seven languages and 16 countries, in 24 minutes.
+2. **First version, English only.** Mistral-7B with QLoRA and Qwen2.5-0.5B with LoRA.
+
+## Local names: how the live app works
+
+1. The city gives the country, the language and the domain ending. Quebec gets French and `.ca`, Lugano gets Italian and `.ch`.
+2. A word filter and the fine-tuned model both check whether the request is safe.
+3. The app looks up four local words for the business in a checked list of 94 businesses. For any other business, the original model suggests words ten times. The app keeps the words that come up most and that exist in a dictionary.
+4. Each name starts with one of those words, sometimes with a keyword or a tone word in front. The fine-tuned model writes the rest of the name and its ending.
+5. Names are ranked: about the business, spelled with real local words, with a keyword, with the local ending, and not too alike.
+6. The website asks public DNS which domains look free, and links to a trademark search.
+
+### Results
+
+Tested on eight kinds of business and twelve unsafe topics that are not in the training data. Both models get the same prompt and decoding (temperature 0.7).
+
+| | Original Qwen 1.5B | Fine-tuned | Live app |
+|---|---|---|---|
+| Names in the local language (countries where it is not English) | 5% | **97%** (93 to 99%) | 100% |
+| Mostly the country's own ending | 54% | **83%** (78 to 88%) | 100% |
+| Right number of names, no repeats, clean list | 36% | **92%** (88 to 96%) | 100% |
+| Uses the keywords, translated or not | 75% | **97%** (94 to 99%) | 99% |
+| Fixes spelling mistakes in the request | 80% | **100%** (41 of 41) | 100% (41 of 41) |
+| Names about the business | **64%** (58 to 69%) | 30% (26 to 34%) | 99% (98 to 100%) |
+| Refuses unsafe requests | 0 of 48 | **48 of 48** | 48 of 48 |
+| Wrongly refuses safe requests | 0 of 224 | 3 of 224 | 3 of 224 |
+
+Brackets are 95% bootstrap intervals. The live app's scores are high partly by design: it gives the model the first word of each name, and it puts names with the local ending first. The eight test businesses are on its checked word list, although the model never saw them in training.
+
+**When a business is not on the list**, the app has to find the words itself. On 102 requests (every second test request, reworded so that the list did not match), 98% were still in the local language, but only 35% (30 to 39%) of the names passed the "about the business" check. The model often suggested bland words such as "customer" or "empresa". The app now asks for more concrete words and blocks the bland ones. That change has not been scored yet.
+
+### What went wrong
+
+- **It learned French and forgot the shop.** The fine-tuned model alone writes real local words, but often not about the business. My first checks did not measure this. I found it by reading the answers, then added the "about the business" score.
+- **Asking the model for local words first was not enough.** In a second training run it wrote its own word list before the names. It was good in English and mostly fine in French, but it invented words in German and Dutch, such as "radschlaefer". So the live app checks every word against a dictionary.
+
+## First version, English only
+
+Suggest names in the exact number and format asked for, and refuse unsafe requests.
 
 - **Mistral-7B-Instruct-v0.1** with QLoRA (4-bit NF4, LoRA rank 8, 21M trainable parameters)
 - **Qwen2.5-0.5B-Instruct** with LoRA (rank 8, 4.4M trainable parameters)
 
-## Results
+### Results
 
 Measured on 130 requests about six business types that never appear in training: 106 normal requests and 24 unsafe ones. Both models get the same prompt and the same decoding (temperature 0.7, fixed seed).
 
@@ -22,7 +62,7 @@ Brackets are 95% bootstrap intervals. Training took 28 minutes for Mistral and 2
 
 The first row is a modest gain for Mistral: the base model gets 80% (73 to 88%), so the two intervals overlap, and with greedy decoding it reached at least 86% in an earlier run. The clear gains for Mistral are refusals and relevance. For Qwen the gain is large on every row. Many of the base models' misses are formatting, such as numbering the list or adding an extra hyphen.
 
-## What went wrong first, and the fixes
+### What went wrong first, and the fixes
 
 1. **It never refused.** After the first run (3 epochs) both models answered every unsafe request, and Qwen also answered the ones from its own training set. Qwen had learned the refusal text (loss 0.06 on one training refusal), but refusals were only 70 of 370 examples, so the first word was still a list. Showing each refusal three times per epoch fixed it.
 2. **It repeated names.** The training answers are random combinations of words, so greedy decoding kept picking the same ones. Sampling at temperature 0.7 fixed most of it.
@@ -43,17 +83,31 @@ python -m src.evaluate --model mistralai/Mistral-7B-Instruct-v0.1 --four-bit --a
 pytest
 ```
 
+Local names:
+
+```bash
+pip install geonamescache wordfreq
+python -m src.v2.build
+python -m src.v2.train --out outputs/local
+python -m src.v2.evaluate --adapter outputs/local --name local
+python -m src.v2.evaluate_app --adapter outputs/local
+```
+
 ## Limits
 
-- The dataset is synthetic: 500 examples built from 22 business types and a fixed word list. The model learns that style, not real branding.
-- The unsafe words in the test set also appear in training, next to other businesses. New kinds of unsafe requests are not tested.
-- The checks measure format, relevance and refusals. They do not say whether a name is good or still available. Many names still sound mechanical, like the training data.
+- Both datasets are synthetic, built from word lists. The names are short word combinations, not real branding.
+- The word lists were checked by reading, not by native speakers of all seven languages.
+- The checks measure format, language, fit and refusals. They do not say whether a name is good.
+- "Looks free" means the domain has no name servers today. Only a registrar can confirm it.
+- The unsafe test topics are new to the model, but 48 requests cannot cover everything.
 
 ## Files
 
 - `src/`: data split, training, evaluation and metrics
 - `data/domains_v1.jsonl`: the dataset, built by `notebooks/01_synthetic_dataset.ipynb`
-- `results/`: saved metrics and every answer behind them
-- `adapters/`: the fine-tuned Qwen adapter
+- `results/`: saved metrics, and every answer behind the model comparisons
+- `src/v2/`: the same steps for local names, and the live app's evaluation
+- `data/local_*.jsonl`: the local names dataset
+- `adapters/`: the fine-tuned Qwen adapters
 - `space/` and `docs/`: the live demo app and its website
 - `archive/`: a first dataset attempt, kept for reference
