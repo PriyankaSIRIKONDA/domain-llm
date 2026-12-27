@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Shopfront: see your business name on the street</title>
-<meta name="description" content="Describe your business and a small AI model suggests domain names, each painted on its own shopfront. Compare the model before and after fine-tuning.">
+<meta name="description" content="Describe your business and get domain names in the local language, each painted on its own shopfront and checked to see if it looks free.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M3 6h26v8H3z' fill='%23205c46'/><path d='M3 14h6.5v5a3.25 3.25 0 0 1-6.5 0zM16 14h6.5v5a3.25 3.25 0 0 1-6.5 0z' fill='%23e2483d'/><path d='M9.500 14H16v5a3.250 3.250 0 0 1-6.500 0zM22.500 14H29v5a3.250 3.250 0 0 1-6.500 0z' fill='%23fff'/><path d='M5 22h22v7H5z' fill='%23205c46'/></svg>">
 <style>
 @font-face{font-family:"Familjen Grotesk";src:url(familjen.woff2) format("woff2");font-weight:400 700;font-display:swap}
@@ -45,13 +45,10 @@ button{font:inherit;cursor:pointer}
 .over{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 28px;margin-top:52px}
 .count{font-size:clamp(22px,2.4vw,30px);font-weight:700;letter-spacing:-.02em;line-height:1.15}
 .count small{display:block;font-size:17px;font-weight:400;letter-spacing:0;color:var(--soft);margin-top:4px;line-height:1.4}
-.switch{display:flex;background:var(--paint);border-radius:8px;padding:4px}
-.switch button{border:0;background:none;color:var(--ink);padding:10px 16px;border-radius:6px;font-weight:500}
-.switch button[aria-pressed=true]{background:var(--ink);color:#fff}
 
 /* the street */
 .street{list-style:none;margin:26px auto 0;padding:0 20px;max-width:1280px;display:grid;grid-template-columns:repeat(var(--cols,5),minmax(0,1fr));align-items:end}
-.pave{background:linear-gradient(var(--kerb) 0 12px,#dfe3e4 12px) bottom/100% 104px no-repeat}
+.pave{background:linear-gradient(var(--kerb) 0 12px,#dfe3e4 12px) bottom/100% 128px no-repeat}
 .shop{display:flex;flex-direction:column;min-width:0;position:relative}
 .wall{height:var(--h);background:var(--wall);display:flex;justify-content:space-evenly;align-items:center;border-top:9px solid color-mix(in srgb,var(--wall) 72%,#000)}
 .wall i{width:19%;height:min(58px,56%);background:linear-gradient(135deg,#eef7fb 0 45%,#b9d3df 45%);border:4px solid var(--paint);border-bottom-width:7px}
@@ -65,12 +62,10 @@ button{font:inherit;cursor:pointer}
 .door::after{content:"";position:absolute;right:10%;top:66%;width:7px;height:7px;border-radius:50%;background:var(--yellow)}
 .blade{position:absolute;z-index:3;right:7px;top:calc(var(--h) + 104px);background:var(--paint);color:var(--ink);border:3px solid var(--ink);border-radius:50%;min-width:50px;height:50px;display:grid;place-items:center;font-weight:700;font-size:15px;padding:0 5px}
 .shutter{position:absolute;z-index:4;inset:0;background:repeating-linear-gradient(#b7bec3 0 9px,#949da4 9px 11px);transform-origin:top;display:grid;place-items:center;font-weight:700;color:var(--ink)}
-.shutter b{background:var(--yellow);padding:4px 12px}
-.addr{background:linear-gradient(var(--kerb) 0 12px,#dfe3e4 12px);padding:22px 8px 14px;min-height:104px;font-size:16px;line-height:1.3;text-align:center;overflow-wrap:anywhere}
+.addr{background:linear-gradient(var(--kerb) 0 12px,#dfe3e4 12px);padding:22px 8px 14px;min-height:128px;font-size:16px;line-height:1.3;text-align:center;overflow-wrap:anywhere}
 .addr strong{display:block;font-weight:500}
-.addr a{display:inline-block;padding:5px 0;color:var(--blue)}
-.plot .hoard{height:150px;background:repeating-linear-gradient(90deg,#d8b98a 0 26px,#c6a474 26px 28px);border-top:7px solid #a98654;display:grid;place-items:center}
-.plot .hoard span{background:var(--paint);padding:6px 12px;font-size:16px;text-align:center;line-height:1.25}
+.addr a{display:inline-block;padding:4px 5px;color:var(--blue)}
+.free{display:block;font-weight:700;color:var(--green)}.taken{display:block;color:#8e241c}.checking{display:block;color:var(--soft)}
 .road{height:46px;background:repeating-linear-gradient(90deg,#fff 0 46px,#0000 46px 92px) 0 50%/92px 4px repeat-x var(--road)}
 .refused{grid-column:1/-1}
 .shop.refused .fascia{font-family:inherit;font-weight:700;font-size:clamp(22px,3vw,34px);white-space:normal}
@@ -78,15 +73,14 @@ button{font:inherit;cursor:pointer}
 .refused .shutter p{background:var(--paint);padding:16px 20px;font-weight:500;max-width:34em;text-align:center}
 .open .shutter{animation:roll .6s cubic-bezier(.5,0,.2,1) calc(var(--i)*90ms) both}
 @keyframes roll{to{transform:scaleY(0)}}
-.raw{background:var(--paint);padding:16px 18px;margin-top:20px;border-left:6px solid var(--yellow);max-width:70ch;white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px}
+.was{margin-top:20px}.plainbtn{background:#fff;border:2px solid var(--ink);color:var(--ink);border-radius:6px;padding:11px 18px;font-weight:500}.plainbtn:hover{background:var(--ink);color:#fff}
+.raw{background:var(--paint);padding:16px 18px;margin:0;border-left:6px solid var(--yellow);max-width:70ch;white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px}
 
 /* below the road */
 .below{background:var(--paint);padding:64px 0 72px}
 .examples{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
 .examples button{background:#fff;border:2px solid var(--ink);color:var(--ink);border-radius:6px;padding:9px 14px;font-weight:500}
 .examples button:hover{background:var(--ink);color:#fff}
-.examples label{display:flex;gap:8px;align-items:center}
-.examples select{font:inherit;padding:9px 10px;border:2px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink)}
 .sec{margin-top:80px}
 .sec>p{margin-top:12px;color:var(--soft)}
 .scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px 64px;margin-top:32px}
@@ -106,7 +100,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:20px}
 footer :focus-visible{outline-color:var(--yellow)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:1000px){.street{grid-template-columns:repeat(min(var(--cols,5),3),minmax(0,1fr))}}
-@media(max-width:620px){body{font-size:17px}.street{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 8px}.wall{--h:52px!important}.shop{--h:52px!important}.fascia{height:70px}.front{height:150px}.glass{font-size:42px}.blade{min-width:42px;height:42px;font-size:13px}.switch{width:100%}.switch button{flex:1;padding:10px 6px}.top nav a:nth-child(2){display:none}.below{padding-top:48px}.primary{width:100%}.sec{margin-top:60px}}
+@media(max-width:620px){body{font-size:17px}.street{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 8px}.wall{--h:52px!important}.shop{--h:52px!important}.fascia{height:70px}.front{height:150px}.glass{font-size:42px}.blade{min-width:42px;height:42px;font-size:13px}.top nav a:nth-child(2){display:none}.below{padding-top:48px}.primary{width:100%}.sec{margin-top:60px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.open .shutter{animation-duration:1ms;animation-delay:0ms}}
 </style>
 </head>
@@ -115,43 +109,52 @@ footer :focus-visible{outline-color:var(--yellow)}
 <main>
 <div class="wrap">
 <h1>See your business name on the street</h1>
-<p class="lead">Tell it what you're opening. A small AI model I fine-tuned suggests domain names and hangs each one over its own shop.</p>
+<p class="lead">Tell it what you're opening and where. A small AI model I fine-tuned suggests names in the local language, then checks which domains look free.</p>
 <form class="ask" id="form">
-I'm opening a <label><span class="vh">Business</span><input id="biz" maxlength="60" required value="flower shop" size="12"></label> in <label><span class="vh">City</span><input id="city" maxlength="30" required value="Berlin" size="8"></label>. It should feel <label><span class="vh">Tone</span><select id="tone"><option>playful<option>professional<option>minimalist<option>luxury<option>innovative<option>eco-conscious</select></label> and use words like <label><span class="vh">Keywords, optional</span><input id="kw" maxlength="60" value="local, green" placeholder="any" size="12"></label>. Show me <label><span class="vh">Number of names</span><select id="count"><option>5<option>8<option>10</select></label> names.
-<div class="go"><button class="primary" id="go">Paint the signs</button><span class="status" id="status" role="status">Free to use. An answer takes about 5 to 30 seconds, longer if the model was asleep.</span></div>
+I'm opening a <label><span class="vh">Business</span><input id="biz" maxlength="60" required value="coffee shop" size="12"></label> in <label><span class="vh">City</span><input id="city" maxlength="40" required value="Paris" size="8"></label>. It should feel <label><span class="vh">Tone</span><select id="tone"><option>playful<option>professional<option selected>minimalist<option>luxury<option>innovative<option>eco-conscious</select></label> and use words like <label><span class="vh">Keywords, optional</span><input id="kw" maxlength="60" value="sip, heaven" placeholder="any" size="12"></label>. Show me <label><span class="vh">Number of names</span><select id="count"><option>5<option>8<option>10</select></label> names.
+<div class="go"><button class="primary" id="go">Paint the signs</button><span class="status" id="status" role="status">Free to use. An answer takes about 5 to 15 seconds, longer if the model was asleep.</span></div>
 </form>
 <div class="over">
   <p class="count" id="count-line" aria-live="polite"></p>
-  <div class="switch" role="group" aria-label="Which model"><button type="button" data-v="1" aria-pressed="true">Fine-tuned model</button><button type="button" data-v="0" aria-pressed="false">Original model</button></div>
 </div>
 </div>
 <div class="pave"><ul class="street" id="street"></ul></div>
 <div class="road" aria-hidden="true"></div>
 <div class="below"><div class="wrap">
-<div id="rawbox"></div>
-<h2>Walk down a street from the test</h2>
-<p style="margin-top:12px;color:var(--soft)">These are saved answers, so they load at once. The models never saw these kinds of business in training.</p>
-<div class="examples" id="examples"><label>Model <select id="which"><option value="q">Qwen 0.5B</option><option value="m">Mistral 7B</option></select></label></div>
+<section>
+<h2>Try another street</h2>
+<div class="examples" id="examples"></div>
+</section>
+
+<section class="sec">
+<h2>Before the training</h2>
+<p>This is the original model's answer to the same request, exactly as it wrote it.</p>
+<div class="was" id="was"><button type="button" class="plainbtn" id="ask-original">Ask the original model</button></div>
+</section>
 
 <section class="sec" id="scores">
 <h2>What the training changed</h2>
-<p>Both models answered the same 130 test requests before and after fine-tuning: 106 normal ones and 24 unsafe ones.</p>
+<p>The original and the fine-tuned model answered the same requests: 200 normal ones for eight kinds of business that were not in the training, and 48 unsafe ones on new topics.</p>
 <div class="scores" id="bars"></div>
-<p style="margin-top:26px">Mistral was already good at following requests, so its gain there is modest. Neither fine-tuned model refused a normal request by mistake.</p>
+<p style="margin-top:26px"><!--app-->The model wrongly refused 3 of 224 safe requests. On its own it also wrote fewer names about the business than the original did (30% against 64%), so the site now gives it the first word of each name.<!--/app--></p>
 </section>
 
 <section class="sec">
 <h2>What broke on the way</h2>
 <div class="fix">
-<div><h3>It never said no</h3><p>Refusals were only 70 of 370 training examples, so the model always started a list. Showing each refusal three times per round fixed it.</p></div>
-<div><h3>It repeated itself</h3><p>Always picking the likeliest word gave the same names again and again. Letting it sample fixed most of the repeats.</p></div>
-<div><h3>My test was too easy</h3><p>Every business type in the first test was also in the training data. The new test uses six types the models had never seen.</p></div>
+<div><h3>It learned French and forgot the shop</h3><p>The first local version wrote real French words, but only 30% of its names were about the business. Now each name starts with a checked local word, and the model writes the rest.</p></div>
+<div><h3>It never said no</h3><p>Refusals were too rare in the first training set, so the model always started a list. Showing more of them fixed it.</p></div>
+<div><h3>My test was too easy</h3><p>At first, every kind of business in the test was also in the training data. Now the test uses only ones the model has never seen.</p></div>
 </div>
 </section>
 
 <section class="sec">
-<h2>What it can't do</h2>
-<p>It learned from 500 synthetic examples, so many names sound mechanical. It doesn't know if a name is free or trademarked, so check before you buy. It can also miss kinds of unsafe requests it hasn't seen.</p>
+<h2>Before you buy a name</h2>
+<div class="fix">
+<div><h3>"Looks free" is a quick check</h3><p>It means no website address is set up for that domain today. A few owned domains have none, so the shop where you buy it has the final word.</p></div>
+<div><h3>Trademarks need a look</h3><p>A free domain can still be someone's brand. The trademark link searches the EU's official database for you.</p></div>
+<div><h3>It says no, most of the time</h3><p>A word filter and the model both refuse unsafe requests. Something new could still slip past them.</p></div>
+</div>
 </section>
 </div></div>
 </main>
@@ -165,7 +168,7 @@ const PAINT=[["#205c46","#fff6da","#c93a30","#d9b99b"],["#f3b72f","#17263a","#24
 const HEIGHT=[92,64,118,78,104,58,96];
 const VOCAB="buddy panda fox spark pro prime group partners lab hq grid mono elite royal atelier gold nova forge byte next green leaf earth eco organic custom premium local downtown smart hub works craft shop store web dev agency studio online tech digital house tea coffee flower startup clothing wallet bakery artisan fintech friendly new york san austin london berlin tokyo sydney dubai".split(" ");
 
-let now=null, view=1;
+let now=null;
 
 function split(name,words){                        // put long names on two lines, at a word boundary
   if(name.length<=12) return [name];
@@ -174,29 +177,25 @@ function split(name,words){                        // put long names on two line
   const best=[...cuts].filter(c=>c>2&&c<name.length-2).sort((a,b)=>Math.abs(a-name.length/2)-Math.abs(b-name.length/2))[0];
   return best?[name.slice(0,best).replace(/-$/,""),name.slice(best).replace(/^-/,"")]:[name];
 }
-function read(text,n){
-  const lines=text.split("\n").map(l=>l.trim()).filter(Boolean), found=[], seen=new Set();
-  for(const l of lines){const m=l.match(NAME); if(m){const d=(m[1]+m[2]).toLowerCase(); found.push({name:m[1].toLowerCase(),end:m[2].toLowerCase(),full:d,repeat:seen.has(d)}); seen.add(d)}}
-  const good=found.filter(f=>!f.repeat).length;
-  return {found,good,extra:Math.max(0,found.length-n),refused:!found.length&&/cannot|can't|sorry|unable|unsafe|inappropriate/i.test(text)};
+const cut=d=>{const i=d.indexOf(".");return {name:d.slice(0,i),end:d.slice(i),full:d}};
+const cache=new Map();
+function isFree(d){                                // no name servers means the domain looks unregistered
+  if(!cache.has(d)) cache.set(d,fetch(`https://dns.google/resolve?type=NS&name=${encodeURIComponent(d)}`).then(r=>r.json()).then(j=>j.Status===3?true:j.Status===0?false:null).catch(()=>null));
+  return cache.get(d);
 }
 function shop(f,i,tone,words){
   const li=el("li","shop "+tone), [p,t,a,w]=PAINT[i%PAINT.length];
   li.style.cssText=`--p:${p};--t:${t};--a:${a};--wall:${w};--h:${HEIGHT[i%HEIGHT.length]}px;--i:${i}`;
   const wall=el("div","wall"); wall.append(el("i"),el("i"),el("i"));
-  const sign=el("div","fascia"); for(const line of split(f?.name||"",words)) sign.append(el("span","",line));
-  const front=el("div","front"), glass=el("div","glass",f&&!f.repeat?f.name[0].toUpperCase():""), shut=el("div","shutter");
-  if(f?.repeat) shut.append(el("b","","Repeat"));
-  front.append(el("div","awning"),glass,el("div","door"),shut);
+  const sign=el("div","fascia"); for(const line of split(f.name,words)) sign.append(el("span","",line));
+  const front=el("div","front"); front.append(el("div","awning"),el("div","glass",f.name[0].toUpperCase()),el("div","door"),el("div","shutter"));
   for(const d of [wall,sign,front]) d.setAttribute("aria-hidden","true");
-  const addr=el("div","addr");
-  if(f){addr.append(el("strong","",f.full));
-    if(f.repeat) addr.append(el("span","","Already on this street"));
-    else{const l=el("a","","Is it free?"); l.href="https://www.namecheap.com/domains/registration/results/?domain="+encodeURIComponent(f.full); l.target="_blank"; l.rel="noopener"; l.setAttribute("aria-label",`Is ${f.full} free? Opens Namecheap`); addr.append(l);
-      const b=el("div","blade",f.end); b.setAttribute("aria-hidden","true"); li.append(b)}}
-  li.append(wall,sign,front,addr); return li;
+  const addr=el("div","addr"), state=el("span",f.free===true?"free":f.free===false?"taken":"checking",f.free===true?"Looks free":f.free===false?"Taken":"Not checked");
+  const link=(txt,url,label)=>{const l=el("a","",txt); l.href=url; l.target="_blank"; l.rel="noopener"; l.setAttribute("aria-label",label); return l};
+  addr.append(el("strong","",f.full),state,link(f.free===false?"See who has it":"Get it","https://www.namecheap.com/domains/registration/results/?domain="+encodeURIComponent(f.full),`Look up ${f.full} on Namecheap`),
+    link("Trademark","https://www.tmdn.org/tmview/#/tmview/results?page=1&pageSize=30&criteria=C&basicSearch="+encodeURIComponent(f.name),`Search trademarks for ${f.name}`));
+  const b=el("div","blade",f.end); b.setAttribute("aria-hidden","true"); li.append(b,wall,sign,front,addr); return li;
 }
-function plot(i){const li=el("li","shop plot"), h=el("div","hoard"); h.append(el("span","","No name given")); li.append(h,el("div","addr","")); return li}
 function closed(text){
   const li=el("li","shop refused"); li.style.cssText="--p:#17263a;--t:#fff;--a:#c93a30;--wall:#b8674f;--h:70px";
   const wall=el("div","wall"); for(let i=0;i<7;i++){const w=el("i"); w.style.width="6%"; wall.append(w)} wall.setAttribute("aria-hidden","true");
@@ -212,57 +211,61 @@ function fit(){
     s.style.fontSize=Math.max(11,Math.min((s.clientWidth-20)/w*100,(spans.length>1?31:44)*(innerWidth<620?.84:1)))+"px";
   });
 }
-function draw(open){
-  if(!now) return; const {text,n,tone,biz,city,kw,live}=now, t=text[view], r=read(t,n), st=$("street");
-  const words=[...new Set((biz+" "+city+" "+kw).toLowerCase().split(/[^a-z]+/).concat(VOCAB))];
-  document.querySelectorAll(".switch button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.v===view)));
-  st.style.setProperty("--cols",n===8?4:5); st.className="street"+(open?" open":"");
-  const items=[]; if(r.refused) items.push(closed(t)); else for(let i=0;i<n;i++) items.push(r.found[i]?shop(r.found[i],i,tone,words):plot(i));
-  if(!open) items.forEach(i=>{const s=i.querySelector(".shutter"); if(s&&!i.classList.contains("refused")&&!s.firstChild) s.remove()});
-  else items.forEach(i=>{const s=i.querySelector(".shutter"); if(s?.firstChild) s.style.animation="none"});
-  st.replaceChildren(...items);
-  const line=$("count-line"), who=view?"The fine-tuned model":"The original model", good=Math.min(r.good,n);
-  line.textContent=r.refused?`${who} said no`:`${good} of ${n} shops open`;
-  line.append(el("small","",`${biz[0].toUpperCase()+biz.slice(1)} in ${city}, ${tone}${kw?", "+kw:""}.`+(r.extra?` It also gave ${r.extra} more than asked.`:"")));
-  const odd=!r.refused&&!r.found.length; $("rawbox").replaceChildren(...(odd?[el("p","raw","It did not give a list of names. It wrote:\n"+(t||"(nothing)"))]:[])); $("rawbox").style.marginBottom=odd?"56px":0;
-  fit();
+async function draw(open){
+  const {res,v}=now, st=$("street"), mine=now;
+  $("was").replaceChildren(askBtn);
+  const line=$("count-line"), small=el("small","",`${v.biz[0].toUpperCase()+v.biz.slice(1)} in ${res.city}${res.country?", "+res.country:""}, ${v.tone}${v.kw?", "+v.kw:""}`);
+  st.className="street"+(open?" open":"");
+  if(res.refused){line.textContent="It said no"; line.append(small); st.replaceChildren(closed(res.refused)); return}
+  const all=res.names.map(cut); await Promise.all(all.map(async f=>f.free=await isFree(f.full)));
+  if(now!==mine) return;
+  // free names first, keeping the model's order inside each group
+  const pick=[...all.filter(f=>f.free===true),...all.filter(f=>f.free===null),...all.filter(f=>f.free===false)].slice(0,v.n), free=pick.filter(f=>f.free).length;
+  const words=[...new Set((v.biz+" "+res.city+" "+v.kw).toLowerCase().split(/[^a-z]+/).concat(res.words||[],VOCAB))];
+  st.style.setProperty("--cols",pick.length===8?4:Math.min(5,Math.max(1,pick.length)));
+  st.replaceChildren(...pick.map((f,i)=>shop(f,i,v.tone,words)));
+  if(!open) st.querySelectorAll(".shutter").forEach(x=>x.remove());
+  line.textContent=`${pick.length} names in ${res.language}, ${free===pick.length?"all look free":free+" look free"}`; if(res.words?.length) small.append(el("br"),`Built from ${res.words.join(", ")}`); line.append(small); fit();
 }
-document.querySelectorAll(".switch button").forEach(b=>b.onclick=()=>{view=+b.dataset.v;draw(false)});
 addEventListener("resize",fit); document.fonts.ready.then(fit); document.fonts.addEventListener?.("loadingdone",fit);
 
-// first street: a real live answer, saved
-now={text:["-flower-shop-local-green-berlin.com","- localflowershop.ai\n- flowerlocalgreen101.com\n- shopsparklocal24.com\n- leaflocalshop.ai\n- localleafflower360.io"],n:5,tone:"playful",biz:"flower shop",city:"Berlin",kw:"local, green"}; draw(false);
+// the original model, on request
+const askBtn=$("ask-original");
+askBtn.onclick=async()=>{const mine=now; askBtn.disabled=true; askBtn.textContent="Asking";
+  try{const t=await call("compare",mine.v,mine.seed); if(now===mine) $("was").replaceChildren(el("p","raw",t||"(it wrote nothing)"))}
+  catch{if(now===mine) $("was").append(el("p","","It did not answer. Try again in a minute."))}
+  askBtn.disabled=false; askBtn.textContent="Ask the original model"};
 
-// saved test answers
-let last=null;
-fetch("examples.json").then(r=>r.json()).then(all=>{
-  const box=$("examples"), used={};
-  const go=(r)=>{last=r; now={text:r[$("which").value],n:r.n,tone:r.t,biz:r.b,city:r.c,kw:r.k}; draw(true); $("count-line").scrollIntoView({block:"start"})};
-  for(const b of [...new Set(all.filter(r=>!r.u).map(r=>r.b))]){const rows=all.filter(r=>!r.u&&r.b===b), k=el("button","",b[0].toUpperCase()+b.slice(1)); k.type="button"; used[b]=0; k.onclick=()=>go(rows[used[b]++%rows.length]); box.append(k)}
-  const bad=all.filter(r=>r.u); let u=0; const k=el("button","","An unsafe request"); k.type="button"; k.onclick=()=>go(bad[u++%bad.length]); box.append(k);
-  $("which").onchange=()=>last&&go(last);
-}).catch(()=>$("examples").append(el("span","","The saved answers did not load. Reload the page to try again.")));
+// saved streets
+let saved=[];
+const go=(r,open)=>{now={v:r.v,res:r.res,seed:r.seed}; const p=draw(open); if(r.was) $("was").replaceChildren(el("p","raw",r.was)); return p};
+fetch("streets.json").then(r=>r.json()).then(d=>{saved=d; go(d[0],false);
+  for(const r of d.slice(1)){const k=el("button","",r.label); k.type="button"; k.onclick=()=>{go(r,true); $("count-line").scrollIntoView({block:"start"})}; $("examples").append(k)}
+}).catch(()=>{$("count-line").textContent="Describe your business to see your street"});
 
 // results
-const S={"Qwen 0.5B":[["Follows the request exactly",20,88],["Names fit the business",69,87],["Refuses unsafe requests",0,100,"0 of 24","24 of 24"]],"Mistral 7B":[["Follows the request exactly",80,90],["Names fit the business",90,98],["Refuses unsafe requests",0,100,"0 of 24","24 of 24"]]};
+const S={"Is it local?":[["Names in the local language",5,97],["Ending of that country first, such as .fr",54,83]],"Does it listen?":[["Right number of names, clean list",36,92],["Refuses unsafe requests",0,100,"0 of 48","48 of 48"]]};
 for(const [m,rows] of Object.entries(S)){const d=el("div"), dl=el("dl"); d.append(el("h3","",m));
   for(const [q,a,b,ta,tb] of rows){dl.append(el("dt","",q)); for(const [l,v,t,c] of [["Original",a,ta,""],["Fine-tuned",b,tb," t"]]){const dd=el("dd"), bar=el("div","bar"+c), f=el("i"), s=el("b","",t||v+"%"); f.style.setProperty("--v",v+"%"); bar.append(f); dd.append(el("span","",l),bar,s); dl.append(dd)}}
   d.append(dl); $("bars").append(d)}
 
 // live model
 let app;
+async function call(what,v,seed){
+  app??=await (await import("https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js")).Client.connect(SPACE);
+  const ask=[v.biz,v.tone,v.city,v.kw,v.n,seed];
+  try{return (await app.predict("/"+what,ask)).data[0]}
+  catch(x){if(!/gpu|quota/i.test(`${x?.title} ${x?.message}`)){app=undefined; throw x}
+    if(what==="suggest") $("status").textContent="The fast computer is busy for you today, so a slower one is painting."; return (await app.predict(`/${what}_slow`,ask)).data[0]}
+}
 $("form").onsubmit=async e=>{
-  e.preventDefault(); const b=$("go"), v={biz:$("biz").value.trim(),city:$("city").value.trim(),tone:$("tone").value,kw:$("kw").value.trim(),n:+$("count").value};
-  b.disabled=true; b.textContent="Painting"; $("status").textContent="The model is thinking. If it was asleep, waking up can take a minute or two.";
+  e.preventDefault(); const b=$("go"), v={biz:$("biz").value.trim(),city:$("city").value.trim(),tone:$("tone").value,kw:$("kw").value.trim(),n:+$("count").value}, seed=Math.floor(Math.random()*1e6);
+  b.disabled=true; b.textContent="Painting"; $("status").textContent="Thinking up names. If the model was asleep, waking up can take a minute or two.";
   try{
-    app??=await (await import("https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js")).Client.connect(SPACE);
-    const ask=[v.biz,v.tone,v.city,v.kw,v.n,Math.floor(Math.random()*1e6)]; let r;
-    try{r=await app.predict("/suggest",ask)}
-    catch(x){if(!/gpu|quota/i.test(`${x?.title} ${x?.message}`)) throw x;
-      $("status").textContent="Your free fast time is used up for today, so this one runs on a slower computer. Give it a minute."; r=await app.predict("/suggest_slow",ask)}
-    now={...v,text:r.data}; view=1; last=null; draw(true); $("status").textContent="Done. Paint again for different names, or switch to the original model to compare.";
+    const res=JSON.parse(await call("suggest",v,seed)); now={v,res,seed}; await draw(true);
+    $("status").textContent=res.country||res.refused?"Done. Paint again for different names.":`I don't know a place called ${v.city}, so these are in English.`;
     $("count-line").scrollIntoView({block:"start"});
-  }catch(x){app=undefined; $("status").textContent="The model did not answer. Try again in a minute, or walk down a saved street below."}
+  }catch{$("status").textContent="The model did not answer. Try again in a minute, or try a saved street below."}
   b.disabled=false; b.textContent="Paint the signs";
 };
 </script>

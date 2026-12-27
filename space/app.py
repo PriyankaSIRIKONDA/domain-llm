@@ -70,13 +70,18 @@ UMLAUT = str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue"})
 
 
 geo = geonamescache.GeonamesCache(min_city_population=500)
-COUNTRY = {code: c["name"] for code, c in geo.get_countries().items()}
-CITIES = {}
-for city in sorted(geo.get_cities().values(), key=lambda c: c["population"]):
-    for label in city["alternatenames"]:
-        CITIES.setdefault(plain(label), city)
-for city in sorted(geo.get_cities().values(), key=lambda c: c["population"]):
-    CITIES[plain(city["name"])] = city
+COUNTRY = {code: c["name"].removeprefix("The ") for code, c in geo.get_countries().items()}
+CODE = {plain(name): code for code, name in COUNTRY.items()} | {"usa": "US", "us": "US", "uk": "GB", "england": "GB", "scotland": "GB", "holland": "NL"}
+CITIES, size = {}, {}
+for city in geo.get_cities().values():
+    # The biggest city wins, so Seville is in Spain and not in Ohio. A city's main name counts five times more than its other names.
+    for label, weight in [(city["name"], 5), *((other, 1) for other in city["alternatenames"])]:
+        key = plain(label)
+        for k in (key, (key, city["countrycode"])):
+            if size.get(k, -1) < city["population"] * weight:
+                CITIES[k], size[k] = city, city["population"] * weight
+for name in ("valencia", "cordoba", "toledo"):  # bigger or equal namesakes abroad, but most people mean Spain
+    CITIES[name] = CITIES[name, "ES"]
 CITIES.pop("", None)
 
 folder = Path("qwen-local")
@@ -99,8 +104,18 @@ def clean(text, limit):
     return re.sub(r"[^\w\s&'-]", " ", text or "").strip()[:limit]
 
 
+def find_city(city):
+    """Accepts "Valencia" and "Valencia, Venezuela"."""
+    words = plain(city).split()
+    for i in range(len(words) - 1, 0, -1):
+        hit = CITIES.get((" ".join(words[:i]), CODE.get(" ".join(words[i:]))))
+        if hit:
+            return hit
+    return CITIES.get(" ".join(words))
+
+
 def place(city):
-    found = CITIES.get(plain(city))
+    found = find_city(city)
     if not found:
         return city, "", "English", [".com", ".co"]
     code = found["countrycode"]
