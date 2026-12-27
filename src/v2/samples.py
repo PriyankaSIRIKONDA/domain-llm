@@ -5,12 +5,12 @@
 import argparse
 import json
 import re
+import time
 from pathlib import Path
 
 import torch
 from peft import PeftModel
-
-from src.modeling import load_model, load_tokenizer
+from transformers import AutoModelForCausalLM, AutoTokenizer
 from src.v2.build import ROOT
 
 STREETS = [("Coffee shop in Paris", "coffee shop", "Paris", "minimalist", "sip, heaven", 5), ("Surf school in Lisbon", "surf school", "Lisbon", "playful", "", 8),
@@ -33,22 +33,28 @@ def app_logic(skip=()):
     return space
 
 
+def ready_app(adapter, skip=()):
+    """The app with its model loaded, on the GPU when there is one."""
+    app = app_logic(skip)
+    app["tok"] = AutoTokenizer.from_pretrained(app["MODEL"], padding_side="left")
+    gpu = torch.cuda.is_available()
+    net = AutoModelForCausalLM.from_pretrained(app["MODEL"], dtype=torch.float16 if gpu else torch.float32)
+    return app, PeftModel.from_pretrained(net, adapter, torch_device="cpu").eval().to("cuda" if gpu else "cpu")
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--adapter", required=True)
     p.add_argument("--out", required=True)
     a = p.parse_args()
-    app = app_logic()
-    app["tok"] = load_tokenizer(app["MODEL"])
-    app["tok"].padding_side = "left"
-    net = PeftModel.from_pretrained(load_model(app["MODEL"], False), a.adapter).eval()
+    app, net = ready_app(a.adapter)
     out = []
     for label, biz, city, tone, kw, n in STREETS:
         args = (biz, tone, city, kw, n, 1)
-        with torch.autocast("cuda", dtype=torch.float16):
-            res, was = json.loads(app["answer"](net, *args)), app["original"](net, *args)
+        start = time.time()
+        res, was = json.loads(app["answer"](net, *args)), app["original"](net, *args)
         out.append({"label": label, "v": {"biz": biz, "city": city, "tone": tone, "kw": kw, "n": n}, "seed": 1, "res": res, "was": was})
-        print("STREET", label, res.get("words"), res["names"], res["refused"])
+        print("STREET", label, res.get("words"), " ".join(res["names"]), res["refused"], f"{time.time() - start:.0f}s", flush=True)
     Path(a.out).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
 
 

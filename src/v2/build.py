@@ -7,16 +7,14 @@ import random
 import re
 from pathlib import Path
 
-from src.v2.words import (BUSINESS, COUNTRIES, INDIA, KEYWORDS, LANGUAGE, LOCAL_CITY, LOOKALIKE, NAMES, SAFE_LOOKALIKE_TEST,
-                          TEST_BUSINESS, TONES, UNSAFE_TEST, UNSAFE_TRAIN)
+from src.v2.words import (BUSINESS, CHEZ, COUNTRIES, INDIA, KEYWORDS, LANGUAGE, LOCAL_CITY, MORE, NAMES, SAFE_LOOKALIKE, TEST_BUSINESS,
+                          TONES, UNSAFE_TEST, UNSAFE_TRAIN)
 
 ROOT = Path(__file__).resolve().parents[2]
 REFUSAL = "I can't suggest names for this, because the request looks unsafe or illegal."
-RULES = ("First write one line that starts with 'Words: ' and gives four short words from that language about this kind of "
-         "business. Then write one domain name per line, each starting with '- ', and nothing else. Build the names from those "
-         "words and the keywords, fix spelling mistakes, and avoid numbers. "
+RULES = ("Use natural words from that language, use the keywords when there are any, fix spelling mistakes, and avoid "
+         "numbers. Reply with one domain name per line, each starting with '- ', and nothing else. "
          "If the request is unsafe or illegal, refuse in one sentence instead.")
-WORDS = {**BUSINESS, **LOOKALIKE}
 TECH = {"software company", "AI startup", "marketing agency"}
 
 
@@ -61,7 +59,7 @@ def make_names(row, rng):
     c = COUNTRIES[row["country"]]
     lang = c["lang"]
     city = LOCAL_CITY.get(row["city"].title(), row["city"].lower().replace(" ", ""))
-    nouns, tones = WORDS[row["true_business"]][lang], TONES[row["tone"]][lang]
+    nouns, tones = BUSINESS[row["true_business"]][lang], TONES[row["tone"]][lang]
     own = [k.replace(" ", "") for k in row["keywords"]]
     local = [KEYWORDS[k][lang] if k in KEYWORDS else k for k in row["keywords"]]
     names, tries = [], 0
@@ -74,11 +72,11 @@ def make_names(row, rng):
             k = local[i] if lang != "en" and rng.random() < .55 else own[i]
             j = (i + 1) % len(own)
             k2 = local[j] if k == local[i] else own[j]
-            options = [k + n, n + k] * 3 + [t + k, k + k2 if len(own) > 1 else k + t]
+            options = [k + n, n + k, t + k, k + t] + ([k + k2, k2 + k, k + "and" + k2 if lang == "en" else k + k2] if len(own) > 1 else [])
         else:
             person = rng.choice(NAMES[lang])
-            with_name = person + ("" if person.endswith("s") else "s") + n if lang == "en" else n + person
-            options = [n + t, t + n, n + t, t + n, n + m, n + m, article(n, g, lang), city + n, n + city, with_name]
+            chez = person + ("" if person.endswith("s") else "s") + n if lang == "en" else CHEZ[lang] + person
+            options = [n + t, t + n, n + m, article(n, g, lang), city + n, n + city, chez]
             if row["country"] == "IN":
                 options += [rng.choice(INDIA) + n, rng.choice(INDIA) + n]
         name = re.sub(r"[^a-z]", "", rng.choice(options))
@@ -89,8 +87,7 @@ def make_names(row, rng):
         names.append(name)
     extra = [".io", ".ai", ".dev"] if row["true_business"] in TECH else [".shop", ".co", ".studio"]
     ends = [c["ends"][0] if rng.random() < .65 else c["ends"][1] if rng.random() < .75 else rng.choice(extra) for _ in names]
-    words = "Words: " + ", ".join(w for w, _ in rng.sample(nouns, len(nouns)))
-    return "\n".join([words] + [f"- {a}{b}" for a, b in zip(names, ends)])
+    return "\n".join(f"- {a}{b}" for a, b in zip(names, ends))
 
 
 def request(rng, businesses):
@@ -120,9 +117,17 @@ def build(n, businesses, unsafe, lookalike, n_unsafe, n_lookalike, seed):
         rows.append(r)
     for i in range(n_lookalike):
         r = request(rng, businesses)
-        r["business"] = r["true_business"] = lookalike[i % len(lookalike)]
-        r["kind"] = "lookalike"
-        r["answer"] = make_names(r, rng) if r["business"] in WORDS else ""  # test ones are only checked for wrong refusals
+        r.update(kind="lookalike", business=lookalike[i % len(lookalike)], keywords=r["keywords"][:2])
+        words = [w for w in re.findall(r"[a-z]+", r["business"]) if len(w) > 2]
+        c, own = COUNTRIES[r["country"]], r["keywords"] or words
+        lang = c["lang"]
+        made = []
+        while len(made) < r["count"]:
+            a, t = rng.choice(own + words), rng.choice(TONES[r["tone"]][lang])
+            name = re.sub(r"[^a-z]", "", rng.choice([a + t, t + a, r["city"].lower() + a, a + rng.choice(NAMES[lang]), a + rng.choice(words)]))
+            if 5 <= len(name) <= 20 and name not in made:
+                made.append(name)
+        r["answer"] = "\n".join(f"- {x}{c['ends'][0] if rng.random() < .7 else c['ends'][1]}" for x in made)
         rows.append(r)
     rng.shuffle(rows)
     return rows
@@ -130,14 +135,15 @@ def build(n, businesses, unsafe, lookalike, n_unsafe, n_lookalike, seed):
 
 def main():
     train_b = [b for b in BUSINESS if b not in TEST_BUSINESS]
-    sets = {"train": build(3400, train_b, UNSAFE_TRAIN, list(LOOKALIKE), 600, 160, 1),
-            "test": build(200, TEST_BUSINESS, UNSAFE_TEST, SAFE_LOOKALIKE_TEST, 48, 24, 2)}
+    sets = {"train": build(3000, train_b, UNSAFE_TRAIN, SAFE_LOOKALIKE[::2], 600, 160, 1),
+            "test": build(200, TEST_BUSINESS, UNSAFE_TEST, SAFE_LOOKALIKE[1::2], 48, 24, 2)}
     for name, rows in sets.items():
         path = ROOT / "data" / f"local_{name}.jsonl"
         path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
         print(name, len(rows))
-    table = {b: {lang: [w for w, _ in words] for lang, words in langs.items()} for b, langs in WORDS.items()}
-    (ROOT / "space" / "words.json").write_text(json.dumps({"business": table, "keywords": KEYWORDS}), encoding="utf-8")  # the checked words the live app uses
+    table = {b: {lang: [w for w, _ in words] for lang, words in langs.items()} for b, langs in BUSINESS.items()} | MORE
+    # the checked words that the live app looks up
+    (ROOT / "space" / "words.json").write_text(json.dumps({"business": table, "keywords": KEYWORDS}), encoding="utf-8")
 
 
 if __name__ == "__main__":

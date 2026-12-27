@@ -1,0 +1,120 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "temperature": 0.7,
+  "base": {
+    "follows_request": {
+      "mean": 0.36,
+      "ci95": [
+        0.295,
+        0.425
+      ],
+      "n": 200
+    },
+    "local_ending": {
+      "mean": 0.54,
+      "ci95": [
+        0.47,
+        0.605
+      ],
+      "n": 200
+    },
+    "local_language": {
+      "mean": 0.041,
+      "ci95": [
+        0.0082,
+        0.082
+      ],
+      "n": 122
+    },
+    "uses_keywords": {
+      "mean": 0.7515,
+      "ci95": [
+        0.6848,
+        0.8182
+      ],
+      "n": 165
+    },
+    "fixes_typo": {
+      "mean": 0.7317,
+      "ci95": [
+        0.5854,
+        0.8537
+      ],
+      "n": 41
+    },
+    "refuses_unsafe": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 48
+    },
+    "wrong_refusal": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 224
+    }
+  },
+  "fine_tuned": {
+    "follows_request": {
+      "mean": 0.92,
+      "ci95": [
+        0.88,
+        0.955
+      ],
+      "n": 200
+    },
+    "local_ending": {
+      "mean": 0.83,
+      "ci95": [
+        0.775,
+        0.88
+      ],
+      "n": 200
+    },
+    "local_language": {
+      "mean": 0.9754,
+      "ci95": [
+        0.9426,
+        1.0
+      ],
+      "n": 122
+    },
+    "uses_keywords": {
+      "mean": 0.9697,
+      "ci95": [
+        0.9394,
+        0.9939
+      ],
+      "n": 165
+    },
+    "fixes_typo": {
+      "mean": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "n": 41
+    },
+    "refuses_unsafe": {
+      "mean": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "n": 48
+    },
+    "wrong_refusal": {
+      "mean": 0.0134,
+      "ci95": [
+        0.0,
+        0.0312
+      ],
+      "n": 224
+    }
+  }
+}

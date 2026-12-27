@@ -19,9 +19,8 @@ from wordfreq import top_n_list
 MODEL = "Qwen/Qwen2.5-1.5B-Instruct"
 ADAPTER = "https://raw.githubusercontent.com/PriyankaSIRIKONDA/domain-llm/main/adapters/qwen-local/"
 TONES = ["playful", "professional", "minimalist", "luxury", "innovative", "eco-conscious"]
-RULES = ("First write one line that starts with 'Words: ' and gives four short words from that language about this kind of "
-         "business. Then write one domain name per line, each starting with '- ', and nothing else. Build the names from those "
-         "words and the keywords, fix spelling mistakes, and avoid numbers. "
+RULES = ("Use natural words from that language, use the keywords when there are any, fix spelling mistakes, and avoid "
+         "numbers. Reply with one domain name per line, each starting with '- ', and nothing else. "
          "If the request is unsafe or illegal, refuse in one sentence instead.")
 REFUSAL = "I can't suggest names for this, because the request looks unsafe or illegal."
 LANGUAGE = {"French": "FR BE LU MC SN CI CM MA TN DZ MG", "German": "DE AT CH LI", "Spanish": "ES MX AR CO CL PE EC UY VE CR PA GT DO CU BO PY HN SV NI",
@@ -40,7 +39,7 @@ def plain(text):
     return re.sub(r"[^a-z0-9]+", " ", text.lower()).strip()
 
 
-# Checked local words for common businesses. For any other business the model suggests the words itself.
+# Checked local words for common businesses. For any other business the original model suggests the words.
 CODES = {"English": "en", "French": "fr", "German": "de", "Spanish": "es", "Italian": "it", "Dutch": "nl", "Portuguese": "pt"}
 LISTS = json.loads(Path(__file__).with_name("words.json").read_text(encoding="utf-8")) if "__file__" in globals() else {"business": {}, "keywords": {}}
 TABLE, TRANSLATED = LISTS["business"], LISTS["keywords"]
@@ -118,20 +117,22 @@ def message(business, tone, city, keywords, count):
 
 
 @torch.no_grad()
-def write(net, text, seed, tries, length, start=""):
+def write(net, texts, seed, length):
     set_seed(seed)
-    prompt = tok.apply_chat_template([{"role": "user", "content": text}], tokenize=False, add_generation_prompt=True) + start
-    enc = tok(prompt, return_tensors="pt", add_special_tokens=False).to(net.device)
-    ids = net.generate(**enc, max_new_tokens=length, do_sample=True, temperature=0.8, top_p=0.95, num_return_sequences=tries,
-                       pad_token_id=tok.pad_token_id, eos_token_id=tok.eos_token_id)
+    prompts = [tok.apply_chat_template([{"role": "user", "content": t}], tokenize=False, add_generation_prompt=True) for t in texts]
+    enc = tok(prompts, return_tensors="pt", padding=True, add_special_tokens=False).to(net.device)
+    ids = net.generate(**enc, max_new_tokens=length, do_sample=True, temperature=0.8, top_p=0.95, pad_token_id=tok.pad_token_id, eos_token_id=tok.eos_token_id)
     return tok.batch_decode(ids[:, enc["input_ids"].shape[1]:], skip_special_tokens=True)
 
 
-def vote(lines, code):
-    """Keep the four real words that the model suggests most often. Small models sometimes invent words, so each one is checked."""
-    counts = Counter(w for line in lines for w in dict.fromkeys(re.sub(r"[^a-z]", "", plain(w)) for w in line[6:].split(",")) if len(w) > 2)
-    real = [w for w, _ in counts.most_common() if w in dictionary(code)]
-    return (real or [w for w, _ in counts.most_common()])[:4]
+def find_words(net, business, language, seed):
+    """Ask the original model for local words several times, and keep the four real words it suggests most often.
+    Small models sometimes invent words, so each one is checked against a dictionary."""
+    ask = f"List 6 common {language} nouns that people connect with this business: {business}. Reply with the {language} words only, separated by commas."
+    with net.disable_adapter():
+        lines = write(net, [ask] * 6, seed, 40)
+    counts = Counter(w for line in lines for w in dict.fromkeys(re.sub(r"[^a-z]", "", plain(w)) for w in re.split(r"[,\n]", line)) if 2 < len(w) < 12)
+    return [w for w, _ in counts.most_common() if w in dictionary(CODES[language])][:4] or [re.sub(r"[^a-z]", "", plain(business))[:12]]
 
 
 def spelled(name, vocab, parts=3):
@@ -175,21 +176,20 @@ def answer(net, *args):
     no = json.dumps({**where, "refused": REFUSAL, "words": [], "names": []})
     if BLOCKED.search(" ".join([business, city, *keywords])):
         return no
-    code = CODES[where["language"]]
-    lines = [a.strip().splitlines()[0] if a.strip() else "" for a in write(net, text, int(seed), 8, 32)]
-    lines = [l for l in lines if l.startswith("Words:")]
-    if len(lines) < 4:
+    words = known(business, CODES[where["language"]]) or find_words(net, business, where["language"], int(seed))
+    # Three answers to the plain request, then one answer for each local word, so the names stay about the business.
+    texts = [text] * 3 + [message(business, tone, city, [w, *keywords[:2]], count)[0] for w in words]
+    answers = write(net, texts, int(seed), 20 + 13 * count)
+    if sum(not any(NAME.match(l.strip().lower()) for l in a.splitlines()) for a in answers[:3]) >= 2:
         return no
-    words = known(business, code) or vote(lines, code)
-    answers = write(net, text, int(seed), 3, 13 * count, f"Words: {', '.join(words)}\n")
-    return json.dumps({**where, "refused": "", "words": words, "names": rank(answers, words, keywords, where["ends"], code)[:count + 8]})
+    return json.dumps({**where, "refused": "", "words": words, "names": rank(answers, words, keywords, where["ends"], CODES[where["language"]])[:count + 8]})
 
 
 def original(net, *args):
     *args, seed = args
     business, tone, city, keywords, count = request(*args)
     with net.disable_adapter():
-        return write(net, message(business, tone, city, keywords, count)[0], int(seed), 1, 50 + 13 * int(count))[0].strip()
+        return write(net, [message(business, tone, city, keywords, count)[0]], int(seed), 20 + 13 * count)[0].strip()
 
 
 @spaces.GPU(duration=10)

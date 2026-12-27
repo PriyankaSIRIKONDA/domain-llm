@@ -19,14 +19,6 @@ def test_training_answers_pass_every_check():
     assert s["wrong_refusal"]["mean"] == 0 and s["local_language"]["mean"] > .98
 
 
-def test_training_names_are_about_the_business():
-    for r in TRAIN:
-        if r["kind"] == "normal":
-            words = r["answer"].splitlines()[0].removeprefix("Words: ").split(", ")
-            got = names(r["answer"])
-            assert len(words) == 4 and sum(any(w in a for w in words) for a, _ in got) >= len(got) * .4
-
-
 def test_typo_changes_one_word_only():
     rng = random.Random(0)
     for _ in range(200):
