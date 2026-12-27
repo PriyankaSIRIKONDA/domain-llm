@@ -197,13 +197,14 @@ def find_words(net, business, language, seed):
     """Start with the words in the business name itself. Then ask the original model for local words several times, and keep the real
     words it suggests most often. Small models sometimes invent words, so each one is checked against a dictionary."""
     own = [w for w in plain(business).split() if len(w) > 2 and w.isalpha() and w not in GENERIC][:2]
-    own = [w if w in dictionary(CODES[language]) and language == "English" else translate_word(net, w, language, seed) for w in own]
+    is_local = lambda w: language == "English" or zipf_frequency(w, CODES[language]) > zipf_frequency(w, "en") + .3
+    own = [ascii_word(w, CODES[language]) if is_local(w) else translate_word(net, w, language, seed) for w in own]
     ask = (f"Business: {business}. List 5 short {language} words for things you see, use or make there. "
            f"Do not use general words like shop, customer or company. Reply with the {language} words only, separated by commas.")
     with net.disable_adapter():
         lines = write(net, ask, seed, 26, 10)
     lines = [l if l.count(",") < 4 else l.rsplit(",", 1)[0] for l in lines]  # the last word may be cut off
-    counts = Counter(w for line in lines for w in dict.fromkeys(re.sub(r"[^a-z]", "", plain(w)) for w in re.split(r"[,\n]", line)) if 2 < len(w) < 12)
+    counts = Counter(w for line in lines for w in dict.fromkeys(ascii_word(w, CODES[language]) for w in re.split(r"[,\n]", line)) if 2 < len(w) < 12)
     words = list(dict.fromkeys(w for w in own if w and len(w) < 12))
     for w, _ in counts.most_common():
         same = any(w.startswith(o[:-1]) or o.startswith(w[:-1]) for o in words)  # libro, libros
