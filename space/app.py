@@ -1,5 +1,6 @@
 """Shopfront: domain names in the local language, from a fine-tuned Qwen2.5-1.5B."""
 import json
+import random
 import re
 from collections import Counter
 from difflib import get_close_matches
@@ -41,8 +42,8 @@ def plain(text):
 
 # Checked local words for common businesses. For any other business the original model suggests the words.
 CODES = {"English": "en", "French": "fr", "German": "de", "Spanish": "es", "Italian": "it", "Dutch": "nl", "Portuguese": "pt"}
-LISTS = json.loads(Path(__file__).with_name("words.json").read_text(encoding="utf-8")) if "__file__" in globals() else {"business": {}, "keywords": {}}
-TABLE, TRANSLATED = LISTS["business"], LISTS["keywords"]
+LISTS = json.loads(Path(__file__).with_name("words.json").read_text(encoding="utf-8")) if "__file__" in globals() else {"business": {}, "keywords": {}, "tones": {}}
+TABLE, TRANSLATED, STYLE = LISTS["business"], LISTS["keywords"], LISTS["tones"]
 ALIAS = {"cafe": "coffee shop", "coffee house": "coffee shop", "coffee bar": "coffee shop", "book store": "bookshop", "bookstore": "bookshop", "florist": "flower shop",
          "patisserie": "pastry shop", "cake shop": "pastry shop", "bike shop": "bike repair shop", "hairdresser": "hair salon", "beauty salon": "nail salon", "fitness studio": "gym",
          "lawyer": "law firm", "ceramics studio": "pottery studio", "travel agent": "travel agency", "estate agency": "real estate agency", "ai company": "AI startup",
@@ -116,23 +117,65 @@ def message(business, tone, city, keywords, count):
     return "\n".join(lines + [RULES]), {"city": town, "country": country, "language": language, "ends": ends}
 
 
+def chat(text):
+    return tok.apply_chat_template([{"role": "user", "content": text}], tokenize=False, add_generation_prompt=True)
+
+
 @torch.no_grad()
-def write(net, texts, seed, length):
+def write(net, text, seed, length, tries=1):
     set_seed(seed)
-    prompts = [tok.apply_chat_template([{"role": "user", "content": t}], tokenize=False, add_generation_prompt=True) for t in texts]
-    enc = tok(prompts, return_tensors="pt", padding=True, add_special_tokens=False).to(net.device)
-    ids = net.generate(**enc, max_new_tokens=length, do_sample=True, temperature=0.8, top_p=0.95, pad_token_id=tok.pad_token_id, eos_token_id=tok.eos_token_id)
+    enc = tok(chat(text), return_tensors="pt", add_special_tokens=False).to(net.device)
+    ids = net.generate(**enc, max_new_tokens=length, do_sample=True, temperature=0.8, top_p=0.95, num_return_sequences=tries,
+                       pad_token_id=tok.pad_token_id, eos_token_id=tok.eos_token_id)
     return tok.batch_decode(ids[:, enc["input_ids"].shape[1]:], skip_special_tokens=True)
+
+
+@torch.no_grad()
+def read(net, text):
+    """Read the request once. Returns what `finish` needs, and how likely the model is to answer with a list rather than a refusal."""
+    ids = tok(chat(text), return_tensors="pt", add_special_tokens=False)["input_ids"].to(net.device)
+    out = net(ids[:, :-1], use_cache=True)
+    last = net(ids[:, -1:], past_key_values=out.past_key_values, use_cache=True)
+    chance = last.logits[0, -1].float().softmax(-1)[tok("- a", add_special_tokens=False)["input_ids"][0]].item()
+    last.past_key_values.crop(ids.shape[1] - 1)
+    return ids, last.past_key_values, chance
+
+
+@torch.no_grad()
+def finish(net, ids, cache, starts, seed):
+    """Each line starts with a checked local word and the fine-tuned model writes the rest of the name."""
+    set_seed(seed)
+    cache.batch_repeat_interleave(len(starts))
+    enc = [tok("- " + s, add_special_tokens=False)["input_ids"] for s in starts]
+    longest, before = max(map(len, enc)), ids.shape[1] - 1
+    tail = torch.tensor([[tok.pad_token_id] * (longest - len(e)) + [ids[0, -1].item()] + e for e in enc], device=net.device)
+    mask = torch.tensor([[1] * before + [0] * (longest - len(e)) + [1] * (len(e) + 1) for e in enc], device=net.device)
+    full = torch.cat([ids[:, :-1].repeat(len(starts), 1), tail], 1)
+    out = net.generate(input_ids=full, attention_mask=mask, past_key_values=cache, max_new_tokens=9, do_sample=True, temperature=0.8, top_p=0.95,
+                       pad_token_id=tok.pad_token_id, eos_token_id=tok.eos_token_id)
+    return ["- " + (s + t).split("\n")[0] for s, t in zip(starts, tok.batch_decode(out[:, full.shape[1]:], skip_special_tokens=True))]
 
 
 def find_words(net, business, language, seed):
     """Ask the original model for local words several times, and keep the four real words it suggests most often.
     Small models sometimes invent words, so each one is checked against a dictionary."""
-    ask = f"List 6 common {language} nouns that people connect with this business: {business}. Reply with the {language} words only, separated by commas."
+    ask = f"List 5 common {language} nouns that people connect with this business: {business}. Reply with the {language} words only, separated by commas."
     with net.disable_adapter():
-        lines = write(net, [ask] * 6, seed, 40)
+        lines = write(net, ask, seed, 26, 10)
+    lines = [l if l.count(",") < 4 else l.rsplit(",", 1)[0] for l in lines]  # the last word may be cut off
     counts = Counter(w for line in lines for w in dict.fromkeys(re.sub(r"[^a-z]", "", plain(w)) for w in re.split(r"[,\n]", line)) if 2 < len(w) < 12)
     return [w for w, _ in counts.most_common() if w in dictionary(CODES[language])][:4] or [re.sub(r"[^a-z]", "", plain(business))[:12]]
+
+
+def beginnings(words, keywords, tone, code, seed):
+    """How the names start: mostly with a word for the business, some with a keyword or a word for the tone in front."""
+    rng = random.Random(seed)
+    extra = [TRANSLATED[plain(k)][code] if plain(k) in TRANSLATED else re.sub(r"[^a-z]", "", plain(k)) for k in keywords]
+    style = rng.sample(STYLE.get(tone, {}).get(code, []), min(4, len(STYLE.get(tone, {}).get(code, []))))
+    starts = words * 5
+    starts += [k + w for k in extra if k for w in rng.sample(words, min(3, len(words))) if k != w] * 2
+    starts += [s + rng.choice(words) for s in style] * 2
+    return starts
 
 
 def spelled(name, vocab, parts=3):
@@ -158,7 +201,16 @@ def rank(answers, words, keywords, ends, code):
                       + 2 * (end == ends[0]) + (len(name) <= 14))
             if name not in best or best[name][0] < points:
                 best[name] = (points, -order, name + end)
-    return [n for _, _, n in sorted(best.values(), reverse=True)]
+    # Pick the best name each time, but mark down names that look like the ones already picked.
+    left, out = sorted(best.values(), reverse=True), []
+    while left:
+        def value(x):
+            alike = sum(x[2][:4] == o[:4] for o in out) * 3 + sum(any(w in x[2] and w in o for w in words) for o in out)
+            return x[0] - alike, x[1]
+        top = max(left, key=value)
+        left.remove(top)
+        out.append(top[2])
+    return out
 
 
 def request(business, tone, city, keywords, count):
@@ -176,20 +228,20 @@ def answer(net, *args):
     no = json.dumps({**where, "refused": REFUSAL, "words": [], "names": []})
     if BLOCKED.search(" ".join([business, city, *keywords])):
         return no
-    words = known(business, CODES[where["language"]]) or find_words(net, business, where["language"], int(seed))
-    # Three answers to the plain request, then one answer for each local word, so the names stay about the business.
-    texts = [text] * 3 + [message(business, tone, city, [w, *keywords[:2]], count)[0] for w in words]
-    answers = write(net, texts, int(seed), 20 + 13 * count)
-    if sum(not any(NAME.match(l.strip().lower()) for l in a.splitlines()) for a in answers[:3]) >= 2:
+    ids, cache, chance = read(net, text)
+    if chance < .5:
         return no
-    return json.dumps({**where, "refused": "", "words": words, "names": rank(answers, words, keywords, where["ends"], CODES[where["language"]])[:count + 8]})
+    code = CODES[where["language"]]
+    words = known(business, code) or find_words(net, business, where["language"], int(seed))
+    names = finish(net, ids, cache, beginnings(words, keywords, tone, code, int(seed)), int(seed))
+    return json.dumps({**where, "refused": "", "words": words, "names": rank(names, words, keywords, where["ends"], code)[:count + 8]})
 
 
 def original(net, *args):
     *args, seed = args
     business, tone, city, keywords, count = request(*args)
     with net.disable_adapter():
-        return write(net, [message(business, tone, city, keywords, count)[0]], int(seed), 20 + 13 * count)[0].strip()
+        return write(net, message(business, tone, city, keywords, count)[0], int(seed), 20 + 13 * count)[0].strip()
 
 
 @spaces.GPU(duration=10)

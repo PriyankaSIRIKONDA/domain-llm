@@ -143,7 +143,7 @@ def main():
         print(name, len(rows))
     table = {b: {lang: [w for w, _ in words] for lang, words in langs.items()} for b, langs in BUSINESS.items()} | MORE
     # the checked words that the live app looks up
-    (ROOT / "space" / "words.json").write_text(json.dumps({"business": table, "keywords": KEYWORDS}), encoding="utf-8")
+    (ROOT / "space" / "words.json").write_text(json.dumps({"business": table, "keywords": KEYWORDS, "tones": TONES}), encoding="utf-8")
 
 
 if __name__ == "__main__":
