@@ -12,9 +12,9 @@ There are two versions here. Both fine-tune open models on a free Colab T4 GPU.
 1. The city gives the country, the language and the domain ending. Quebec gets French and `.ca`, Lugano gets Italian and `.ch`.
 2. A word filter and the fine-tuned model both check whether the request is safe.
 3. The app looks up four local words for the business in a checked list of 94 businesses. For any other business, the original model suggests words ten times. The app keeps the words that come up most and that exist in a dictionary.
-4. Each name starts with one of those words, sometimes with a keyword or a tone word in front. The fine-tuned model writes the rest of the name and its ending.
-5. Names are ranked: about the business, spelled with real local words, with a keyword, with the local ending, and not too alike.
-6. The website asks public DNS which domains look free, and links to a trademark search.
+4. The visitor's keywords are translated: 85 common ones from a checked list, any other by the original model, and the page marks those as AI translations. Every name pairs a keyword with a word for the business when it can. The fine-tuned model writes the rest of the name and its ending.
+5. Names are ranked: with a keyword, about the business, spelled with real local words, with the local ending, and not too alike.
+6. The website asks public DNS which domains look free, and links to a trademark search. It also suggests rarer words close to the visitor's, and shows how many names with each one look free.
 
 ### Results
 
@@ -31,16 +31,16 @@ Tested on eight kinds of business and twelve unsafe topics that are not in the t
 | Refuses unsafe requests | 0 of 48 | **48 of 48** | 48 of 48 |
 | Wrongly refuses safe requests | 0 of 224 | 3 of 224 | 3 of 224 |
 
-Brackets are 95% bootstrap intervals. The live app's scores are high partly by design: it gives the model the first word of each name, and it puts names with the local ending first. The eight test businesses are on its checked word list, although the model never saw them in training.
+Brackets are 95% bootstrap intervals. The live app was scored on 27 December 2026, before two later changes: keywords now appear in almost every name, and names for unlisted businesses also use the words in the business name. The live app's scores are high partly by design: it gives the model the first word of each name, and it puts names with the local ending first. The eight test businesses are on its checked word list, although the model never saw them in training.
 
 **When a business is not on the list**, the app has to find the words itself, and this is its weak spot. I tested it on 102 requests (every second normal test request, reworded so that the list did not match):
 
-| Business not on the list | First try | Now live |
+| Business not on the list | First try | After blocking bland words |
 |---|---|---|
 | Names about the business | 35% (30 to 39%) | **43%** (38 to 49%) |
 | Names in the local language | 98% | 95% (89 to 100%) |
 
-In the first try the model often suggested bland words such as "customer" or "empresa". The app now asks for more concrete words and blocks the bland ones. The check is strict: a name only counts if it contains a word from a fixed list for that business.
+In the first try the model often suggested bland words such as "customer" or "empresa". The app now asks for more concrete words and blocks the bland ones. It has since also started using the words in the business name, which is not scored here yet. The check is strict: a name only counts if it contains a word from a fixed list for that business.
 
 ### What went wrong
 
