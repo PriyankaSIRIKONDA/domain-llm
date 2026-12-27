@@ -190,16 +190,21 @@ winkel klant klanten bedrijf product producten dienst nieuw stad eigenaar
 loja negocios produto produtos servico novo cidade equipe dono""".split())
 
 
+GENERIC = BLAND | set("the and for our with studio bar school centre center house place repair rental agency room club maker online local small big best first".split())
+
+
 def find_words(net, business, language, seed):
-    """Ask the original model for local words several times, and keep the four real words it suggests most often.
-    Small models sometimes invent words, so each one is checked against a dictionary."""
+    """Start with the words in the business name itself. Then ask the original model for local words several times, and keep the real
+    words it suggests most often. Small models sometimes invent words, so each one is checked against a dictionary."""
+    own = [w for w in plain(business).split() if len(w) > 2 and w.isalpha() and w not in GENERIC][:2]
+    own = [w if w in dictionary(CODES[language]) and language == "English" else translate_word(net, w, language, seed) for w in own]
     ask = (f"Business: {business}. List 5 short {language} words for things you see, use or make there. "
            f"Do not use general words like shop, customer or company. Reply with the {language} words only, separated by commas.")
     with net.disable_adapter():
         lines = write(net, ask, seed, 26, 10)
     lines = [l if l.count(",") < 4 else l.rsplit(",", 1)[0] for l in lines]  # the last word may be cut off
     counts = Counter(w for line in lines for w in dict.fromkeys(re.sub(r"[^a-z]", "", plain(w)) for w in re.split(r"[,\n]", line)) if 2 < len(w) < 12)
-    words = []
+    words = list(dict.fromkeys(w for w in own if w and len(w) < 12))
     for w, _ in counts.most_common():
         same = any(w.startswith(o[:-1]) or o.startswith(w[:-1]) for o in words)  # libro, libros
         if w in dictionary(CODES[language]) and w not in BLAND and not same:
@@ -209,6 +214,19 @@ def find_words(net, business, language, seed):
 
 def ascii_word(word, code):
     return re.sub(r"[^a-z]", "", plain(word.lower().translate(UMLAUT) if code == "de" else word))
+
+
+def translate_word(net, word, language, seed):
+    """One English word in the local language, when the original model agrees with itself and the word is in the dictionary."""
+    code = CODES[language]
+    if code == "en":
+        return None
+    ask = f'Translate the English word "{word}" into {language}. Reply with one {language} word only.'
+    with net.disable_adapter():
+        lines = write(net, ask, seed, 9, 6)
+    votes = Counter(ascii_word((re.split(r"[\s,.;]+", l.strip()) or [""])[0], code) for l in lines)
+    real = [w for w, n in votes.most_common(1) if n >= 3 and 2 < len(w) < 13 and w in dictionary(code)]
+    return real[0] if real else None
 
 
 def translate(net, keywords, language, seed):
@@ -222,13 +240,7 @@ def translate(net, keywords, language, seed):
         listed = any(ascii_word(c[code], code) == raw for c in CONCEPTS.values())
         if not local and (listed or zipf_frequency(typed, code) > zipf_frequency(typed, "en") + .3):
             local = raw  # already a word in the local language
-        if not local and code != "en":
-            ask = f"Translate the English word \"{typed}\" into {language}. Reply with one {language} word only."
-            with net.disable_adapter():
-                lines = write(net, ask, seed, 8, 6)
-            votes = Counter(re.sub(r"[^a-z]", "", plain((l.split() or [""])[0])) for l in lines)
-            real = [(w, n) for w, n in votes.most_common(1) if n >= 3 and 2 < len(w) < 13 and w in dictionary(code)]
-            local = real[0][0] if real else None
+        local = local or translate_word(net, typed, language, seed)
         if local:
             forms.setdefault(local, typed)
         forms.setdefault(raw, typed)
