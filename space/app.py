@@ -42,8 +42,8 @@ def plain(text):
 
 # Checked local words for common businesses. For any other business the original model suggests the words.
 CODES = {"English": "en", "French": "fr", "German": "de", "Spanish": "es", "Italian": "it", "Dutch": "nl", "Portuguese": "pt"}
-LISTS = json.loads(Path(__file__).with_name("words.json").read_text(encoding="utf-8")) if "__file__" in globals() else {"business": {}, "keywords": {}, "tones": {}}
-TABLE, TRANSLATED, STYLE = LISTS["business"], LISTS["keywords"], LISTS["tones"]
+LISTS = json.loads(Path(__file__).with_name("words.json").read_text(encoding="utf-8")) if "__file__" in globals() else {"business": {}, "keywords": {}, "tones": {}, "concepts": {}, "near": {}}
+TABLE, TRANSLATED, STYLE, CONCEPTS, NEAR = (LISTS[k] for k in ("business", "keywords", "tones", "concepts", "near"))
 ALIAS = {"cafe": "coffee shop", "coffee house": "coffee shop", "coffee bar": "coffee shop", "book store": "bookshop", "bookstore": "bookshop", "florist": "flower shop",
          "patisserie": "pastry shop", "cake shop": "pastry shop", "bike shop": "bike repair shop", "hairdresser": "hair salon", "beauty salon": "nail salon", "fitness studio": "gym",
          "lawyer": "law firm", "ceramics studio": "pottery studio", "travel agent": "travel agency", "estate agency": "real estate agency", "ai company": "AI startup",
@@ -207,15 +207,20 @@ def find_words(net, business, language, seed):
     return words[:4] or [re.sub(r"[^a-z]", "", plain(business))[:12]]
 
 
+def ascii_word(word, code):
+    return re.sub(r"[^a-z]", "", plain(word.lower().translate(UMLAUT) if code == "de" else word))
+
+
 def translate(net, keywords, language, seed):
     """Returns {form of the word in a name: the word the visitor typed}, with the local form first."""
     code, forms = CODES[language], {}
     for typed in keywords:
-        raw = re.sub(r"[^a-z]", "", plain(typed))
+        raw = ascii_word(typed, code)
         if len(raw) < 2:
             continue
         local = TRANSLATED.get(plain(typed), {}).get(code)
-        if not local and zipf_frequency(typed, code) > zipf_frequency(typed, "en") + .3:
+        listed = any(ascii_word(c[code], code) == raw for c in CONCEPTS.values())
+        if not local and (listed or zipf_frequency(typed, code) > zipf_frequency(typed, "en") + .3):
             local = raw  # already a word in the local language
         if not local and code != "en":
             ask = f"Translate the English word \"{typed}\" into {language}. Reply with one {language} word only."
@@ -241,7 +246,7 @@ def beginnings(words, forms, tone, code, seed):
     style = STYLE.get(tone, {}).get(code, [])
     if not forms:
         return words * 5 + [s + rng.choice(words) for s in rng.sample(style, min(4, len(style)))]
-    typed = {re.sub(r"[^a-z]", "", plain(t)) for t in forms.values()}
+    typed = {ascii_word(t, code) for t in forms.values()}
     starts = []
     for f in forms:
         as_typed = f in typed and code != "en"  # mostly the local form, and a few names with the word exactly as typed
@@ -260,7 +265,7 @@ def spelled(name, vocab, parts=3):
 
 def rank(answers, words, forms, ends, code):
     """Keep well-formed names once each. Best are names with a word the visitor gave, about the business, in real local words."""
-    typed = {re.sub(r"[^a-z]", "", plain(t)) for t in forms.values()}
+    typed = {ascii_word(t, code) for t in forms.values()}
     foreign = {f for f in forms if f in typed and code != "en" and any(o != f and forms[o] == forms[f] for o in forms)}
     articles = {"le", "la", "l", "il", "lo", "el", "o", "a"}
     local = ({w for w in dictionary(code, 20000) if len(w) > 2} | set(words) | set(forms) | articles) - foreign
@@ -343,6 +348,39 @@ def compare_slow(*args):
     return original(slow, *args)
 
 
+def near_words(typed, language, seed):
+    """Rarer words close to `typed`, as (local word, English meaning). Uses the checked list, or else the original model."""
+    code, key = CODES[language], plain(typed)
+    if key in NEAR:
+        return [(CONCEPTS[c][code], c) for c in NEAR[key]]
+    same = [c for c, langs in CONCEPTS.items() if ascii_word(langs[code], code) == ascii_word(typed, code)]
+    if same:  # a word that came from the list: offer its neighbours
+        group = next(g for g in NEAR.values() if same[0] in g)
+        return [(CONCEPTS[c][code], c) for c in group if c != same[0]]
+    # The small model knows English best, so it thinks in English first and translates afterwards.
+    with slow.disable_adapter():
+        lines = write(slow, f'List 6 short English words that are close in meaning to "{typed}" and would sound nice in a shop name. '
+                            "Reply with the words only, separated by commas.", seed, 28, 8)
+        lines = [l if l.count(",") < 5 else l.rsplit(",", 1)[0] for l in lines]
+        votes = Counter(w for l in lines for w in dict.fromkeys(ascii_word(w, "en") for w in re.split(r"[,\n]", l)))
+        english = []
+        for w, n in votes.most_common():
+            if n > 1 and 2 < len(w) < 11 and w in dictionary("en") and w not in BLAND and not any(w[:4] == o[:4] for o in [*english, key]):
+                english.append(w)
+        english = english[:5]
+        if code == "en" or not english:
+            return [(w, w) for w in english]
+        lines = write(slow, f"Translate each English word into one {language} word, in the same order: {', '.join(english)}. "
+                            f"Reply with the {language} words only, separated by commas.", seed, 36, 8)
+    out = []
+    for i, w in enumerate(english):
+        votes = Counter(p[i].strip().lower() for p in (l.split("\n")[0].split(",") for l in lines) if len(p) >= len(english) - 1 and len(p) > i)
+        votes = [(t, n) for t, n in votes.most_common(1) if n >= 4 and " " not in t and ascii_word(t, code) in dictionary(code)]
+        if w in CONCEPTS or votes:
+            out.append((CONCEPTS[w][code] if w in CONCEPTS else votes[0][0], w))
+    return out
+
+
 def ideas(keywords, city, seed):
     """Less common words close to each word the visitor gave. The page then checks how many names with them look free."""
     _, _, city, keywords, _ = request("shop", "playful", city, keywords, 5)
@@ -353,22 +391,10 @@ def ideas(keywords, city, seed):
     forms = translate(slow, keywords, language, int(seed))
     for typed in keywords:
         mine = [f for f, t in forms.items() if t == typed]
-        if not mine:
-            continue
-        local = accents(code).get(mine[0], mine[0])
-        ask = (f'List 6 short {language} words that are close in meaning to "{local}"' + (f' ("{typed}" in English)' if local != typed.lower() else "")
-               + f" and would sound nice in a shop name. Reply with the {language} words only, separated by commas.")
-        with slow.disable_adapter():
-            lines = write(slow, ask, int(seed), 36, 10)
-        lines = [l if l.count(",") < 5 else l.rsplit(",", 1)[0] for l in lines]
-        votes = Counter(w for l in lines for w in dict.fromkeys(re.sub(r"[^a-z]", "", plain(w.translate(UMLAUT) if code == "de" else w)) for w in re.split(r"[,\n]", l)))
-        words = []
-        for w, n in votes.most_common():
-            near = any(w.startswith(o[:-1]) or o.startswith(w[:-1]) for o in [*words, *forms])
-            if n > 1 and 2 < len(w) < 10 and w in dictionary(code) and w not in BLAND and not near and not BLOCKED.search(w):
-                words.append(w)
-        shown = [(w, accents(code).get(w, w)) for w in words[:6]]
-        out.append({"typed": typed, "local": mine[0], "words": [{"word": w, "shown": a, "rare": zipf_frequency(a, code) < 3.3} for w, a in shown]})
+        words = [{"word": ascii_word(w, code), "shown": w, "means": c} for w, c in near_words(typed, language, int(seed)) if not BLOCKED.search(c)]
+        words = [w for w in words if 2 < len(w["word"]) < 13 and w["word"] not in forms]
+        if mine and words:
+            out.append({"typed": typed, "local": mine[0], "words": words})
     return json.dumps(out)
 
 

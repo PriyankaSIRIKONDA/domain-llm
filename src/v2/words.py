@@ -121,6 +121,139 @@ pottery studio|clay kiln pot glaze ceramic mud wheel potter pottery tile vase ki
 AI startup|mind neural neuro signal think brain ai intel data logic smart algorithm cloud bot model learn|neurone signal esprit pensee cerveau donnee algorithme intelligen ia calcul|neuron signal geist denken hirn daten algorithm intelligen ki wissen|neurona senal mente idea cerebro dato algoritmo inteligencia ia logica|neurone segnale mente idea cervello dato algoritmo intelligenza ia logica|neuron signaal brein idee denk algoritme intelligen slim data|neuronio sinal mente ideia cerebro dado algoritmo inteligencia ia logica
 """
 
+# rarer words that the live app suggests: English | fr | de | es | it | nl | pt, then which ones go with each keyword
+_CONCEPTS = """
+nectar|nectar|nektar|néctar|nettare|nectar|néctar
+drop|goutte|tropfen|gota|goccia|druppel|gota
+dew|rosée|tau|rocío|rugiada|dauw|orvalho
+foam|écume|schaum|espuma|schiuma|schuim|espuma
+eden|éden|eden|edén|eden|eden|éden
+azure|azur|azur|celeste|azzurro|azuur|celeste
+halo|halo|halo|halo|aureola|halo|halo
+cloud|nuage|wolke|nube|nuvola|wolk|nuvem
+village|village|dorf|aldea|borgo|dorp|aldeia
+square|place|platz|plaza|piazza|plein|praça
+lane|ruelle|gasse|callejón|vicolo|steeg|viela
+nest|nid|nest|nido|nido|nest|ninho
+moss|mousse|moos|musgo|muschio|mos|musgo
+mint|menthe|minze|menta|menta|munt|hortelã
+olive|olive|olive|oliva|oliva|olijf|oliva
+clover|trèfle|klee|trébol|trifoglio|klaver|trevo
+ray|rayon|strahl|rayo|raggio|straal|raio
+amber|ambre|bernstein|ámbar|ambra|amber|âmbar
+dawn|aube|morgenrot|alba|alba|dageraad|aurora
+saffron|safran|safran|azafrán|zafferano|saffraan|açafrão
+dusk|crépuscule|dämmerung|ocaso|tramonto|schemer|crepúsculo
+comet|comète|komet|cometa|cometa|komeet|cometa
+owl|hibou|eule|búho|gufo|uil|coruja
+spark|étincelle|funke|chispa|scintilla|vonk|faísca
+stream|ruisseau|bach|arroyo|ruscello|beek|riacho
+shore|rive|ufer|orilla|riva|oever|margem
+pebble|galet|kiesel|guijarro|ciottolo|kiezel|seixo
+mist|brume|nebel|niebla|nebbia|mist|névoa
+wave|vague|welle|ola|onda|golf|onda
+reef|récif|riff|arrecife|scogliera|rif|recife
+harbour|port|hafen|puerto|porto|haven|porto
+swallow|hirondelle|schwalbe|golondrina|rondine|zwaluw|andorinha
+crumb|miette|krümel|miga|briciola|kruimel|migalha
+button|bouton|knopf|botón|bottone|knoop|botão
+sparrow|moineau|spatz|gorrión|passero|mus|pardal
+nook|recoin|nische|rincón|nicchia|nis|recanto
+arch|arche|bogen|arco|arco|boog|arco
+hearth|foyer|herd|hogar|focolare|haard|lareira
+hut|cabane|hütte|cabaña|capanna|hut|cabana
+tribe|tribu|stamm|tribu|tribù|stam|tribo
+root|racine|wurzel|raíz|radice|wortel|raiz
+breeze|brise|brise|brisa|brezza|bries|brisa
+treasure|trésor|schatz|tesoro|tesoro|schat|tesouro
+copper|cuivre|kupfer|cobre|rame|koper|cobre
+indigo|indigo|indigo|índigo|indaco|indigo|índigo
+cobalt|cobalt|kobalt|cobalto|cobalto|kobalt|cobalto
+sapphire|saphir|saphir|zafiro|zaffiro|saffier|safira
+ruby|rubis|rubin|rubí|rubino|robijn|rubi
+coral|corail|koralle|coral|corallo|koraal|coral
+poppy|coquelicot|mohn|amapola|papavero|klaproos|papoila
+ember|braise|glut|brasa|brace|gloed|brasa
+shadow|ombre|schatten|sombra|ombra|schaduw|sombra
+velvet|velours|samt|terciopelo|velluto|fluweel|veludo
+feather|plume|feder|pluma|piuma|veer|pluma
+lynx|lynx|luchs|lince|lince|lynx|lince
+otter|loutre|otter|nutria|lontra|otter|lontra
+wolf|loup|wolf|lobo|lupo|wolf|lobo
+oak|chêne|eiche|roble|quercia|eik|carvalho
+bee|abeille|biene|abeja|ape|bij|abelha
+bergamot|bergamote|bergamotte|bergamota|bergamotto|bergamot|bergamota
+slate|ardoise|schiefer|pizarra|ardesia|leisteen|ardósia
+flint|silex|feuerstein|sílex|selce|vuursteen|sílex
+pine|pin|kiefer|pino|pino|den|pinho
+fern|fougère|farn|helecho|felce|varen|avenca
+orchard|verger|obstgarten|huerto|frutteto|boomgaard|pomar
+meadow|prairie|wiese|pradera|prato|weide|prado
+ivy|lierre|efeu|hiedra|edera|klimop|hera
+wish|voeu|wunsch|deseo|desiderio|wens|desejo
+voyage|voyage|reise|viaje|viaggio|reis|viagem
+soul|âme|seele|alma|anima|ziel|alma
+joy|joie|freude|alegría|gioia|vreugde|alegria
+snail|escargot|schnecke|caracol|lumaca|slak|caracol
+calm|calme|ruhe|calma|calma|rust|calma
+arrow|flèche|pfeil|flecha|freccia|pijl|flecha
+lightning|éclair|blitz|relámpago|lampo|bliksem|relâmpago
+falcon|faucon|falke|halcón|falco|valk|falcão
+compass|boussole|kompass|brújula|bussola|kompas|bússola
+key|clé|schlüssel|llave|chiave|sleutel|chave
+line|ligne|linie|línea|linea|lijn|linha
+patina|patine|patina|pátina|patina|patina|pátina
+workshop|atelier|werkstatt|taller|bottega|werkplaats|oficina
+thread|fil|faden|hilo|filo|draad|fio
+frost|givre|frost|escarcha|brina|vorst|geada
+summit|sommet|gipfel|cima|vetta|top|cume
+wonder|merveille|wunder|maravilla|meraviglia|wonder|maravilha
+path|sentier|pfad|sendero|sentiero|pad|trilho
+"""
+
+_NEAR = """
+sip|nectar drop dew foam
+heaven|eden azure halo cloud
+local|village square lane nest
+green|moss mint olive clover
+sun|ray amber dawn saffron
+moon|halo dusk comet owl
+star|comet spark ray halo
+river|stream shore pebble mist
+sea|wave reef foam harbour
+sky|azure cloud swallow dawn
+little|crumb button sparrow pebble
+corner|nook lane square arch
+home|nest hearth hut nook
+family|tribe root nest hearth
+fresh|mint dew breeze dawn
+golden|amber saffron treasure copper
+blue|azure indigo cobalt sapphire
+red|ruby coral poppy ember
+morning|dawn dew mist swallow
+night|dusk shadow owl velvet
+bird|swallow sparrow feather nest
+fox|lynx otter wolf owl
+bear|otter wolf lynx oak
+honey|bee nectar amber clover
+lemon|bergamot mint nectar olive
+stone|slate flint pebble cobalt
+forest|oak pine fern moss
+garden|orchard meadow ivy clover
+dream|cloud wish voyage mist
+heart|soul joy ember wish
+slow|snail breeze calm stream
+fast|arrow lightning falcon comet
+smart|owl compass key spark
+modern|line cobalt key arrow
+vintage|velvet patina copper slate
+craft|workshop thread copper oak
+north|frost compass pine summit
+magic|spark wonder halo wish
+cloud|mist breeze feather azure
+bridge|arch path shore stream
+"""
+
 # tone | six words per language, usable with any noun
 _TONES = """
 playful|happy jolly pop hop wink giggle|hop coucou malice pirouette zeste youpi|hopp munter klecks purzel quirl froh|chispa pillo saltarin guino alegre salsa|allegria brio salto capriola frizzo ciao|vrolijk hupsakee knipoog spetter blij hop|alegria pulo faisca traquina festa riso
@@ -217,11 +350,14 @@ NAMES = {k: v.lower().split() for k, v in NAMES.items()}
 BUSINESS = {r[0]: dict(zip(LANGS, ([tuple((w + ":").split(":")[:2]) for w in cell.split()] for cell in r[1:]))) for r in _rows(_BUSINESS)}
 MORE = {r[0]: dict(zip(LANGS, ([w.split(":")[0] for w in cell.split()] for cell in r[1:]))) for r in _rows(_MORE)}
 FITS = {r[0]: dict(zip(LANGS, (c.split() for c in r[1:]))) for r in _rows(_FITS)}
+CONCEPTS = {r[0]: dict(zip(LANGS, r)) for r in _rows(_CONCEPTS)}
+NEAR = {r[0]: r[1].split() for r in _rows(_NEAR)}
 TONES = {r[0]: dict(zip(LANGS, (c.split() for c in r[1:]))) for r in _rows(_TONES)}
 KEYWORDS = {r[0]: dict(zip(LANGS, r)) for r in _rows(_KEYWORDS)}
 COUNTRIES = {r[0]: dict(name=r[1], lang=r[2], ends=r[3].split(), cities=r[4].split()) for r in _rows(_COUNTRIES)}
 TEST_BUSINESS = ["coffee shop", "wine bar", "surf school", "bookshop", "bike repair shop", "law firm", "pottery studio", "AI startup"]
 assert all(set(v) == set(LANGS) and all(v.values()) for v in BUSINESS.values())
 assert all(set(v) == set(LANGS) and all(len(x) == 6 for x in v.values()) for v in TONES.values())
+assert all(len(v) == 7 for v in CONCEPTS.values()) and set(NEAR) == set(KEYWORDS) and all(set(v) <= set(CONCEPTS) for v in NEAR.values())
 assert all(len(v) == 7 for v in KEYWORDS.values()) and set(TEST_BUSINESS) == set(FITS) <= set(BUSINESS)
 assert all(set(v) == set(LANGS) and all(len(x) == 4 for x in v.values()) for v in {**BUSINESS, **MORE}.values())

@@ -267,11 +267,11 @@ async function rarer(){
   const rows=[];
   for(const g of mine.ideas){
     const words=await Promise.all(g.words.map(async w=>({...w,odds:await odds(w.word,res)}))), own=await odds(g.local,res);
-    words.sort((a,b)=>(b.odds?.free||0)-(a.odds?.free||0)||b.rare-a.rare);
+    words.sort((a,b)=>(b.odds?.free||0)-(a.odds?.free||0));
     const good=words.filter(w=>!w.odds||w.odds.free>0).slice(0,4); if(!good.length) continue;
     const row=el("div"), box=el("div"), shown=res.spelling?.[g.local]||g.local;
     row.style.display="block"; row.append(el("h3","",`Instead of “${g.typed}”${shown!==g.typed.toLowerCase()?` (${shown})`:""}, ${chance(own)}`),box);
-    for(const w of good){const k=el("button","",w.shown); k.type="button"; k.append(el("span","",(w.rare?"Rare word, ":"")+chance(w.odds)));
+    for(const w of good){const k=el("button","",w.shown); k.type="button"; if(w.means!==w.shown) k.append(el("span","","means "+w.means)); k.append(el("span","",chance(w.odds)));
       k.onclick=()=>{$("biz").value=v.biz; $("city").value=v.city; $("tone").value=v.tone; $("count").value=v.n;
         $("kw").value=v.kw.split(/[,;]/).map(x=>x.trim()).map(x=>x.toLowerCase()===g.typed.toLowerCase()?w.shown:x).join(", "); scrollTo({top:0}); $("form").requestSubmit()};
       box.append(k)}

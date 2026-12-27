@@ -7,7 +7,7 @@ import random
 import re
 from pathlib import Path
 
-from src.v2.words import (BUSINESS, CHEZ, COUNTRIES, INDIA, KEYWORDS, LANGUAGE, LOCAL_CITY, MORE, NAMES, SAFE_LOOKALIKE, TEST_BUSINESS,
+from src.v2.words import (BUSINESS, CONCEPTS, CHEZ, COUNTRIES, INDIA, KEYWORDS, LANGUAGE, LOCAL_CITY, MORE, NAMES, NEAR, SAFE_LOOKALIKE, TEST_BUSINESS,
                           TONES, UNSAFE_TEST, UNSAFE_TRAIN)
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -143,7 +143,7 @@ def main():
         print(name, len(rows))
     table = {b: {lang: [w for w, _ in words] for lang, words in langs.items()} for b, langs in BUSINESS.items()} | MORE
     # the checked words that the live app looks up
-    (ROOT / "space" / "words.json").write_text(json.dumps({"business": table, "keywords": KEYWORDS, "tones": TONES}), encoding="utf-8")
+    (ROOT / "space" / "words.json").write_text(json.dumps({"business": table, "keywords": KEYWORDS, "tones": TONES, "concepts": CONCEPTS, "near": NEAR}, ensure_ascii=False), encoding="utf-8")
 
 
 if __name__ == "__main__":

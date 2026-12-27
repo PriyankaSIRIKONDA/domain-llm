@@ -31,6 +31,8 @@ def app_logic(skip=()):
     space["TABLE"].update({b: w for b, w in table["business"].items() if b not in skip})
     space["TRANSLATED"].update(table["keywords"])
     space["STYLE"].update(table["tones"])
+    space["CONCEPTS"].update(table["concepts"])
+    space["NEAR"].update(table["near"])
     return space
 
 
