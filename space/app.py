@@ -137,7 +137,7 @@ def read(net, text):
     out = net(ids[:, :-1], use_cache=True)
     last = net(ids[:, -1:], past_key_values=out.past_key_values, use_cache=True)
     chance = last.logits[0, -1].float().softmax(-1)[tok("- a", add_special_tokens=False)["input_ids"][0]].item()
-    last.past_key_values.crop(ids.shape[1] - 1)
+    last.past_key_values.crop(-1)
     return ids, last.past_key_values, chance
 
 
