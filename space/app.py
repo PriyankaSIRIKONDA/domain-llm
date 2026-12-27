@@ -171,15 +171,31 @@ def finish(net, ids, cache, starts, seed):
     return ["- " + (s + t).split("\n")[0] for s, t in zip(starts, tok.batch_decode(out[:, full.shape[1]:], skip_special_tokens=True))]
 
 
+# Words that fit any business, so they say nothing about this one.
+BLAND = set("""shop shops store stores customer customers client clients business company firm startup startups service services product products new people owner employee manager team city
+magasin commerce entreprise boutique produit produits affaires societe nouveau ville equipe client patron
+laden geschaeft kunde kunden firma firmen betrieb betriebe unternehmen mitarbeiter produkt produkte beruf neu stadt dienst partner chef
+tienda negocio cliente clientes empresa producto productos servicio nuevo ciudad equipo dueno local
+negozio clienti azienda prodotto prodotti servizio nuovo citta squadra titolare
+winkel klant klanten bedrijf product producten dienst nieuw stad eigenaar
+loja negocios produto produtos servico novo cidade equipe dono""".split())
+
+
 def find_words(net, business, language, seed):
     """Ask the original model for local words several times, and keep the four real words it suggests most often.
     Small models sometimes invent words, so each one is checked against a dictionary."""
-    ask = f"List 5 common {language} nouns that people connect with this business: {business}. Reply with the {language} words only, separated by commas."
+    ask = (f"Business: {business}. List 5 short {language} words for things you see, use or make there. "
+           f"Do not use general words like shop, customer or company. Reply with the {language} words only, separated by commas.")
     with net.disable_adapter():
         lines = write(net, ask, seed, 26, 10)
     lines = [l if l.count(",") < 4 else l.rsplit(",", 1)[0] for l in lines]  # the last word may be cut off
     counts = Counter(w for line in lines for w in dict.fromkeys(re.sub(r"[^a-z]", "", plain(w)) for w in re.split(r"[,\n]", line)) if 2 < len(w) < 12)
-    return [w for w, _ in counts.most_common() if w in dictionary(CODES[language])][:4] or [re.sub(r"[^a-z]", "", plain(business))[:12]]
+    words = []
+    for w, _ in counts.most_common():
+        same = any(w.startswith(o[:-1]) or o.startswith(w[:-1]) for o in words)  # libro, libros
+        if w in dictionary(CODES[language]) and w not in BLAND and not same:
+            words.append(w)
+    return words[:4] or [re.sub(r"[^a-z]", "", plain(business))[:12]]
 
 
 def beginnings(words, keywords, tone, code, seed):
