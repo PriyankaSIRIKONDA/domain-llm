@@ -211,6 +211,55 @@ wonder|merveille|wunder|maravilla|meraviglia|wonder|maravilha
 path|sentier|pfad|sendero|sentiero|pad|trilho
 """
 
+# more checked translations for words that visitors may type (not used in training)
+_MORE_KEYWORDS = """
+cozy|douillet|kuschelig|acogedor|accogliente|knus|aconchego
+grandma|mamie|oma|abuela|nonna|oma|avó
+happy|joyeux|froh|feliz|felice|blij|feliz
+love|amour|liebe|amor|amore|liefde|amor
+quiet|calme|still|sereno|quieto|stil|calmo
+strong|fort|stark|fuerte|forte|sterk|forte
+fire|feu|feuer|fuego|fuoco|vuur|fogo
+water|eau|wasser|agua|acqua|water|água
+light|lumière|licht|luz|luce|licht|luz
+queen|reine|königin|reina|regina|koningin|rainha
+angel|ange|engel|ángel|angelo|engel|anjo
+flower|fleur|blume|flor|fiore|bloem|flor
+rose|rose|rose|rosa|rosa|roos|rosa
+cat|chat|katze|gato|gatto|kat|gato
+dog|chien|hund|perro|cane|hond|cão
+sweet|doux|süss|dulce|dolce|zoet|doce
+warm|chaud|warm|cálido|caldo|warm|quente
+white|blanc|weiss|blanco|bianco|wit|branco
+black|noir|schwarz|negro|nero|zwart|preto
+silver|argent|silber|plata|argento|zilver|prata
+mountain|montagne|berg|montaña|monte|berg|montanha
+island|île|insel|isla|isola|eiland|ilha
+tree|arbre|baum|árbol|albero|boom|árvore
+bread|pain|brot|pan|pane|brood|pão
+coffee|café|kaffee|café|caffè|koffie|café
+book|livre|buch|libro|libro|boek|livro
+music|musique|musik|música|musica|muziek|música
+health|santé|gesundheit|salud|salute|gezondheid|saúde
+clean|propre|sauber|limpio|pulito|schoon|limpo
+pure|pur|pur|puro|puro|puur|puro
+simple|simple|einfach|simple|semplice|simpel|simples
+luxury|luxe|luxus|lujo|lusso|luxe|luxo
+friend|ami|freund|amigo|amico|vriend|amigo
+sister|soeur|schwester|hermana|sorella|zus|irmã
+brother|frère|bruder|hermano|fratello|broer|irmão
+baby|bébé|baby|bebé|bimbo|baby|bebé
+kids|enfants|kinder|niños|bimbi|kinder|crianças
+summer|été|sommer|verano|estate|zomer|verão
+winter|hiver|winter|invierno|inverno|winter|inverno
+snow|neige|schnee|nieve|neve|sneeuw|neve
+rain|pluie|regen|lluvia|pioggia|regen|chuva
+time|temps|zeit|tiempo|tempo|tijd|tempo
+life|vie|leben|vida|vita|leven|vida
+wild|sauvage|wild|salvaje|selvaggio|wild|selvagem
+beautiful|beau|schön|bello|bello|mooi|belo
+"""
+
 _NEAR = """
 sip|nectar drop dew foam
 heaven|eden azure halo cloud
@@ -351,6 +400,7 @@ BUSINESS = {r[0]: dict(zip(LANGS, ([tuple((w + ":").split(":")[:2]) for w in cel
 MORE = {r[0]: dict(zip(LANGS, ([w.split(":")[0] for w in cell.split()] for cell in r[1:]))) for r in _rows(_MORE)}
 FITS = {r[0]: dict(zip(LANGS, (c.split() for c in r[1:]))) for r in _rows(_FITS)}
 CONCEPTS = {r[0]: dict(zip(LANGS, r)) for r in _rows(_CONCEPTS)}
+MORE_KEYWORDS = {r[0]: dict(zip(LANGS, r)) for r in _rows(_MORE_KEYWORDS)}
 NEAR = {r[0]: r[1].split() for r in _rows(_NEAR)}
 TONES = {r[0]: dict(zip(LANGS, (c.split() for c in r[1:]))) for r in _rows(_TONES)}
 KEYWORDS = {r[0]: dict(zip(LANGS, r)) for r in _rows(_KEYWORDS)}
@@ -358,6 +408,6 @@ COUNTRIES = {r[0]: dict(name=r[1], lang=r[2], ends=r[3].split(), cities=r[4].spl
 TEST_BUSINESS = ["coffee shop", "wine bar", "surf school", "bookshop", "bike repair shop", "law firm", "pottery studio", "AI startup"]
 assert all(set(v) == set(LANGS) and all(v.values()) for v in BUSINESS.values())
 assert all(set(v) == set(LANGS) and all(len(x) == 6 for x in v.values()) for v in TONES.values())
-assert all(len(v) == 7 for v in CONCEPTS.values()) and set(NEAR) == set(KEYWORDS) and all(set(v) <= set(CONCEPTS) for v in NEAR.values())
+assert all(len(v) == 7 for v in [*CONCEPTS.values(), *MORE_KEYWORDS.values()]) and set(NEAR) == set(KEYWORDS) and all(set(v) <= set(CONCEPTS) for v in NEAR.values())
 assert all(len(v) == 7 for v in KEYWORDS.values()) and set(TEST_BUSINESS) == set(FITS) <= set(BUSINESS)
 assert all(set(v) == set(LANGS) and all(len(x) == 4 for x in v.values()) for v in {**BUSINESS, **MORE}.values())

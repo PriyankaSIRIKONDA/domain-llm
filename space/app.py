@@ -237,7 +237,7 @@ def translate(net, keywords, language, seed):
         raw = ascii_word(typed, code)
         if len(raw) < 2:
             continue
-        local = TRANSLATED.get(plain(typed), {}).get(code)
+        local = ascii_word(TRANSLATED.get(plain(typed), {}).get(code, ""), code)
         listed = any(ascii_word(c[code], code) == raw for c in CONCEPTS.values())
         if not local and (listed or zipf_frequency(typed, code) > zipf_frequency(typed, "en") + .3):
             local = raw  # already a word in the local language
@@ -332,7 +332,10 @@ def answer(net, *args):
     forms = translate(net, keywords, where["language"], int(seed))
     names = finish(net, ids, cache, beginnings(words, forms, tone, code, int(seed)), int(seed))
     spelling = {w: accents(code).get(w, w) for w in [*words, *forms]}
-    return json.dumps({**where, "refused": "", "words": words, "forms": forms, "spelling": spelling,
+    checked = {ascii_word(t[code], code): t[code] for t in [*TRANSLATED.values(), *CONCEPTS.values()]}
+    spelling.update({f: checked[f] for f in forms if checked.get(f, f) != f})
+    guessed = [f for f, typed in forms.items() if f != ascii_word(typed, code) and f not in checked]  # translated by the model
+    return json.dumps({**where, "refused": "", "words": words, "forms": forms, "spelling": spelling, "guessed": guessed,
                        "names": rank(names, words, forms, where["ends"], code)[:count + 8]})
 
 
@@ -387,9 +390,9 @@ def near_words(typed, language, seed):
                             f"Reply with the {language} words only, separated by commas.", seed, 36, 8)
     out = []
     for i, w in enumerate(english):
-        votes = Counter(p[i].strip().lower() for p in (l.split("\n")[0].split(",") for l in lines) if len(p) >= len(english) - 1 and len(p) > i)
+        votes = Counter(p[i].strip(" .").lower() for p in (l.split("\n")[0].split(",") for l in lines) if len(p) >= len(english) - 1 and len(p) > i)
         votes = [(t, n) for t, n in votes.most_common(1) if n >= 4 and " " not in t and ascii_word(t, code) in dictionary(code)]
-        if w in CONCEPTS or votes:
+        if w in CONCEPTS or (votes and votes[0][0] != w):
             out.append((CONCEPTS[w][code] if w in CONCEPTS else votes[0][0], w))
     return out
 

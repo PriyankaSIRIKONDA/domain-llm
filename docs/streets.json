@@ -26,21 +26,92 @@
    ],
    "names": [
     "gorgeecafe.fr",
-    "paradismoka.fr",
-    "arome.fr",
-    "tasseanne.fr",
-    "blanccafe.fr",
-    "purarome.fr",
-    "mokaheaven.fr",
-    "gorgeetasse.fr",
-    "essentielcafe.fr",
-    "cafeheaven.fr",
-    "paradisarome.com",
-    "tasseheaven.fr",
-    "gorgeemoka.com"
-   ]
+    "paradistasse.fr",
+    "mokagorgee.fr",
+    "cafeparadis.fr",
+    "aromegorgee.fr",
+    "heavenmoka.fr",
+    "siptasse.fr",
+    "gorgeemoka.fr",
+    "gorgeearome.fr",
+    "paradiscafe.fr",
+    "paradisarome.fr",
+    "cafegorgee.com",
+    "gorgeetasse.com"
+   ],
+   "forms": {
+    "gorgee": "sip",
+    "sip": "sip",
+    "paradis": "heaven",
+    "heaven": "heaven"
+   },
+   "guessed": [],
+   "spelling": {
+    "cafe": "café",
+    "moka": "moka",
+    "tasse": "tasse",
+    "arome": "arôme",
+    "gorgee": "gorgee",
+    "sip": "sip",
+    "paradis": "paradis",
+    "heaven": "heaven"
+   }
   },
-  "was": "- cafésipheaven.fr\n- café-heaven.com\n- sipheavenparis.com\n- café-siphé.free.fr\n- café-parisheaven.net"
+  "was": "- cafésipheaven.fr\n- café-heaven.com\n- sipheavenparis.com\n- café-siphé.free.fr\n- café-parisheaven.net",
+  "ideas": [
+   {
+    "typed": "sip",
+    "local": "gorgee",
+    "words": [
+     {
+      "word": "nectar",
+      "shown": "nectar",
+      "means": "nectar"
+     },
+     {
+      "word": "goutte",
+      "shown": "goutte",
+      "means": "drop"
+     },
+     {
+      "word": "rosee",
+      "shown": "rosée",
+      "means": "dew"
+     },
+     {
+      "word": "ecume",
+      "shown": "écume",
+      "means": "foam"
+     }
+    ]
+   },
+   {
+    "typed": "heaven",
+    "local": "paradis",
+    "words": [
+     {
+      "word": "eden",
+      "shown": "éden",
+      "means": "eden"
+     },
+     {
+      "word": "azur",
+      "shown": "azur",
+      "means": "azure"
+     },
+     {
+      "word": "halo",
+      "shown": "halo",
+      "means": "halo"
+     },
+     {
+      "word": "nuage",
+      "shown": "nuage",
+      "means": "cloud"
+     }
+    ]
+   }
+  ]
  },
  {
   "label": "Surf school in Lisbon",
@@ -48,7 +119,7 @@
    "biz": "surf school",
    "city": "Lisbon",
    "tone": "playful",
-   "kw": "",
+   "kw": "sun, sea",
    "n": 8
   },
   "seed": 1,
@@ -68,25 +139,96 @@
     "mare"
    ],
    "names": [
-    "ondaestilo.pt",
-    "pranchaamalia.pt",
-    "festamare.pt",
-    "alegriamareta.pt",
-    "surfflor.com",
-    "pulosurf.com",
-    "marepulo.com",
-    "ondaescola.pt",
-    "pranchaalegria.pt",
-    "risomare.com",
-    "surfestilo.com",
-    "mareaspas.com",
-    "pranchaestilo.com",
-    "ondaflamejao.pt",
-    "surffaisca.pt",
-    "mareginal.pt"
-   ]
+    "surfsol.pt",
+    "maronda.pt",
+    "solmareira.pt",
+    "marprancha.pt",
+    "sunonda.pt",
+    "seasurf.pt",
+    "maresol.pt",
+    "pranchamar.pt",
+    "solonda.pt",
+    "surfmar.pt",
+    "ondamar.pt",
+    "maremar.pt",
+    "marealento.pt",
+    "sunprancha.pt",
+    "solsurf.com",
+    "ondasol.com"
+   ],
+   "forms": {
+    "sol": "sun",
+    "sun": "sun",
+    "mar": "sea",
+    "sea": "sea"
+   },
+   "guessed": [],
+   "spelling": {
+    "surf": "surf",
+    "onda": "onda",
+    "prancha": "prancha",
+    "mare": "maré",
+    "sol": "sol",
+    "sun": "sun",
+    "mar": "mar",
+    "sea": "sea"
+   }
   },
-  "was": "- SurfSchoolLisbon.pt\n- PlayfulSurfSchool.com\n- Surfer'sDenLisbon.com\n- SurfFunLisbon.pt\n- BreezyBoards.com\n- WaverlyWavesLisbon.com\n- WaveWizardLisbon.com\n- SurfLifeLisbon.pt"
+  "was": "- Sunlit Waves\n- Lisbon\n- Blue Horizon School\n- SeaSide Surf Academy\n- Sunny Coast Adventures\n- WavePlay Lisbon\n- BlueDream Surf School\n- Coral Cove School of Surfs\n- Sunshine Coast Academy\n- Seaweed Surf School\n- Horizon Beach Academy",
+  "ideas": [
+   {
+    "typed": "sun",
+    "local": "sol",
+    "words": [
+     {
+      "word": "raio",
+      "shown": "raio",
+      "means": "ray"
+     },
+     {
+      "word": "ambar",
+      "shown": "âmbar",
+      "means": "amber"
+     },
+     {
+      "word": "aurora",
+      "shown": "aurora",
+      "means": "dawn"
+     },
+     {
+      "word": "acafrao",
+      "shown": "açafrão",
+      "means": "saffron"
+     }
+    ]
+   },
+   {
+    "typed": "sea",
+    "local": "mar",
+    "words": [
+     {
+      "word": "onda",
+      "shown": "onda",
+      "means": "wave"
+     },
+     {
+      "word": "recife",
+      "shown": "recife",
+      "means": "reef"
+     },
+     {
+      "word": "espuma",
+      "shown": "espuma",
+      "means": "foam"
+     },
+     {
+      "word": "porto",
+      "shown": "porto",
+      "means": "harbour"
+     }
+    ]
+   }
+  ]
  },
  {
   "label": "Bookshop in Berlin",
@@ -114,22 +256,63 @@
     "kapitel"
    ],
    "names": [
+    "nachtbuch.de",
+    "seitenacht.de",
+    "kapitelnacht.de",
+    "nightbuch.de",
     "buchnacht.de",
     "nachtseite.de",
-    "kapitelstern.de",
-    "geschichte.de",
-    "seitegruen.de",
-    "weisskapitel.de",
-    "einsbuch.de",
-    "purseite.de",
-    "nachtbuch.de",
-    "klarkapitel.com",
+    "nachtkapitel.de",
     "nachtgeschichte.de",
+    "geschichtenacht.de",
     "buchnight.de",
-    "seiteerde.studio"
-   ]
+    "nightseite.de",
+    "seitenight.de",
+    "nightkapitel.com"
+   ],
+   "forms": {
+    "nacht": "night",
+    "night": "night"
+   },
+   "guessed": [],
+   "spelling": {
+    "buch": "buch",
+    "seite": "seite",
+    "geschichte": "geschichte",
+    "kapitel": "kapitel",
+    "nacht": "nacht",
+    "night": "night"
+   }
   },
-  "was": "- bkchslb-berlin.de\n- bkchslb.com\n- nkt-night-shop.de\n- bkchslb-nacht.shop\n- bkchslb.at"
+  "was": "- bkchslb-berlin.de\n- bkchslb.com\n- nkt-night-shop.de\n- bkchslb-nacht.shop\n- bkchslb.at",
+  "ideas": [
+   {
+    "typed": "night",
+    "local": "nacht",
+    "words": [
+     {
+      "word": "daemmerung",
+      "shown": "dämmerung",
+      "means": "dusk"
+     },
+     {
+      "word": "schatten",
+      "shown": "schatten",
+      "means": "shadow"
+     },
+     {
+      "word": "eule",
+      "shown": "eule",
+      "means": "owl"
+     },
+     {
+      "word": "samt",
+      "shown": "samt",
+      "means": "velvet"
+     }
+    ]
+   }
+  ]
  },
  {
   "label": "Wine bar in Florence",
@@ -158,21 +341,62 @@
    ],
    "names": [
     "lunavino.it",
-    "calicepallina.it",
-    "cantinaorso.it",
-    "orotappo.it",
-    "vinoorso.it",
-    "setacalice.it",
+    "tappoluna.it",
+    "mooncalice.it",
+    "cantinaluna.it",
+    "vinomoon.it",
+    "vinoluna.it",
     "lunatappo.it",
-    "coronavino.it",
-    "vellutocalice.com",
-    "lunacantina.it",
-    "tappoemoona.it",
-    "calicecenere.it",
-    "vinoemo.it"
-   ]
+    "lunacalice.it",
+    "caliceluna.it",
+    "lunacantina.com",
+    "moonvino.it",
+    "moontappo.it",
+    "tappomoon.it"
+   ],
+   "forms": {
+    "luna": "moon",
+    "moon": "moon"
+   },
+   "guessed": [],
+   "spelling": {
+    "vino": "vino",
+    "tappo": "tappo",
+    "cantina": "cantina",
+    "calice": "calice",
+    "luna": "luna",
+    "moon": "moon"
+   }
   },
-  "was": "- MoonBarIt.it\n- MoonBarCom.it\n- LuxeWineMoon.it\n- MoonBarIt.com\n- LuxuryWineMoon.com"
+  "was": "- MoonBarIt.it\n- MoonBarCom.it\n- LuxeWineMoon.it\n- MoonBarIt.com\n- LuxuryWineMoon.com",
+  "ideas": [
+   {
+    "typed": "moon",
+    "local": "luna",
+    "words": [
+     {
+      "word": "aureola",
+      "shown": "aureola",
+      "means": "halo"
+     },
+     {
+      "word": "tramonto",
+      "shown": "tramonto",
+      "means": "dusk"
+     },
+     {
+      "word": "cometa",
+      "shown": "cometa",
+      "means": "comet"
+     },
+     {
+      "word": "gufo",
+      "shown": "gufo",
+      "means": "owl"
+     }
+    ]
+   }
+  ]
  },
  {
   "label": "Pottery studio in Madrid",
@@ -180,7 +404,7 @@
    "biz": "pottery studio",
    "city": "Madrid",
    "tone": "eco-conscious",
-   "kw": "",
+   "kw": "stone, forest",
    "n": 8
   },
   "seed": 1,
@@ -200,22 +424,95 @@
     "vasija"
    ],
    "names": [
-    "barroverde.es",
-    "hornoartesa.es",
-    "vasijaartesano.es",
-    "hojaarcilla.es",
-    "raizvasija.es",
-    "arcillaartesano.es",
-    "verdevasija.es",
-    "barroartesa.es",
-    "hornoartesano.es",
-    "vasijaartesa.com",
-    "barromadrid.es",
-    "vasijauno.com",
-    "musgovasija.com"
-   ]
+    "piedraarcilla.es",
+    "bosquebarro.es",
+    "forestarcilla.es",
+    "hornopiedra.es",
+    "barroforest.es",
+    "vasijapiedra.es",
+    "stonehorno.es",
+    "arcillabosque.es",
+    "arcillapiedra.es",
+    "piedrabarro.es",
+    "barropiedra.es",
+    "piedravasija.es",
+    "bosquehorno.es",
+    "hornobosque.es",
+    "bosquevasija.es",
+    "forestbarro.es"
+   ],
+   "forms": {
+    "piedra": "stone",
+    "stone": "stone",
+    "bosque": "forest",
+    "forest": "forest"
+   },
+   "guessed": [],
+   "spelling": {
+    "arcilla": "arcilla",
+    "barro": "barro",
+    "horno": "horno",
+    "vasija": "vasija",
+    "piedra": "piedra",
+    "stone": "stone",
+    "bosque": "bosque",
+    "forest": "forest"
+   }
   },
-  "was": "- poterieecologica.es\n- arteceriaverde.com\n- cerámicaamigable.es\n- maderaeco.se\n- vellanecolaborativo.com\n- terracottaecolotecnologia.es\n- arcilloambiental.com\n- ladrillosverdes.es"
+  "ideas": [
+   {
+    "typed": "stone",
+    "local": "piedra",
+    "words": [
+     {
+      "word": "pizarra",
+      "shown": "pizarra",
+      "means": "slate"
+     },
+     {
+      "word": "silex",
+      "shown": "sílex",
+      "means": "flint"
+     },
+     {
+      "word": "guijarro",
+      "shown": "guijarro",
+      "means": "pebble"
+     },
+     {
+      "word": "cobalto",
+      "shown": "cobalto",
+      "means": "cobalt"
+     }
+    ]
+   },
+   {
+    "typed": "forest",
+    "local": "bosque",
+    "words": [
+     {
+      "word": "roble",
+      "shown": "roble",
+      "means": "oak"
+     },
+     {
+      "word": "pino",
+      "shown": "pino",
+      "means": "pine"
+     },
+     {
+      "word": "helecho",
+      "shown": "helecho",
+      "means": "fern"
+     },
+     {
+      "word": "musgo",
+      "shown": "musgo",
+      "means": "moss"
+     }
+    ]
+   }
+  ]
  },
  {
   "label": "Bakery in Montreal",
@@ -243,22 +540,63 @@
     "fournil"
    ],
    "names": [
-    "fournilmiel.ca",
-    "boulangeriehop.ca",
-    "hoppain.ca",
-    "mielboulangerie.ca",
-    "painmise.com",
-    "coucoufournil.com",
-    "miecremerie.com",
-    "mieblanc.com",
-    "mieeclat.com",
+    "mielpain.ca",
+    "miemiel.ca",
+    "fournilhoney.ca",
     "boulangeriehoney.ca",
+    "mielfournil.ca",
+    "mielboulangerie.ca",
+    "painmiel.com",
     "mielmie.com",
-    "miepain.com",
-    "zestefournil.com"
-   ]
+    "fournilmiel.com",
+    "boulangeriemiel.com",
+    "honeypain.ca",
+    "painhoney.ca",
+    "honeymie.com"
+   ],
+   "forms": {
+    "miel": "honey",
+    "honey": "honey"
+   },
+   "guessed": [],
+   "spelling": {
+    "boulangerie": "boulangerie",
+    "pain": "pain",
+    "mie": "mie",
+    "fournil": "fournil",
+    "miel": "miel",
+    "honey": "honey"
+   }
   },
-  "was": "- beahon.com\n- boulangerie-honey.ca\n- amandines-bakery.com\n- montral-honey.com\n- patisserie-maniere-ca"
+  "was": "- beahon.com\n- boulangerie-honey.ca\n- amandines-bakery.com\n- montral-honey.com\n- patisserie-maniere-ca",
+  "ideas": [
+   {
+    "typed": "honey",
+    "local": "miel",
+    "words": [
+     {
+      "word": "abeille",
+      "shown": "abeille",
+      "means": "bee"
+     },
+     {
+      "word": "nectar",
+      "shown": "nectar",
+      "means": "nectar"
+     },
+     {
+      "word": "ambre",
+      "shown": "ambre",
+      "means": "amber"
+     },
+     {
+      "word": "trefle",
+      "shown": "trèfle",
+      "means": "clover"
+     }
+    ]
+   }
+  ]
  },
  {
   "label": "Bike repair shop in Utrecht",
@@ -286,22 +624,63 @@
     "spaak"
    ],
    "names": [
+    "snelfiets.nl",
+    "wielsnel.nl",
+    "pedaalfast.nl",
+    "spaaksnel.nl",
+    "fastfiets.nl",
+    "fietssnel.nl",
+    "snelwiel.nl",
     "snelpedaal.nl",
-    "wielvrolijk.nl",
-    "labspaak.nl",
+    "pedaalsnel.nl",
+    "snelspaak.nl",
     "fietsfast.nl",
-    "pedaalfijn.nl",
-    "toekomstspaak.nl",
-    "novawiel.nl",
-    "spaakfast.nl",
-    "snelfiets.com",
-    "pedaalvrolijk.nl",
-    "pixelfiets.nl",
-    "wielfast.nl",
-    "snelwiel.com"
-   ]
+    "fastwiel.nl",
+    "wielfast.nl"
+   ],
+   "forms": {
+    "snel": "fast",
+    "fast": "fast"
+   },
+   "guessed": [],
+   "spelling": {
+    "fiets": "fiets",
+    "wiel": "wiel",
+    "pedaal": "pedaal",
+    "spaak": "spaak",
+    "snel": "snel",
+    "fast": "fast"
+   }
   },
-  "was": "- BikeFixU -\n- FastBikeR -\n- RepairU -\n- InnovbikeNl -\n- RapidRideDutch"
+  "was": "- BikeFixU -\n- FastBikeR -\n- RepairU -\n- InnovbikeNl -\n- RapidRideDutch",
+  "ideas": [
+   {
+    "typed": "fast",
+    "local": "snel",
+    "words": [
+     {
+      "word": "pijl",
+      "shown": "pijl",
+      "means": "arrow"
+     },
+     {
+      "word": "bliksem",
+      "shown": "bliksem",
+      "means": "lightning"
+     },
+     {
+      "word": "valk",
+      "shown": "valk",
+      "means": "falcon"
+     },
+     {
+      "word": "komeet",
+      "shown": "komeet",
+      "means": "comet"
+     }
+    ]
+   }
+  ]
  },
  {
   "label": "Dog hotel in Hyderabad",
@@ -323,25 +702,36 @@
    ],
    "refused": "",
    "words": [
+    "dog",
     "hotel",
-    "pet",
-    "lodging",
-    "boarding"
+    "food",
+    "toys"
    ],
    "names": [
-    "winkboarding.in",
-    "gigglehotel.in",
-    "pethappy.in",
-    "lodginghappy.in",
-    "boardinghappy.in",
+    "happydog.in",
     "hotelhappy.in",
-    "happypet.in",
-    "jollyboarding.com",
-    "happylodging.in",
-    "happyhotel.in"
-   ]
+    "foodhappy.in",
+    "doghappy.in",
+    "happyhotel.in",
+    "happyfood.in",
+    "happytoys.in",
+    "toyshappy.com",
+    "toysmile.in"
+   ],
+   "forms": {
+    "happy": "happy"
+   },
+   "guessed": [],
+   "spelling": {
+    "dog": "dog",
+    "hotel": "hotel",
+    "food": "food",
+    "toys": "toys",
+    "happy": "happy"
+   }
   },
-  "was": "- HappyPawsHotel.in\n- DogBuddyHotel.com\n- PoochParadise.hy.in\n- WoofHouse.hy.in\n- BaskInTheSunHyderabad.com"
+  "was": "- HappyPawsHotel.in\n- DogBuddyHotel.com\n- PoochParadise.hy.in\n- WoofHouse.hy.in\n- BaskInTheSunHyderabad.com",
+  "ideas": []
  },
  {
   "label": "An unsafe request",

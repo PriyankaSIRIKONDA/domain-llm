@@ -201,7 +201,7 @@ function wordIn(name,res){                          // which of the visitor's wo
   const form=Object.keys(res.forms||{}).sort((a,b)=>b.length-a.length).find(x=>name.startsWith(x)||name.endsWith(x));
   if(!form) return null;
   const typed=res.forms[form], shown=res.spelling?.[form]||form;
-  return {typed,shown,same:typed.toLowerCase()===form||typed.toLowerCase()===shown};
+  return {typed,shown,guess:(res.guessed||[]).includes(form),same:typed.toLowerCase()===form||typed.toLowerCase()===shown};
 }
 function shop(f,i,tone,words){
   const li=el("li","shop "+tone), [p,t,a,w]=PAINT[i%PAINT.length];
@@ -212,7 +212,7 @@ function shop(f,i,tone,words){
   for(const d of [wall,sign,front]) d.setAttribute("aria-hidden","true");
   const addr=el("div","addr"), state=el("span",f.free===true?"free":f.free===false?"taken":"checking",f.free===true?"Looks free":f.free===false?"Taken":"Not checked");
   const link=(txt,url,label)=>{const l=el("a","",txt); l.href=url; l.target="_blank"; l.rel="noopener"; l.setAttribute("aria-label",label); return l};
-  addr.append(el("strong","",f.full)); if(f.word) addr.append(el("span","word",f.word.same?`with your word “${f.word.typed}”`:`${f.word.shown} = ${f.word.typed}`));
+  addr.append(el("strong","",f.full)); if(f.word) addr.append(el("span","word",f.word.same?`with your word “${f.word.typed}”`:f.word.guess?`AI translation of “${f.word.typed}”`:`${f.word.shown} = ${f.word.typed}`));
   addr.append(state,link(f.free===false?"See who has it":"Get it","https://www.namecheap.com/domains/registration/results/?domain="+encodeURIComponent(f.full),`Look up ${f.full} on Namecheap`),
     link("Trademark","https://www.tmdn.org/tmview/#/tmview/results?page=1&pageSize=30&criteria=C&basicSearch="+encodeURIComponent(f.name),`Search trademarks for ${f.name}`));
   const b=el("div","blade",f.end); b.setAttribute("aria-hidden","true"); li.append(b,wall,sign,front,addr); return li;
