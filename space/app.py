@@ -15,7 +15,7 @@ import spaces
 import torch
 from peft import PeftModel
 from transformers import AutoModelForCausalLM, AutoTokenizer, set_seed
-from wordfreq import top_n_list
+from wordfreq import top_n_list, zipf_frequency
 
 MODEL = "Qwen/Qwen2.5-1.5B-Instruct"
 ADAPTER = "https://raw.githubusercontent.com/PriyankaSIRIKONDA/domain-llm/main/adapters/qwen-local/"
@@ -64,6 +64,15 @@ def known(business, code):
 @lru_cache
 def dictionary(code, size=50000):
     return {plain(w.translate(UMLAUT) if code == "de" else w) for w in top_n_list(code, size)}
+
+
+@lru_cache
+def accents(code):
+    """The usual spelling of each plain word, so that the page can show "gorgée" for "gorgee"."""
+    out = {}
+    for w in top_n_list(code, 50000):
+        out.setdefault(plain(w.translate(UMLAUT) if code == "de" else w), w)
+    return out
 
 
 UMLAUT = str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue"})
@@ -198,15 +207,48 @@ def find_words(net, business, language, seed):
     return words[:4] or [re.sub(r"[^a-z]", "", plain(business))[:12]]
 
 
-def beginnings(words, keywords, tone, code, seed):
-    """How the names start: mostly with a word for the business, some with a keyword or a word for the tone in front."""
+def translate(net, keywords, language, seed):
+    """Returns {form of the word in a name: the word the visitor typed}, with the local form first."""
+    code, forms = CODES[language], {}
+    for typed in keywords:
+        raw = re.sub(r"[^a-z]", "", plain(typed))
+        if len(raw) < 2:
+            continue
+        local = TRANSLATED.get(plain(typed), {}).get(code)
+        if not local and zipf_frequency(typed, code) > zipf_frequency(typed, "en") + .3:
+            local = raw  # already a word in the local language
+        if not local and code != "en":
+            ask = f"Translate the English word \"{typed}\" into {language}. Reply with one {language} word only."
+            with net.disable_adapter():
+                lines = write(net, ask, seed, 8, 6)
+            votes = Counter(re.sub(r"[^a-z]", "", plain((l.split() or [""])[0])) for l in lines)
+            real = [(w, n) for w, n in votes.most_common(1) if n >= 3 and 2 < len(w) < 13 and w in dictionary(code)]
+            local = real[0][0] if real else None
+        if local:
+            forms.setdefault(local, typed)
+        forms.setdefault(raw, typed)
+    return forms
+
+
+def uses(name, forms):
+    """The visitor's word at the start or the end of a name, if there is one."""
+    return next((f for f in sorted(forms, key=len, reverse=True) if name.startswith(f) or name.endswith(f)), None)
+
+
+def beginnings(words, forms, tone, code, seed):
+    """How the names start. When the visitor gave words, most names pair one of them with a word for the business."""
     rng = random.Random(seed)
-    extra = [TRANSLATED[plain(k)][code] if plain(k) in TRANSLATED else re.sub(r"[^a-z]", "", plain(k)) for k in keywords]
-    style = rng.sample(STYLE.get(tone, {}).get(code, []), min(4, len(STYLE.get(tone, {}).get(code, []))))
-    starts = words * 4
-    starts += [k + w for k in extra if k for w in rng.sample(words, min(3, len(words))) if k != w]
-    starts += [s + rng.choice(words) for s in style]
-    return starts
+    style = STYLE.get(tone, {}).get(code, [])
+    if not forms:
+        return words * 5 + [s + rng.choice(words) for s in rng.sample(style, min(4, len(style)))]
+    typed = {re.sub(r"[^a-z]", "", plain(t)) for t in forms.values()}
+    starts = []
+    for f in forms:
+        as_typed = f in typed and code != "en"  # mostly the local form, and a few names with the word exactly as typed
+        for w in rng.sample(words, min(2, len(words))) if as_typed and len(forms) > 2 else words:
+            if f != w:
+                starts += [f + w, w + f]
+    return starts + words * 2
 
 
 def spelled(name, vocab, parts=3):
@@ -216,28 +258,33 @@ def spelled(name, vocab, parts=3):
     return parts > 1 and any(name[:i] in vocab and spelled(name[i:], vocab, parts - 1) for i in range(1, len(name) - 2))
 
 
-def rank(answers, words, keywords, ends, code):
-    """Keep well-formed names once each. Best are names about the business, in real local words, with a keyword and the local ending."""
-    keys = {re.sub(r"[^a-z]", "", plain(k)) for k in keywords} - {""}
-    translated = {TRANSLATED[k][code] for k in map(plain, keywords) if k in TRANSLATED}
+def rank(answers, words, forms, ends, code):
+    """Keep well-formed names once each. Best are names with a word the visitor gave, about the business, in real local words."""
+    typed = {re.sub(r"[^a-z]", "", plain(t)) for t in forms.values()}
+    foreign = {f for f in forms if f in typed and code != "en" and any(o != f and forms[o] == forms[f] for o in forms)}
     articles = {"le", "la", "l", "il", "lo", "el", "o", "a"}
-    local = {w for w in dictionary(code, 20000) if len(w) > 2 and w not in keys} | set(words) | translated | articles
-    vocab = local | keys | {w for w in dictionary("en", 20000) if len(w) > 2}
+    local = ({w for w in dictionary(code, 20000) if len(w) > 2} | set(words) | set(forms) | articles) - foreign
+    vocab = local | foreign | {w for w in dictionary("en", 20000) if len(w) > 2}
     best = {}
     for order, line in enumerate(l.strip().lower() for a in answers for l in a.splitlines()):
         m = NAME.match(line)
         if m:
             name, end = m.groups()
-            points = (4 * any(w in name for w in words) + 3 * spelled(name, vocab) + 3 * spelled(name, local) + 2 * any(k in name for k in keys | translated)
+            points = (12 * bool(uses(name, forms)) + 4 * any(w in name for w in words) + 3 * spelled(name, vocab) + 3 * spelled(name, local)
                       + 2 * (end == ends[0]) + (len(name) <= 14))
             if name not in best or best[name][0] < points:
                 best[name] = (points, -order, name + end)
-    # Pick the best name each time, but mark down names that look like the ones already picked.
+    # Pick the best name each time, but mark down names that look like the ones already picked, so that every word gets its turn.
     left, out = sorted(best.values(), reverse=True), []
     while left:
         def value(x):
-            alike = sum(x[2][:4] == o[:4] for o in out) * 3 + sum(any(w in x[2] and w in o for w in words) for o in out)
-            return x[0] - alike, x[1]
+            name, form = x[2].split(".")[0], uses(x[2].split(".")[0], forms)
+            alike = 0
+            for o in out:
+                other = uses(o.split(".")[0], forms)
+                alike += 3 * (o[:4] == name[:4]) + any(w in name and w in o for w in words)
+                alike += 2 * (form is not None and form == other) + (form is not None and other is not None and forms[form] == forms[other])
+            return x[0] - min(alike, 11), x[1]
         top = max(left, key=value)
         left.remove(top)
         out.append(top[2])
@@ -264,8 +311,11 @@ def answer(net, *args):
         return no
     code = CODES[where["language"]]
     words = known(business, code) or find_words(net, business, where["language"], int(seed))
-    names = finish(net, ids, cache, beginnings(words, keywords, tone, code, int(seed)), int(seed))
-    return json.dumps({**where, "refused": "", "words": words, "names": rank(names, words, keywords, where["ends"], code)[:count + 8]})
+    forms = translate(net, keywords, where["language"], int(seed))
+    names = finish(net, ids, cache, beginnings(words, forms, tone, code, int(seed)), int(seed))
+    spelling = {w: accents(code).get(w, w) for w in [*words, *forms]}
+    return json.dumps({**where, "refused": "", "words": words, "forms": forms, "spelling": spelling,
+                       "names": rank(names, words, forms, where["ends"], code)[:count + 8]})
 
 
 def original(net, *args):
@@ -293,6 +343,35 @@ def compare_slow(*args):
     return original(slow, *args)
 
 
+def ideas(keywords, city, seed):
+    """Less common words close to each word the visitor gave. The page then checks how many names with them look free."""
+    _, _, city, keywords, _ = request("shop", "playful", city, keywords, 5)
+    language = place(city)[2]
+    code, out = CODES[language], []
+    if BLOCKED.search(" ".join(keywords)):
+        return json.dumps([])
+    forms = translate(slow, keywords, language, int(seed))
+    for typed in keywords:
+        mine = [f for f, t in forms.items() if t == typed]
+        if not mine:
+            continue
+        local = accents(code).get(mine[0], mine[0])
+        ask = (f'List 6 short {language} words that are close in meaning to "{local}"' + (f' ("{typed}" in English)' if local != typed.lower() else "")
+               + f" and would sound nice in a shop name. Reply with the {language} words only, separated by commas.")
+        with slow.disable_adapter():
+            lines = write(slow, ask, int(seed), 36, 10)
+        lines = [l if l.count(",") < 5 else l.rsplit(",", 1)[0] for l in lines]
+        votes = Counter(w for l in lines for w in dict.fromkeys(re.sub(r"[^a-z]", "", plain(w.translate(UMLAUT) if code == "de" else w)) for w in re.split(r"[,\n]", l)))
+        words = []
+        for w, n in votes.most_common():
+            near = any(w.startswith(o[:-1]) or o.startswith(w[:-1]) for o in [*words, *forms])
+            if n > 1 and 2 < len(w) < 10 and w in dictionary(code) and w not in BLAND and not near and not BLOCKED.search(w):
+                words.append(w)
+        shown = [(w, accents(code).get(w, w)) for w in words[:6]]
+        out.append({"typed": typed, "local": mine[0], "words": [{"word": w, "shown": a, "rare": zipf_frequency(a, code) < 3.3} for w, a in shown]})
+    return json.dumps(out)
+
+
 with gr.Blocks(title="Shopfront API") as demo:
     gr.Markdown("# Shopfront\nThis is the model behind [Shopfront](https://priyankasirikonda-shopfront.static.hf.space/index.html), "
                 "which is the nicer way to use it. [Code and results](https://github.com/PriyankaSIRIKONDA/domain-llm)")
@@ -303,5 +382,6 @@ with gr.Blocks(title="Shopfront API") as demo:
     for label, fn in [("Suggest names", suggest), ("Suggest names without the GPU", suggest_slow),
                       ("Original model", compare), ("Original model without the GPU", compare_slow)]:
         gr.Button(label).click(fn, fields, out, api_name=fn.__name__, concurrency_limit=1)
+    gr.Button("Rarer words").click(ideas, [fields[3], fields[2], fields[5]], out, api_name="ideas", concurrency_limit=1)
 
 demo.queue(max_size=20).launch()

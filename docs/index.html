@@ -64,6 +64,7 @@ button{font:inherit;cursor:pointer}
 .shutter{position:absolute;z-index:4;inset:0;background:repeating-linear-gradient(#b7bec3 0 9px,#949da4 9px 11px);transform-origin:top;display:grid;place-items:center;font-weight:700;color:var(--ink)}
 .addr{background:linear-gradient(var(--kerb) 0 12px,#dfe3e4 12px);padding:22px 8px 14px;min-height:128px;font-size:16px;line-height:1.3;text-align:center;overflow-wrap:anywhere}
 .addr strong{display:block;font-weight:500}
+.addr .word{display:block;margin:1px 0 2px;color:#3f4f63}
 .addr a{display:inline-block;padding:4px 5px;color:var(--blue)}
 .free{display:block;font-weight:700;color:var(--green)}.taken{display:block;color:#8e241c}.checking{display:block;color:var(--soft)}
 .road{height:46px;background:repeating-linear-gradient(90deg,#fff 0 46px,#0000 46px 92px) 0 50%/92px 4px repeat-x var(--road)}
@@ -99,6 +100,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 footer nav{display:flex;flex-wrap:wrap;gap:20px}
 footer :focus-visible{outline-color:var(--yellow)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#swap{margin-bottom:60px}
+.swaps{display:grid;gap:26px;margin-top:24px}
+.swaps h3{margin:0 0 10px;font-size:19px;font-weight:500}
+.swaps div{display:flex;flex-wrap:wrap;gap:10px}
+.swaps button{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:6px;padding:8px 14px;text-align:left;font-size:19px;font-weight:700;line-height:1.25}
+.swaps button:hover{background:var(--yellow)}
+.swaps button span{display:block;font-size:15px;font-weight:400;color:#3f4f63}
 @media(max-width:1000px){.street{grid-template-columns:repeat(min(var(--cols,5),3),minmax(0,1fr))}}
 @media(max-width:620px){body{font-size:17px}.street{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 8px}.wall{--h:52px!important}.shop{--h:52px!important}.fascia{height:70px}.front{height:150px}.glass{font-size:42px}.blade{min-width:42px;height:42px;font-size:13px}.top nav a:nth-child(2){display:none}.below{padding-top:48px}.primary{width:100%}.sec{margin-top:60px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.open .shutter{animation-duration:1ms;animation-delay:0ms}}
@@ -121,7 +129,13 @@ I'm opening a <label><span class="vh">Business</span><input id="biz" maxlength="
 <div class="pave"><ul class="street" id="street"></ul></div>
 <div class="road" aria-hidden="true"></div>
 <div class="below"><div class="wrap">
-<section>
+<section id="swap" hidden>
+<h2>Want something rarer?</h2>
+<p style="margin-top:12px">Names with everyday words are often taken. These words are close to yours. Pick one to swap it in and paint again.</p>
+<div class="swaps" id="swaps"></div>
+</section>
+
+<section id="more">
 <h2>Try another street</h2>
 <div class="examples" id="examples"></div>
 </section>
@@ -183,6 +197,12 @@ function isFree(d){                                // no name servers means the 
   if(!cache.has(d)) cache.set(d,fetch(`https://dns.google/resolve?type=NS&name=${encodeURIComponent(d)}`).then(r=>r.json()).then(j=>j.Status===3?true:j.Status===0?false:null).catch(()=>null));
   return cache.get(d);
 }
+function wordIn(name,res){                          // which of the visitor's words is in this name, and what it means
+  const form=Object.keys(res.forms||{}).sort((a,b)=>b.length-a.length).find(x=>name.startsWith(x)||name.endsWith(x));
+  if(!form) return null;
+  const typed=res.forms[form], shown=res.spelling?.[form]||form;
+  return {typed,shown,same:typed.toLowerCase()===form||typed.toLowerCase()===shown};
+}
 function shop(f,i,tone,words){
   const li=el("li","shop "+tone), [p,t,a,w]=PAINT[i%PAINT.length];
   li.style.cssText=`--p:${p};--t:${t};--a:${a};--wall:${w};--h:${HEIGHT[i%HEIGHT.length]}px;--i:${i}`;
@@ -192,7 +212,8 @@ function shop(f,i,tone,words){
   for(const d of [wall,sign,front]) d.setAttribute("aria-hidden","true");
   const addr=el("div","addr"), state=el("span",f.free===true?"free":f.free===false?"taken":"checking",f.free===true?"Looks free":f.free===false?"Taken":"Not checked");
   const link=(txt,url,label)=>{const l=el("a","",txt); l.href=url; l.target="_blank"; l.rel="noopener"; l.setAttribute("aria-label",label); return l};
-  addr.append(el("strong","",f.full),state,link(f.free===false?"See who has it":"Get it","https://www.namecheap.com/domains/registration/results/?domain="+encodeURIComponent(f.full),`Look up ${f.full} on Namecheap`),
+  addr.append(el("strong","",f.full)); if(f.word) addr.append(el("span","word",f.word.same?`with your word “${f.word.typed}”`:`${f.word.shown} = ${f.word.typed}`));
+  addr.append(state,link(f.free===false?"See who has it":"Get it","https://www.namecheap.com/domains/registration/results/?domain="+encodeURIComponent(f.full),`Look up ${f.full} on Namecheap`),
     link("Trademark","https://www.tmdn.org/tmview/#/tmview/results?page=1&pageSize=30&criteria=C&basicSearch="+encodeURIComponent(f.name),`Search trademarks for ${f.name}`));
   const b=el("div","blade",f.end); b.setAttribute("aria-hidden","true"); li.append(b,wall,sign,front,addr); return li;
 }
@@ -219,15 +240,46 @@ async function draw(open){
   if(res.refused){line.textContent="It said no"; line.append(small); st.replaceChildren(closed(res.refused)); return}
   const all=res.names.map(cut); await Promise.all(all.map(async f=>f.free=await isFree(f.full)));
   if(now!==mine) return;
-  // free names first, keeping the model's order inside each group
-  const pick=[...all.filter(f=>f.free===true),...all.filter(f=>f.free===null),...all.filter(f=>f.free===false)].slice(0,v.n), free=pick.filter(f=>f.free).length;
-  const words=[...new Set((v.biz+" "+res.city+" "+v.kw).toLowerCase().split(/[^a-z]+/).concat(res.words||[],VOCAB))];
+  // free names with one of the visitor's words first, keeping the model's order inside each group
+  const asked=Object.keys(res.forms||{}).length>0, group=f=>(f.free===true?0:f.free===null?1:3)+(asked&&!f.word?1.5:0);
+  all.forEach(f=>f.word=wordIn(f.name,res));
+  const pick=all.map((f,i)=>[group(f),i,f]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2]).slice(0,v.n), free=pick.filter(f=>f.free).length;
+  const words=[...new Set((v.biz+" "+res.city+" "+v.kw).toLowerCase().split(/[^a-z]+/).concat(Object.keys(res.forms||{}),res.words||[],VOCAB))];
   st.style.setProperty("--cols",pick.length===8?4:Math.min(5,Math.max(1,pick.length)));
   st.replaceChildren(...pick.map((f,i)=>shop(f,i,v.tone,words)));
   if(!open) st.querySelectorAll(".shutter").forEach(x=>x.remove());
-  line.textContent=`${pick.length} names in ${res.language}, ${free===pick.length?"all look free":free+" look free"}`; if(res.words?.length) small.append(el("br"),`Built from ${res.words.join(", ")}`); line.append(small); fit();
+  line.textContent=`${pick.length} names in ${res.language}, ${free===pick.length?"all look free":free+" look free"}`; if(res.words?.length) small.append(el("br"),`Built from ${res.words.map(w=>res.spelling?.[w]||w).join(", ")}`);
+  const meant=Object.entries(res.forms||{}).filter(([f,t])=>f!==t.toLowerCase()).map(([f,t])=>`${t} is ${res.spelling?.[f]||f}`);
+  if(meant.length) small.append(el("br"),`Your words in ${res.language}: ${meant.join(", ")}`); line.append(small); fit();
 }
 addEventListener("resize",fit); document.fonts.ready.then(fit); document.fonts.addEventListener?.("loadingdone",fit);
+
+// rarer words close to the visitor's, each with a real check of how many names look free
+async function odds(word,res){
+  const names=res.words.filter(b=>b!==word).slice(0,3).flatMap(b=>[word+b,b+word]).map(n=>n+res.ends[0]);
+  const free=await Promise.all(names.map(isFree)); return free.includes(null)?null:{free:free.filter(Boolean).length,of:names.length};
+}
+const chance=o=>o?`${o.free} of ${o.of} names look free`:"not checked";
+async function rarer(){
+  const mine=now, {res,v,seed}=mine; $("swap").hidden=true;
+  if(!v.kw||res.refused||!res.forms) return;
+  try{mine.ideas??=JSON.parse(await call("ideas",v,seed))}catch{return}
+  const rows=[];
+  for(const g of mine.ideas){
+    const words=await Promise.all(g.words.map(async w=>({...w,odds:await odds(w.word,res)}))), own=await odds(g.local,res);
+    words.sort((a,b)=>(b.odds?.free||0)-(a.odds?.free||0)||b.rare-a.rare);
+    const good=words.filter(w=>!w.odds||w.odds.free>0).slice(0,4); if(!good.length) continue;
+    const row=el("div"), box=el("div"), shown=res.spelling?.[g.local]||g.local;
+    row.style.display="block"; row.append(el("h3","",`Instead of “${g.typed}”${shown!==g.typed.toLowerCase()?` (${shown})`:""}, ${chance(own)}`),box);
+    for(const w of good){const k=el("button","",w.shown); k.type="button"; k.append(el("span","",(w.rare?"Rare word, ":"")+chance(w.odds)));
+      k.onclick=()=>{$("biz").value=v.biz; $("city").value=v.city; $("tone").value=v.tone; $("count").value=v.n;
+        $("kw").value=v.kw.split(/[,;]/).map(x=>x.trim()).map(x=>x.toLowerCase()===g.typed.toLowerCase()?w.shown:x).join(", "); scrollTo({top:0}); $("form").requestSubmit()};
+      box.append(k)}
+    rows.push(row);
+  }
+  if(now!==mine||!rows.length) return;
+  $("swaps").replaceChildren(...rows); $("swap").hidden=false;
+}
 
 // the original model, on request
 const askBtn=$("ask-original");
@@ -238,7 +290,7 @@ askBtn.onclick=async()=>{const mine=now; askBtn.disabled=true; askBtn.textConten
 
 // saved streets
 let saved=[];
-const go=(r,open)=>{now={v:r.v,res:r.res,seed:r.seed}; const p=draw(open); if(r.was) $("was").replaceChildren(el("p","raw",r.was)); return p};
+const go=(r,open)=>{now={v:r.v,res:r.res,seed:r.seed}; now.ideas=r.ideas; const p=draw(open).then(()=>r.ideas?rarer():void($("swap").hidden=true)); if(r.was) $("was").replaceChildren(el("p","raw",r.was)); return p};
 fetch("streets.json").then(r=>r.json()).then(d=>{saved=d; go(d[0],false);
   for(const r of d.slice(1)){const k=el("button","",r.label); k.type="button"; k.onclick=()=>{go(r,true); $("count-line").scrollIntoView({block:"start"})}; $("examples").append(k)}
 }).catch(()=>{$("count-line").textContent="Describe your business to see your street"});
@@ -254,6 +306,7 @@ let app;
 async function call(what,v,seed){
   app??=await (await import("https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js")).Client.connect(SPACE);
   const ask=[v.biz,v.tone,v.city,v.kw,v.n,seed];
+  if(what==="ideas") return (await app.predict("/ideas",[v.kw,v.city,seed])).data[0];
   try{return (await app.predict("/"+what,ask)).data[0]}
   catch(x){if(!/gpu|quota/i.test(`${x?.title} ${x?.message}`)){app=undefined; throw x}
     if(what==="suggest") $("status").textContent="The fast computer is busy for you today, so a slower one is painting."; return (await app.predict(`/${what}_slow`,ask)).data[0]}
@@ -262,7 +315,7 @@ $("form").onsubmit=async e=>{
   e.preventDefault(); const b=$("go"), v={biz:$("biz").value.trim(),city:$("city").value.trim(),tone:$("tone").value,kw:$("kw").value.trim(),n:+$("count").value}, seed=Math.floor(Math.random()*1e6);
   b.disabled=true; b.textContent="Painting"; $("status").textContent="Thinking up names. If the model was asleep, waking up can take a minute or two.";
   try{
-    const res=JSON.parse(await call("suggest",v,seed)); now={v,res,seed}; await draw(true);
+    const res=JSON.parse(await call("suggest",v,seed)); now={v,res,seed}; $("swap").hidden=true; await draw(true); rarer();
     $("status").textContent=res.country||res.refused?"Done. Paint again for different names.":`I don't know a place called ${v.city}, so these are in English.`;
     $("count-line").scrollIntoView({block:"start"});
   }catch{$("status").textContent="The model did not answer. Try again in a minute, or try a saved street below."}
