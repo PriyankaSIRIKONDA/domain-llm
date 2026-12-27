@@ -51,11 +51,12 @@ def main():
     app, net = ready_app(a.adapter)
     out = []
     for label, biz, city, tone, kw, n in STREETS:
-        args = (biz, tone, city, kw, n, 1)
         start = time.time()
-        res, was = json.loads(app["answer"](net, *args)), app["original"](net, *args)
-        out.append({"label": label, "v": {"biz": biz, "city": city, "tone": tone, "kw": kw, "n": n}, "seed": 1, "res": res, "was": was})
-        print("STREET", label, res.get("words"), " ".join(res["names"]), res["refused"], f"{time.time() - start:.0f}s", flush=True)
+        res = json.loads(app["answer"](net, biz, tone, city, kw, n, 1))
+        out.append({"label": label, "v": {"biz": biz, "city": city, "tone": tone, "kw": kw, "n": n}, "seed": 1, "res": res})
+        print("STREET", label, res["words"], " ".join(res["names"]), res["refused"], f"{time.time() - start:.0f}s", flush=True)
+    for o in out:
+        o["was"] = app["original"](net, o["v"]["biz"], o["v"]["tone"], o["v"]["city"], o["v"]["kw"], o["v"]["n"], 1)
     Path(a.out).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
 
 

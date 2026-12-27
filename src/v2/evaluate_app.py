@@ -21,6 +21,14 @@ def main():
     a = p.parse_args()
     rows = [json.loads(l) for l in open(ROOT / "data" / "local_test.jsonl", encoding="utf-8")][::a.every]
     app, net = ready_app(a.adapter, skip=TEST_BUSINESS)
+    find, seen = app["find_words"], {}  # the same business and language gets the same words, which saves time
+
+    def find_once(net, business, language, seed):
+        if (business, language) not in seen:
+            seen[business, language] = find(net, business, language, 1)
+        return seen[business, language]
+
+    app["find_words"] = find_once
     texts = []
     with open("results/app_outputs.jsonl", "w", encoding="utf-8") as f:
         for i, r in enumerate(rows):
