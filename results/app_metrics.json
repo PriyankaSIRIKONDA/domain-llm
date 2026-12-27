@@ -65,7 +65,7 @@
       "n": 224
     }
   },
-  "business_not_on_the_word_list": {
+  "business_not_on_the_word_list_first_try": {
     "follows_request": {
       "mean": 1,
       "ci95": [
@@ -94,6 +94,64 @@
       "mean": 0.9844,
       "ci95": [
         0.9531,
+        1
+      ],
+      "n": 64
+    },
+    "uses_keywords": {
+      "mean": 1,
+      "ci95": [
+        1,
+        1
+      ],
+      "n": 84
+    },
+    "fixes_typo": {
+      "mean": 1,
+      "ci95": [
+        1,
+        1
+      ],
+      "n": 14
+    },
+    "wrong_refusal": {
+      "mean": 0,
+      "ci95": [
+        0,
+        0
+      ],
+      "n": 102
+    }
+  },
+  "business_not_on_the_word_list": {
+    "follows_request": {
+      "mean": 1,
+      "ci95": [
+        1,
+        1
+      ],
+      "n": 102
+    },
+    "fits_business": {
+      "mean": 0.4324,
+      "ci95": [
+        0.3757,
+        0.4892
+      ],
+      "n": 102
+    },
+    "local_ending": {
+      "mean": 1,
+      "ci95": [
+        1,
+        1
+      ],
+      "n": 102
+    },
+    "local_language": {
+      "mean": 0.9531,
+      "ci95": [
+        0.8906,
         1
       ],
       "n": 64

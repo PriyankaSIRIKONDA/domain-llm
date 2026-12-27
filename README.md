@@ -33,7 +33,14 @@ Tested on eight kinds of business and twelve unsafe topics that are not in the t
 
 Brackets are 95% bootstrap intervals. The live app's scores are high partly by design: it gives the model the first word of each name, and it puts names with the local ending first. The eight test businesses are on its checked word list, although the model never saw them in training.
 
-**When a business is not on the list**, the app has to find the words itself. On 102 requests (every second test request, reworded so that the list did not match), 98% were still in the local language, but only 35% (30 to 39%) of the names passed the "about the business" check. The model often suggested bland words such as "customer" or "empresa". The app now asks for more concrete words and blocks the bland ones. That change has not been scored yet.
+**When a business is not on the list**, the app has to find the words itself, and this is its weak spot. I tested it on 102 requests (every second normal test request, reworded so that the list did not match):
+
+| Business not on the list | First try | Now live |
+|---|---|---|
+| Names about the business | 35% (30 to 39%) | **43%** (38 to 49%) |
+| Names in the local language | 98% | 95% (89 to 100%) |
+
+In the first try the model often suggested bland words such as "customer" or "empresa". The app now asks for more concrete words and blocks the bland ones. The check is strict: a name only counts if it contains a word from a fixed list for that business.
 
 ### What went wrong
 
@@ -91,6 +98,11 @@ python -m src.v2.build
 python -m src.v2.train --out outputs/local
 python -m src.v2.evaluate --adapter outputs/local --name local
 python -m src.v2.evaluate_app --adapter outputs/local
+
+# score the public website's app (no GPU needed)
+pip install gradio_client
+python -m src.v2.evaluate_live
+python -m src.v2.evaluate_live --unlisted
 ```
 
 ## Limits
