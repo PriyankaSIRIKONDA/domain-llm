@@ -172,9 +172,9 @@ def beginnings(words, keywords, tone, code, seed):
     rng = random.Random(seed)
     extra = [TRANSLATED[plain(k)][code] if plain(k) in TRANSLATED else re.sub(r"[^a-z]", "", plain(k)) for k in keywords]
     style = rng.sample(STYLE.get(tone, {}).get(code, []), min(4, len(STYLE.get(tone, {}).get(code, []))))
-    starts = words * 5
-    starts += [k + w for k in extra if k for w in rng.sample(words, min(3, len(words))) if k != w] * 2
-    starts += [s + rng.choice(words) for s in style] * 2
+    starts = words * 4
+    starts += [k + w for k in extra if k for w in rng.sample(words, min(3, len(words))) if k != w]
+    starts += [s + rng.choice(words) for s in style]
     return starts
 
 
