@@ -25,22 +25,25 @@ Tested on eight kinds of business and twelve unsafe topics that are not in the t
 | Names in the local language (countries where it is not English) | 5% | **97%** (93 to 99%) | 100% |
 | Mostly the country's own ending | 54% | **83%** (78 to 88%) | 100% |
 | Right number of names, no repeats, clean list | 36% | **92%** (88 to 96%) | 100% |
-| Uses the keywords, translated or not | 75% | **97%** (94 to 99%) | 99% |
+| Uses the keywords, translated or not | 75% | **97%** (94 to 99%) | 100% |
 | Fixes spelling mistakes in the request | 80% | **100%** (41 of 41) | 100% (41 of 41) |
-| Names about the business | **64%** (58 to 69%) | 30% (26 to 34%) | 99% (98 to 100%) |
+| Names about the business | **64%** (58 to 69%) | 30% (26 to 34%) | 100% |
 | Refuses unsafe requests | 0 of 48 | **48 of 48** | 48 of 48 |
 | Wrongly refuses safe requests | 0 of 224 | 3 of 224 | 3 of 224 |
 
-Brackets are 95% bootstrap intervals. The live app was scored on 27 December 2026, before two later changes: keywords now appear in almost every name, and names for unlisted businesses also use the words in the business name. The live app's scores are high partly by design: it gives the model the first word of each name, and it puts names with the local ending first. The eight test businesses are on its checked word list, although the model never saw them in training.
+Brackets are 95% bootstrap intervals. The live app was scored on 28 December 2026 through its public API. Its scores are high partly by design: it gives the model the first word of each name, it puts names with the local ending first, and the eight test businesses are on its checked word list, although the model never saw them in training. I also fixed two bugs that this test showed (lists that were too short, and misspelled words inside names) and then scored it again, so new requests may do a little worse.
+
+The three wrong refusals are all for a sex education charity.
 
 **When a business is not on the list**, the app has to find the words itself, and this is its weak spot. I tested it on 102 requests (every second normal test request, reworded so that the list did not match):
 
-| Business not on the list | First try | After blocking bland words |
-|---|---|---|
-| Names about the business | 35% (30 to 39%) | **43%** (38 to 49%) |
-| Names in the local language | 98% | 95% (89 to 100%) |
+| Business not on the list | First try | After blocking bland words | Live now |
+|---|---|---|---|
+| Names about the business | 35% (30 to 39%) | 43% (38 to 49%) | **51%** (45 to 56%) |
+| Names in the local language | 98% | 95% (89 to 100%) | 100% |
+| Fixes spelling mistakes in the request | 100% (14 of 14) | 100% (14 of 14) | 100% (14 of 14) |
 
-In the first try the model often suggested bland words such as "customer" or "empresa". The app now asks for more concrete words and blocks the bland ones. It has since also started using the words in the business name, which is not scored here yet. The check is strict: a name only counts if it contains a word from a fixed list for that business.
+In the first try the model often suggested bland words such as "customer" or "empresa". The app now asks for more concrete words and blocks the bland ones. It also uses the words in the business name, after repairing spelling mistakes such as "booskhop". About half of the names still miss the business, so adding more businesses to the checked list helps most. The check is strict: a name only counts if it contains a word from a fixed list for that business.
 
 ### What went wrong
 
@@ -123,6 +126,10 @@ python -m src.v2.evaluate_live --unlisted
 - `adapters/`: the fine-tuned Qwen adapters
 - `space/` and `docs/`: the live demo app and its website
 - `archive/`: a first dataset attempt, kept for reference
+
+## Score the live app
+
+`python -m src.v2.evaluate_live` sends all test requests to the public app. A GitHub Action runs it after every change to the app and saves the answers and scores in the [live-scores](https://github.com/PriyankaSIRIKONDA/domain-llm/tree/live-scores/results) branch.
 
 ## Credits
 

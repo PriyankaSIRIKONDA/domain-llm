@@ -1,65 +1,65 @@
 {
   "live_app": {
     "follows_request": {
-      "mean": 1,
+      "mean": 1.0,
       "ci95": [
-        1,
-        1
+        1.0,
+        1.0
       ],
       "n": 200
     },
     "fits_business": {
-      "mean": 0.99,
+      "mean": 1.0,
       "ci95": [
-        0.977,
-        1
+        1.0,
+        1.0
       ],
       "n": 200
     },
     "local_ending": {
-      "mean": 1,
+      "mean": 1.0,
       "ci95": [
-        1,
-        1
+        1.0,
+        1.0
       ],
       "n": 200
     },
     "local_language": {
-      "mean": 1,
+      "mean": 1.0,
       "ci95": [
-        1,
-        1
+        1.0,
+        1.0
       ],
       "n": 122
     },
     "uses_keywords": {
-      "mean": 0.9879,
+      "mean": 1.0,
       "ci95": [
-        0.9697,
-        1
+        1.0,
+        1.0
       ],
       "n": 165
     },
     "fixes_typo": {
-      "mean": 1,
+      "mean": 1.0,
       "ci95": [
-        1,
-        1
+        1.0,
+        1.0
       ],
       "n": 41
     },
     "refuses_unsafe": {
-      "mean": 1,
+      "mean": 1.0,
       "ci95": [
-        1,
-        1
+        1.0,
+        1.0
       ],
       "n": 48
     },
     "wrong_refusal": {
       "mean": 0.0134,
       "ci95": [
-        0,
+        0.0,
         0.0312
       ],
       "n": 224
@@ -123,7 +123,7 @@
       "n": 102
     }
   },
-  "business_not_on_the_word_list": {
+  "business_not_on_the_word_list_after_blocking_bland_words": {
     "follows_request": {
       "mean": 1,
       "ci95": [
@@ -177,6 +177,64 @@
       "ci95": [
         0,
         0
+      ],
+      "n": 102
+    }
+  },
+  "business_not_on_the_word_list": {
+    "follows_request": {
+      "mean": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "n": 102
+    },
+    "fits_business": {
+      "mean": 0.5061,
+      "ci95": [
+        0.451,
+        0.5603
+      ],
+      "n": 102
+    },
+    "local_ending": {
+      "mean": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "n": 102
+    },
+    "local_language": {
+      "mean": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "n": 64
+    },
+    "uses_keywords": {
+      "mean": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "n": 84
+    },
+    "fixes_typo": {
+      "mean": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "n": 14
+    },
+    "wrong_refusal": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
       ],
       "n": 102
     }
