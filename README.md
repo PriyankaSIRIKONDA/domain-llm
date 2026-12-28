@@ -1,6 +1,6 @@
 # Domain name generator: LLM fine-tuning
 
-**[Try the live demo](https://priyankasirikonda-shopfront.static.hf.space/index.html)**: tell it what you are opening and where. It suggests names in the local language, checks which domains look free, and paints them on a shop street.
+**[Try the live demo](https://priyankasirikonda.github.io/domain-llm/)**: tell it what you are opening and where. It suggests names in the local language, checks which domains look free, and paints them on a shop street.
 
 There are two versions here. Both fine-tune open models on a free Colab T4 GPU.
 
