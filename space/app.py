@@ -448,7 +448,7 @@ def ideas(keywords, city, seed):
 
 
 with gr.Blocks(title="Shopfront API") as demo:
-    gr.Markdown("# Shopfront\nThis is the model behind [Shopfront](https://priyankasirikonda-shopfront.static.hf.space/index.html), "
+    gr.Markdown("# Shopfront\nThis is the model behind [Shopfront](https://priyankasirikonda.github.io/domain-llm/), "
                 "which is the nicer way to use it. [Code and results](https://github.com/PriyankaSIRIKONDA/domain-llm)")
     fields = [gr.Textbox(label="Business", value="coffee shop"), gr.Dropdown(TONES, label="Tone", value="minimalist"),
               gr.Textbox(label="City", value="Paris"), gr.Textbox(label="Keywords", value="sip, heaven"),
