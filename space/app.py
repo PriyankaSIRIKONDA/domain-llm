@@ -309,6 +309,17 @@ def rank(answers, words, forms, ends, code):
     return out
 
 
+def top_up(names, count, starts, words, tone, code, ends):
+    """Long words can leave too few names that fit. Fill the gap by joining checked words, without the model."""
+    style = [s + w for s in STYLE.get(tone, {}).get(code, []) for w in words]
+    for stem in dict.fromkeys([*starts, *style]):
+        if len(names) >= count:
+            break
+        if NAME.match(f"- {stem}{ends[0]}") and stem not in {n.split(".")[0] for n in names}:
+            names.append(stem + ends[0])
+    return names
+
+
 def request(business, tone, city, keywords, count):
     business = clean(business, 60)
     if not business:
@@ -330,13 +341,15 @@ def answer(net, *args):
     code = CODES[where["language"]]
     words = known(business, code) or find_words(net, business, where["language"], int(seed))
     forms = translate(net, keywords, where["language"], int(seed))
-    names = finish(net, ids, cache, beginnings(words, forms, tone, code, int(seed)), int(seed))
+    starts = beginnings(words, forms, tone, code, int(seed))
+    lines = finish(net, ids, cache, starts, int(seed))
+    names = top_up(rank(lines, words, forms, where["ends"], code)[:count + 8], count, starts, words, tone, code, where["ends"])
     spelling = {w: accents(code).get(w, w) for w in [*words, *forms]}
     checked = {ascii_word(t[code], code): t[code] for t in [*TRANSLATED.values(), *CONCEPTS.values()]}
     spelling.update({f: checked[f] for f in forms if not checked.get(f, f).isascii()})
     guessed = [f for f, typed in forms.items() if f != ascii_word(typed, code) and f not in checked]  # translated by the model
     return json.dumps({**where, "refused": "", "words": words, "forms": forms, "spelling": spelling, "guessed": guessed,
-                       "names": rank(names, words, forms, where["ends"], code)[:count + 8]})
+                       "names": names})
 
 
 def original(net, *args):

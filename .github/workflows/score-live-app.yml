@@ -1,0 +1,32 @@
+# Scores the public app through its API: all 272 test requests, then 102 reworded ones for businesses that are not on its word list.
+# Runs when the app or the scorer changes, or by hand. The answers and scores go to the live-scores branch.
+name: Score the live app
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [space/**, src/v2/evaluate_live.py, .github/workflows/score-live-app.yml]
+permissions:
+  contents: write
+concurrency: score-live-app
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q gradio_client
+      - run: python -u -m src.v2.evaluate_live
+      - run: python -u -m src.v2.evaluate_live --unlisted
+      - name: Save the scores
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B live-scores
+          git add -f results/live*.json
+          git commit -m "Scores of the live app at ${GITHUB_SHA::7}"
+          git push -f origin live-scores
