@@ -51,6 +51,24 @@ ALIAS = {"cafe": "coffee shop", "coffee house": "coffee shop", "coffee bar": "co
          "vet": "vet clinic", "wine shop": "wine bar", "fashion brand": "clothing store", "boutique": "clothing store", "jeweller": "jewelry store", "garage": "car repair garage"}
 
 
+TRADE = {w for b in [*TABLE, *ALIAS] for w in plain(b).split() if len(w) > 2}  # words in the names of common businesses
+
+
+def respell(text, code):
+    """Fix one slip per word ("booskhop", "frim"), but only when an uncommon word is one step away from a common word for a business."""
+    letters, out = "abcdefghijklmnopqrstuvwxyz", []
+    for w in text.split():
+        low = w.lower()
+        if len(w) > 2 and low.isalpha() and low.isascii() and low not in TRADE and max(zipf_frequency(low, "en"), zipf_frequency(low, code)) < 3:
+            cut = [(low[:i], low[i:]) for i in range(len(low) + 1)]
+            near = ({a + b[1] + b[0] + b[2:] for a, b in cut if len(b) > 1} | {a + b[1:] for a, b in cut if b}
+                    | {a + c + b for a, b in cut for c in letters} | {a + c + b[1:] for a, b in cut if b for c in letters}) & TRADE
+            near = {n for n in near if n[0] == low[0] and n != "panel"}  # padel is a sport
+            w = max(sorted(near), key=lambda n: zipf_frequency(n, "en")) if near else w
+        out.append(w)
+    return " ".join(out)
+
+
 def known(business, code):
     """Look a business up in the checked list, allowing for typos and for its name in the local language."""
     names = {plain(b): b for b in TABLE} | ALIAS
@@ -331,14 +349,16 @@ def request(business, tone, city, keywords, count):
 def answer(net, *args):
     *args, seed = args
     business, tone, city, keywords, count = request(*args)
+    typed, code = business, CODES[place(city)[2]]
+    if not known(business, code):
+        business = respell(business, code)
     text, where = message(business, tone, city, keywords, count)
     no = json.dumps({**where, "refused": REFUSAL, "words": [], "names": []})
-    if BLOCKED.search(" ".join([business, city, *keywords])):
+    if BLOCKED.search(" ".join([typed, business, city, *keywords])):
         return no
     ids, cache, chance = read(net, text)
     if chance < .5:
         return no
-    code = CODES[where["language"]]
     words = known(business, code) or find_words(net, business, where["language"], int(seed))
     forms = translate(net, keywords, where["language"], int(seed))
     starts = beginnings(words, forms, tone, code, int(seed))
