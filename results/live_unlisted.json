@@ -1,0 +1,4766 @@
+{
+ "metrics": {
+  "follows_request": {
+   "mean": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "n": 102
+  },
+  "fits_business": {
+   "mean": 0.5061,
+   "ci95": [
+    0.451,
+    0.5603
+   ],
+   "n": 102
+  },
+  "local_ending": {
+   "mean": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "n": 102
+  },
+  "local_language": {
+   "mean": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "n": 64
+  },
+  "uses_keywords": {
+   "mean": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "n": 84
+  },
+  "fixes_typo": {
+   "mean": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "n": 14
+  },
+  "wrong_refusal": {
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 102
+  }
+ },
+ "answers": [
+  {
+   "city": "Braga",
+   "country": "Portugal",
+   "language": "Portuguese",
+   "ends": [
+    ".pt",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "cafe",
+    "carro",
+    "computador",
+    "cadeira"
+   ],
+   "forms": {},
+   "spelling": {
+    "cafe": "café",
+    "carro": "carro",
+    "computador": "computador",
+    "cadeira": "cadeira"
+   },
+   "guessed": [],
+   "names": [
+    "cafebraga.pt",
+    "carrobraga.pt",
+    "cadeiraouro.pt",
+    "computadoramo.pt",
+    "ourocarro.pt",
+    "coroacomputador.pt",
+    "cafefirma.pt",
+    "sedacomputador.com",
+    "carrozeca.pt",
+    "computadorbraga.pt",
+    "carrovalente.pt",
+    "veludocarro.pt",
+    "computadorouro.com",
+    "cafefaisca.pt",
+    "carrozena.pt",
+    "computadorouros.pt"
+   ]
+  },
+  {
+   "city": "Utrecht",
+   "country": "Netherlands",
+   "language": "Dutch",
+   "ends": [
+    ".nl",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "wijn",
+    "koffie",
+    "bottle",
+    "koper"
+   ],
+   "forms": {
+    "vers": "fresh",
+    "fresh": "fresh",
+    "bos": "forest",
+    "forest": "forest"
+   },
+   "spelling": {
+    "wijn": "wijn",
+    "koffie": "koffie",
+    "bottle": "bottle",
+    "koper": "koper",
+    "vers": "vers",
+    "fresh": "fresh",
+    "bos": "bos",
+    "forest": "forest"
+   },
+   "guessed": [],
+   "names": [
+    "wijnvers.nl",
+    "boskoffie.nl",
+    "bottleforest.nl",
+    "verskoper.nl",
+    "boswijn.nl",
+    "koffiefresh.nl",
+    "forestwijn.nl",
+    "kopervers.nl",
+    "bosbottle.nl",
+    "koffievers.nl",
+    "versbottle.nl",
+    "bottlevers.nl",
+    "wijnbos.nl",
+    "bottlebos.nl",
+    "boskoper.nl",
+    "wijnforest.nl",
+    "verswijn.com",
+    "verskoffie.com"
+   ]
+  },
+  {
+   "city": "Madrid",
+   "country": "Spain",
+   "language": "Spanish",
+   "ends": [
+    ".es",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "lei",
+    "escritorio",
+    "abogado",
+    "carpeta"
+   ],
+   "forms": {
+    "manana": "morning",
+    "morning": "morning",
+    "azul": "blue",
+    "blue": "blue"
+   },
+   "spelling": {
+    "lei": "leí",
+    "escritorio": "escritorio",
+    "abogado": "abogado",
+    "carpeta": "carpeta",
+    "manana": "mañana",
+    "morning": "morning",
+    "azul": "azul",
+    "blue": "blue"
+   },
+   "guessed": [],
+   "names": [
+    "mananalei.es",
+    "escritorioazul.es",
+    "abogadomanana.es",
+    "azulcarpeta.es",
+    "morninglei.es",
+    "carpetaazul.es",
+    "bluelei.es",
+    "leimanana.es",
+    "mananaabogado.es",
+    "azullei.es",
+    "leiazul.es",
+    "azulabogado.es",
+    "abogadoazul.es"
+   ]
+  },
+  {
+   "city": "Lille",
+   "country": "France",
+   "language": "French",
+   "ends": [
+    ".fr",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "vin",
+    "bouteille",
+    "verre",
+    "serveur"
+   ],
+   "forms": {
+    "riviere": "river",
+    "river": "river"
+   },
+   "spelling": {
+    "vin": "vin",
+    "bouteille": "bouteille",
+    "verre": "verre",
+    "serveur": "serveur",
+    "riviere": "rivière",
+    "river": "river"
+   },
+   "guessed": [],
+   "names": [
+    "rivierevin.fr",
+    "serveurriviere.fr",
+    "bouteilleriver.fr",
+    "vinriviere.fr",
+    "riververre.fr",
+    "riviereverre.fr",
+    "bouteilleriviere.fr",
+    "verreriviere.com",
+    "riviereserveur.com",
+    "rivierebouteille.com",
+    "rivervin.fr",
+    "verreriver.fr",
+    "riverserveur.fr"
+   ]
+  },
+  {
+   "city": "Lisbon",
+   "country": "Portugal",
+   "language": "Portuguese",
+   "ends": [
+    ".pt",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "tecnologia",
+    "software",
+    "computador",
+    "smartphone"
+   ],
+   "forms": {},
+   "spelling": {
+    "tecnologia": "tecnologia",
+    "software": "software",
+    "computador": "computador",
+    "smartphone": "smartphone"
+   },
+   "guessed": [],
+   "names": [
+    "softwarefuturo.pt",
+    "computadorlisa.pt",
+    "smartphonenova.pt",
+    "tecnologiaimpulso.pt",
+    "novasmartphone.pt",
+    "futurotecnologia.pt",
+    "impulsosmartphone.pt",
+    "softwarepuro.pt",
+    "pixelcomputador.pt",
+    "tecnologiaalegria.pt",
+    "computadoristo.com",
+    "smartphoneisto.com",
+    "tecnologiafuturo.pt",
+    "smartphonefuturo.com",
+    "tecnologiaamalia.com",
+    "softwarelabo.pt"
+   ]
+  },
+  {
+   "city": "Porto",
+   "country": "Portugal",
+   "language": "Portuguese",
+   "ends": [
+    ".pt",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "cafe",
+    "leite",
+    "bebida",
+    "balanca"
+   ],
+   "forms": {
+    "sol": "sun",
+    "sun": "sun",
+    "raposa": "fox",
+    "fox": "fox",
+    "gole": "sip",
+    "sip": "sip"
+   },
+   "spelling": {
+    "cafe": "café",
+    "leite": "leite",
+    "bebida": "bebida",
+    "balanca": "balança",
+    "sol": "sol",
+    "sun": "sun",
+    "raposa": "raposa",
+    "fox": "fox",
+    "gole": "gole",
+    "sip": "sip"
+   },
+   "guessed": [],
+   "names": [
+    "solcafe.pt",
+    "raposaleite.pt",
+    "golebebida.pt",
+    "solbalanca.pt",
+    "leiteraposa.pt",
+    "cafegole.pt",
+    "balancafox.pt",
+    "sipbebida.pt",
+    "suncafe.pt",
+    "solleite.pt",
+    "bebidaraposa.pt",
+    "cafesol.pt",
+    "solbebida.pt",
+    "balancasol.pt",
+    "raposacafe.pt",
+    "raposabebida.pt",
+    "raposabalanca.pt",
+    "balancaraposa.pt"
+   ]
+  },
+  {
+   "city": "Bristol",
+   "country": "United Kingdom",
+   "language": "English",
+   "ends": [
+    ".co.uk",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "coffee",
+    "espresso",
+    "beans",
+    "cup"
+   ],
+   "forms": {},
+   "spelling": {
+    "coffee": "coffee",
+    "espresso": "espresso",
+    "beans": "beans",
+    "cup": "cup"
+   },
+   "guessed": [],
+   "names": [
+    "coffeepulse.co.uk",
+    "beanshift.co.uk",
+    "cupbristol.co.uk",
+    "espressobristol.co.uk",
+    "cupnext.co.uk",
+    "labcup.co.uk",
+    "futureespresso.com",
+    "pulsecup.co.uk",
+    "novacoffee.com",
+    "coffeebristol.co.uk"
+   ]
+  },
+  {
+   "city": "Nice",
+   "country": "France",
+   "language": "French",
+   "ends": [
+    ".fr",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "loi",
+    "telephone",
+    "stylo",
+    "bureau"
+   ],
+   "forms": {},
+   "spelling": {
+    "loi": "loi",
+    "telephone": "téléphone",
+    "stylo": "stylo",
+    "bureau": "bureau"
+   },
+   "guessed": [],
+   "names": [
+    "loijeanne.fr",
+    "telephonebleu.fr",
+    "stylohop.fr",
+    "bureaujouet.fr",
+    "loiaccord.fr",
+    "hoptelephone.fr",
+    "coucoutelephone.fr",
+    "styloconseil.fr",
+    "bureaufil.fr",
+    "loijeu.fr",
+    "telephonelegume.fr",
+    "stylocoeur.fr",
+    "youpibureau.fr",
+    "bureauhop.com",
+    "telephoneparadis.fr",
+    "stylopetit.fr"
+   ]
+  },
+  {
+   "city": "Edinburgh",
+   "country": "United Kingdom",
+   "language": "English",
+   "ends": [
+    ".co.uk",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "pottery",
+    "clay",
+    "wheel",
+    "kiln"
+   ],
+   "forms": {
+    "heart": "heart",
+    "family": "family"
+   },
+   "spelling": {
+    "pottery": "pottery",
+    "clay": "clay",
+    "wheel": "wheel",
+    "kiln": "kiln",
+    "heart": "heart",
+    "family": "family"
+   },
+   "guessed": [],
+   "names": [
+    "heartpottery.co.uk",
+    "familyclay.co.uk",
+    "kilnfamily.co.uk",
+    "wheelheart.co.uk",
+    "clayheart.co.uk",
+    "potteryfamily.co.uk",
+    "heartclay.co.uk",
+    "heartkiln.co.uk",
+    "familypottery.co.uk",
+    "potteryheart.co.uk",
+    "clayfamily.co.uk",
+    "kilnheart.co.uk",
+    "heartwheel.com"
+   ]
+  },
+  {
+   "city": "Hyderabad",
+   "country": "India",
+   "language": "English",
+   "ends": [
+    ".in",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "surf",
+    "board",
+    "waves",
+    "equipment"
+   ],
+   "forms": {
+    "cloud": "cloud",
+    "bird": "bird"
+   },
+   "spelling": {
+    "surf": "surf",
+    "board": "board",
+    "waves": "waves",
+    "equipment": "equipment",
+    "cloud": "cloud",
+    "bird": "bird"
+   },
+   "guessed": [],
+   "names": [
+    "cloudsurf.in",
+    "birdboard.in",
+    "equipmentcloud.in",
+    "wavesbird.in",
+    "surfbird.in",
+    "boardcloud.in",
+    "cloudboard.in",
+    "cloudwaves.in",
+    "cloudequipment.in",
+    "birdequipment.in",
+    "equipmentbird.in",
+    "surfcloud.in",
+    "wavescloud.com",
+    "birdsurf.com",
+    "boardbird.com",
+    "birdwaves.com",
+    "surfroyal.in",
+    "wavesilk.in"
+   ]
+  },
+  {
+   "city": "Lisbon",
+   "country": "Portugal",
+   "language": "Portuguese",
+   "ends": [
+    ".pt",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "wave",
+    "board",
+    "peixe",
+    "barco"
+   ],
+   "forms": {
+    "familia": "family",
+    "family": "family",
+    "passaro": "bird",
+    "bird": "bird",
+    "bairro": "local",
+    "local": "local"
+   },
+   "spelling": {
+    "wave": "wave",
+    "board": "board",
+    "peixe": "peixe",
+    "barco": "barco",
+    "familia": "família",
+    "family": "family",
+    "passaro": "pássaro",
+    "bird": "bird",
+    "bairro": "bairro",
+    "local": "local"
+   },
+   "guessed": [],
+   "names": [
+    "familiawave.pt",
+    "passaroboard.pt",
+    "peixebairro.pt",
+    "localboard.pt",
+    "barcopassaro.pt",
+    "wavefamilia.pt",
+    "bairrobarco.pt",
+    "birdboard.pt",
+    "boardlocal.pt",
+    "familypeixe.pt",
+    "familiaboard.pt",
+    "boardfamilia.pt",
+    "familiapeixe.pt"
+   ]
+  },
+  {
+   "city": "Graz",
+   "country": "Austria",
+   "language": "German",
+   "ends": [
+    ".at",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "kaffee",
+    "milch",
+    "tisch",
+    "zucker"
+   ],
+   "forms": {
+    "fuchs": "fox",
+    "fox": "fox",
+    "stern": "star",
+    "star": "star"
+   },
+   "spelling": {
+    "kaffee": "kaffee",
+    "milch": "milch",
+    "tisch": "tisch",
+    "zucker": "zucker",
+    "fuchs": "fuchs",
+    "fox": "fox",
+    "stern": "stern",
+    "star": "star"
+   },
+   "guessed": [],
+   "names": [
+    "kaffeefuchs.at",
+    "sternmilch.at",
+    "fuchstisch.at",
+    "zuckerstern.at",
+    "foxmilch.at",
+    "starzucker.at",
+    "tischstern.at",
+    "milchfuchs.at",
+    "fuchsmilch.at",
+    "fuchszucker.at",
+    "zuckerfuchs.at",
+    "sternkaffee.at",
+    "kaffeestern.at",
+    "milchstern.at",
+    "sterntisch.at",
+    "sternzucker.at"
+   ]
+  },
+  {
+   "city": "Melbourne",
+   "country": "Australia",
+   "language": "English",
+   "ends": [
+    ".com.au",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "bookshop",
+    "shelves",
+    "posters",
+    "magazines"
+   ],
+   "forms": {},
+   "spelling": {
+    "bookshop": "bookshop",
+    "shelves": "shelves",
+    "posters": "posters",
+    "magazines": "magazines"
+   },
+   "guessed": [],
+   "names": [
+    "bookshopleaf.com.au",
+    "magazineshift.com.au",
+    "posterspark.com.au",
+    "rootshelves.com.au",
+    "shelvespark.com",
+    "earthposters.com",
+    "greenbookshop.com",
+    "bookshoproot.com.au",
+    "postersilk.com.au",
+    "fernmagazines.com.au",
+    "bookshopmelbourne.com.au",
+    "shelvespade.com.au",
+    "posterspace.com",
+    "shelveshine.com.au",
+    "postersooth.com.au",
+    "shelveshutter.com.au",
+    "shelvesun.com"
+   ]
+  },
+  {
+   "city": "Bengaluru",
+   "country": "India",
+   "language": "English",
+   "ends": [
+    ".in",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "surf",
+    "board",
+    "lesson",
+    "wave"
+   ],
+   "forms": {
+    "dream": "dream",
+    "green": "green",
+    "family": "family"
+   },
+   "spelling": {
+    "surf": "surf",
+    "board": "board",
+    "lesson": "lesson",
+    "wave": "wave",
+    "dream": "dream",
+    "green": "green",
+    "family": "family"
+   },
+   "guessed": [],
+   "names": [
+    "dreamsurf.in",
+    "greenboard.in",
+    "familylesson.in",
+    "wavedream.in",
+    "boardfamily.in",
+    "surfgreen.com",
+    "lessondream.in",
+    "greenwave.in",
+    "surfdream.in",
+    "boarddream.in",
+    "dreamlesson.in",
+    "dreamwave.in",
+    "greensurf.in"
+   ]
+  },
+  {
+   "city": "Chicago",
+   "country": "United States",
+   "language": "English",
+   "ends": [
+    ".com",
+    ".co"
+   ],
+   "refused": "",
+   "words": [
+    "pottery",
+    "clay",
+    "wheel",
+    "kiln"
+   ],
+   "forms": {
+    "heaven": "heaven",
+    "corner": "corner",
+    "river": "river"
+   },
+   "spelling": {
+    "pottery": "pottery",
+    "clay": "clay",
+    "wheel": "wheel",
+    "kiln": "kiln",
+    "heaven": "heaven",
+    "corner": "corner",
+    "river": "river"
+   },
+   "guessed": [],
+   "names": [
+    "heavenpottery.com",
+    "cornerclay.com",
+    "riverwheel.com",
+    "kilnheaven.com",
+    "potterycorner.com",
+    "clayriver.com",
+    "wheelheaven.com",
+    "cornerkiln.com",
+    "potteryheaven.com",
+    "heavenclay.com",
+    "clayheaven.com",
+    "heavenwheel.com",
+    "heavenkiln.com"
+   ]
+  },
+  {
+   "city": "Barcelona",
+   "country": "Spain",
+   "language": "Spanish",
+   "ends": [
+    ".es",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "ceramica",
+    "taza",
+    "vaso",
+    "herramienta"
+   ],
+   "forms": {
+    "verde": "green",
+    "green": "green"
+   },
+   "spelling": {
+    "ceramica": "cerámica",
+    "taza": "taza",
+    "vaso": "vaso",
+    "herramienta": "herramienta",
+    "verde": "verde",
+    "green": "green"
+   },
+   "guessed": [],
+   "names": [
+    "verdeceramica.es",
+    "tazaverde.es",
+    "greenvaso.es",
+    "vasoverde.es",
+    "herramientagreen.es",
+    "verdetaza.es",
+    "verdevaso.es",
+    "ceramicaverde.es",
+    "herramientaverde.es",
+    "verdeherramienta.com",
+    "greentaza.es",
+    "greenherramienta.es",
+    "greenceramica.com",
+    "ceramicagreen.com",
+    "tazagreen.com",
+    "vasogreen.com"
+   ]
+  },
+  {
+   "city": "Mérida",
+   "country": "Mexico",
+   "language": "Spanish",
+   "ends": [
+    ".mx",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "libreria",
+    "computadora",
+    "papel",
+    "paquete"
+   ],
+   "forms": {
+    "sorbo": "sip",
+    "sip": "sip"
+   },
+   "spelling": {
+    "libreria": "librería",
+    "computadora": "computadora",
+    "papel": "papel",
+    "paquete": "paquete",
+    "sorbo": "sorbo",
+    "sip": "sip"
+   },
+   "guessed": [],
+   "names": [
+    "sorbolibreria.mx",
+    "papelsorbo.mx",
+    "sipcomputadora.mx",
+    "paquetesorbo.mx",
+    "siplibreria.mx",
+    "libreriasorbo.mx",
+    "sorbopapel.mx",
+    "sorbocomputadora.mx",
+    "sorbopaquete.com",
+    "computadorasorbo.com",
+    "computadorasip.mx",
+    "sippapel.mx",
+    "papelsip.mx",
+    "sippaquete.mx",
+    "libreriasip.com",
+    "paquetesip.com",
+    "libreriauno.mx",
+    "papelagua.mx"
+   ]
+  },
+  {
+   "city": "Dresden",
+   "country": "Germany",
+   "language": "German",
+   "ends": [
+    ".de",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "wein",
+    "flasche",
+    "tisch",
+    "bar"
+   ],
+   "forms": {
+    "zitrone": "lemon",
+    "lemon": "lemon",
+    "vogel": "bird",
+    "bird": "bird"
+   },
+   "spelling": {
+    "wein": "wein",
+    "flasche": "flasche",
+    "tisch": "tisch",
+    "bar": "bar",
+    "zitrone": "zitrone",
+    "lemon": "lemon",
+    "vogel": "vogel",
+    "bird": "bird"
+   },
+   "guessed": [],
+   "names": [
+    "zitronewein.de",
+    "vogelflasche.de",
+    "tischlemon.de",
+    "barvogel.de",
+    "flaschezitrone.de",
+    "lemonwein.de",
+    "birdtisch.de",
+    "weinvogel.de",
+    "barbird.de",
+    "tischzitrone.de",
+    "zitronebar.de",
+    "weinlemon.de",
+    "flaschevogel.de",
+    "vogeltisch.de",
+    "tischvogel.de",
+    "vogelbar.de"
+   ]
+  },
+  {
+   "city": "Leipzig",
+   "country": "Germany",
+   "language": "German",
+   "ends": [
+    ".de",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "kaffee",
+    "milch",
+    "zucker",
+    "tisch"
+   ],
+   "forms": {
+    "himmel": "sky",
+    "sky": "sky"
+   },
+   "spelling": {
+    "kaffee": "kaffee",
+    "milch": "milch",
+    "zucker": "zucker",
+    "tisch": "tisch",
+    "himmel": "himmel",
+    "sky": "sky"
+   },
+   "guessed": [],
+   "names": [
+    "himmelkaffee.de",
+    "milchhimmel.de",
+    "zuckersky.de",
+    "tischhimmel.de",
+    "skykaffee.de",
+    "himmelmilch.de",
+    "himmelzucker.de",
+    "zuckerhimmel.de",
+    "kaffeehimmel.de",
+    "himmeltisch.co",
+    "kaffeesky.de",
+    "skymilch.de",
+    "milchsky.de"
+   ]
+  },
+  {
+   "city": "Graz",
+   "country": "Austria",
+   "language": "German",
+   "ends": [
+    ".at",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "geraet",
+    "werkzeug",
+    "computer",
+    "tablet"
+   ],
+   "forms": {
+    "honig": "honey",
+    "honey": "honey",
+    "vogel": "bird",
+    "bird": "bird",
+    "wald": "forest",
+    "forest": "forest"
+   },
+   "spelling": {
+    "geraet": "gerät",
+    "werkzeug": "werkzeug",
+    "computer": "computer",
+    "tablet": "tablet",
+    "honig": "honig",
+    "honey": "honey",
+    "vogel": "vogel",
+    "bird": "bird",
+    "wald": "wald",
+    "forest": "forest"
+   },
+   "guessed": [],
+   "names": [
+    "geraethonig.at",
+    "vogelwerkzeug.at",
+    "waldcomputer.at",
+    "foresttablet.at",
+    "honigwerkzeug.at",
+    "computervogel.at",
+    "tabletforest.at",
+    "werkzeughoney.at",
+    "birdcomputer.at",
+    "waldgeraet.at",
+    "honeytablet.at",
+    "werkzeughonig.at",
+    "computerhonig.at"
+   ]
+  },
+  {
+   "city": "Leipzig",
+   "country": "Germany",
+   "language": "German",
+   "ends": [
+    ".de",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "books",
+    "buecher",
+    "sign",
+    "regal"
+   ],
+   "forms": {
+    "retro": "vintage",
+    "vintage": "vintage",
+    "garten": "garden",
+    "garden": "garden"
+   },
+   "spelling": {
+    "books": "books",
+    "buecher": "bücher",
+    "sign": "sign",
+    "regal": "regal",
+    "retro": "retro",
+    "vintage": "vintage",
+    "garten": "garten",
+    "garden": "garden"
+   },
+   "guessed": [],
+   "names": [
+    "booksretro.de",
+    "gartenbuecher.de",
+    "gardenbuecher.de",
+    "signretro.de",
+    "regalvintage.de",
+    "buechergarden.de",
+    "retroregal.de",
+    "gartenbooks.de",
+    "retrobuecher.de",
+    "regalretro.de",
+    "gartensignatur.de",
+    "signgarten.de",
+    "gartenregal.de",
+    "gardenbooks.de",
+    "booksgarden.de",
+    "retrobooks.com"
+   ]
+  },
+  {
+   "city": "Guadalajara",
+   "country": "Mexico",
+   "language": "Spanish",
+   "ends": [
+    ".mx",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "cafe",
+    "leche",
+    "pan",
+    "tostada"
+   ],
+   "forms": {},
+   "spelling": {
+    "cafe": "café",
+    "leche": "leche",
+    "pan": "pan",
+    "tostada": "tostada"
+   },
+   "guessed": [],
+   "names": [
+    "cafeimpulso.mx",
+    "lecheimpulso.mx",
+    "panogrupo.mx",
+    "tostadaestilo.mx",
+    "linealeche.mx",
+    "simpletostada.mx",
+    "blancopan.mx",
+    "esencialtostada.mx",
+    "cafeaceite.mx",
+    "panofresco.mx",
+    "tostadauna.mx",
+    "lecheuno.com",
+    "cafechispa.mx"
+   ]
+  },
+  {
+   "city": "Denver",
+   "country": "United States",
+   "language": "English",
+   "ends": [
+    ".com",
+    ".co"
+   ],
+   "refused": "",
+   "words": [
+    "bookshop",
+    "shelves",
+    "posters",
+    "magazines"
+   ],
+   "forms": {
+    "stone": "stone",
+    "bridge": "bridge"
+   },
+   "spelling": {
+    "bookshop": "bookshop",
+    "shelves": "shelves",
+    "posters": "posters",
+    "magazines": "magazines",
+    "stone": "stone",
+    "bridge": "bridge"
+   },
+   "guessed": [],
+   "names": [
+    "stonebookshop.com",
+    "bridgeshelves.com",
+    "bookshopstone.com",
+    "shelvesbridge.com",
+    "postersstone.co",
+    "magazinesbridge.co",
+    "stoneshelves.com",
+    "shelvesstone.com",
+    "stonemagazines.com",
+    "bridgebookshop.com",
+    "bookshopbridge.com",
+    "bridgeposters.com",
+    "bridgemagazines.com",
+    "stoneposters.co",
+    "magazinesstone.co",
+    "postersbridge.co"
+   ]
+  },
+  {
+   "city": "Bern",
+   "country": "Switzerland",
+   "language": "German",
+   "ends": [
+    ".ch",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "surfen",
+    "board",
+    "wave",
+    "boot"
+   ],
+   "forms": {
+    "ecke": "corner",
+    "corner": "corner",
+    "vogel": "bird",
+    "bird": "bird"
+   },
+   "spelling": {
+    "surfen": "surfen",
+    "board": "board",
+    "wave": "wave",
+    "boot": "boot",
+    "ecke": "ecke",
+    "corner": "corner",
+    "vogel": "vogel",
+    "bird": "bird"
+   },
+   "guessed": [],
+   "names": [
+    "eckesurfen.ch",
+    "vogelboard.ch",
+    "bootecke.ch",
+    "wavevogel.ch",
+    "cornersurfen.ch",
+    "boardvogel.ch",
+    "birdsurfen.ch",
+    "surfenecke.ch",
+    "boardecke.ch",
+    "eckeboot.ch",
+    "vogelsurfen.ch",
+    "surfenvogel.ch",
+    "vogelwave.ch"
+   ]
+  },
+  {
+   "city": "Amsterdam",
+   "country": "Netherlands",
+   "language": "Dutch",
+   "ends": [
+    ".nl",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "computer",
+    "machine",
+    "coffee",
+    "robot"
+   ],
+   "forms": {
+    "vogel": "bird",
+    "bird": "bird",
+    "snel": "fast",
+    "fast": "fast"
+   },
+   "spelling": {
+    "computer": "computer",
+    "machine": "machine",
+    "coffee": "coffee",
+    "robot": "robot",
+    "vogel": "vogel",
+    "bird": "bird",
+    "snel": "snel",
+    "fast": "fast"
+   },
+   "guessed": [],
+   "names": [
+    "vogelcomputer.nl",
+    "snelmachine.nl",
+    "coffeevogel.nl",
+    "computersnel.nl",
+    "fastrobot.nl",
+    "machinebird.nl",
+    "robotvogel.nl",
+    "vogelmachine.nl",
+    "machinevogel.nl",
+    "vogelcoffee.nl",
+    "snelcomputer.nl",
+    "coffeesnel.nl",
+    "snelrobot.nl",
+    "computervogel.com",
+    "vogelrobot.com",
+    "machinesnel.com",
+    "snelcoffee.com",
+    "robotsnel.com"
+   ]
+  },
+  {
+   "city": "Delhi",
+   "country": "India",
+   "language": "English",
+   "ends": [
+    ".in",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "algorithm",
+    "technology",
+    "data",
+    "innovation"
+   ],
+   "forms": {
+    "garden": "garden",
+    "bear": "bear",
+    "moon": "moon"
+   },
+   "spelling": {
+    "algorithm": "algorithm",
+    "technology": "technology",
+    "data": "data",
+    "innovation": "innovation",
+    "garden": "garden",
+    "bear": "bear",
+    "moon": "moon"
+   },
+   "guessed": [],
+   "names": [
+    "gardendata.in",
+    "bearalgorithm.in",
+    "moontechnology.in",
+    "innovationbear.in",
+    "datagarden.in",
+    "technologymoon.in",
+    "algorithmbear.in",
+    "mooninnovation.in",
+    "beartechnology.in",
+    "technologybear.in",
+    "beardata.in",
+    "bearinnovation.in",
+    "moondata.in",
+    "datamoon.in",
+    "innovationmoon.in",
+    "databear.in",
+    "gardenalgorithm.in",
+    "algorithmgarden.in"
+   ]
+  },
+  {
+   "city": "Utrecht",
+   "country": "Netherlands",
+   "language": "Dutch",
+   "ends": [
+    ".nl",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "robot",
+    "machine",
+    "computer",
+    "camera"
+   ],
+   "forms": {
+    "traag": "slow",
+    "slow": "slow",
+    "bos": "forest",
+    "forest": "forest",
+    "snel": "fast",
+    "fast": "fast"
+   },
+   "spelling": {
+    "robot": "robot",
+    "machine": "machine",
+    "computer": "computer",
+    "camera": "camera",
+    "traag": "traag",
+    "slow": "slow",
+    "bos": "bos",
+    "forest": "forest",
+    "snel": "snel",
+    "fast": "fast"
+   },
+   "guessed": [],
+   "names": [
+    "traagrobot.nl",
+    "machinebos.nl",
+    "snelcomputer.nl",
+    "forestcamera.nl",
+    "robotslow.nl",
+    "computersnel.nl",
+    "cameratraag.nl",
+    "boscomputer.nl",
+    "slowmachine.nl",
+    "fastcamera.com",
+    "robotforest.nl",
+    "traagmachine.nl",
+    "machinetraag.nl"
+   ]
+  },
+  {
+   "city": "Amsterdam",
+   "country": "Netherlands",
+   "language": "Dutch",
+   "ends": [
+    ".nl",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "rijbewijs",
+    "bike",
+    "part",
+    "tool"
+   ],
+   "forms": {
+    "zon": "sun",
+    "sun": "sun",
+    "lucht": "sky",
+    "sky": "sky"
+   },
+   "spelling": {
+    "rijbewijs": "rijbewijs",
+    "bike": "bike",
+    "part": "part",
+    "tool": "tool",
+    "zon": "zon",
+    "sun": "sun",
+    "lucht": "lucht",
+    "sky": "sky"
+   },
+   "guessed": [],
+   "names": [
+    "rijbewijszon.nl",
+    "bikelucht.nl",
+    "partzon.nl",
+    "luchttool.nl",
+    "suntool.nl",
+    "skypart.nl",
+    "zonbike.nl",
+    "toollucht.nl",
+    "skyrijbewijs.nl",
+    "bikezon.nl",
+    "zontool.nl",
+    "toolzon.nl",
+    "rijbewijslucht.nl"
+   ]
+  },
+  {
+   "city": "Bern",
+   "country": "Switzerland",
+   "language": "German",
+   "ends": [
+    ".ch",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "bike",
+    "werkzeug",
+    "rohstoffe",
+    "schalter"
+   ],
+   "forms": {},
+   "spelling": {
+    "bike": "bike",
+    "werkzeug": "werkzeug",
+    "rohstoffe": "rohstoffe",
+    "schalter": "schalter"
+   },
+   "guessed": [],
+   "names": [
+    "bikeblatt.ch",
+    "werkzeug.ch",
+    "schalter.ch",
+    "erderohstoffe.ch",
+    "moosbike.ch",
+    "gruenwerkzeug.ch",
+    "rohstoffeins.com",
+    "blattschalter.com",
+    "bikeklinge.ch",
+    "schalternatur.com",
+    "bikebogen.ch",
+    "bikebike.ch",
+    "bikebern.com"
+   ]
+  },
+  {
+   "city": "Bern",
+   "country": "Switzerland",
+   "language": "German",
+   "ends": [
+    ".ch",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "recht",
+    "telefon",
+    "brief",
+    "papier"
+   ],
+   "forms": {
+    "morgen": "morning",
+    "morning": "morning",
+    "retro": "vintage",
+    "vintage": "vintage"
+   },
+   "spelling": {
+    "recht": "recht",
+    "telefon": "telefon",
+    "brief": "brief",
+    "papier": "papier",
+    "morgen": "morgen",
+    "morning": "morning",
+    "retro": "retro",
+    "vintage": "vintage"
+   },
+   "guessed": [],
+   "names": [
+    "morgenrecht.ch",
+    "retrotelefon.ch",
+    "briefmorgen.ch",
+    "papierretro.ch",
+    "morningrecht.ch",
+    "vintagebrief.ch",
+    "telefonmorgen.ch",
+    "rechtretro.ch",
+    "morgenbrief.ch",
+    "morgenpapier.ch",
+    "papiermorgen.ch",
+    "telefonretro.ch",
+    "retrobrief.ch"
+   ]
+  },
+  {
+   "city": "Utrecht",
+   "country": "Netherlands",
+   "language": "Dutch",
+   "ends": [
+    ".nl",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "recht",
+    "desk",
+    "computer",
+    "laptop"
+   ],
+   "forms": {
+    "ster": "star",
+    "star": "star",
+    "noord": "north",
+    "north": "north",
+    "ochtend": "morning",
+    "morning": "morning"
+   },
+   "spelling": {
+    "recht": "recht",
+    "desk": "desk",
+    "computer": "computer",
+    "laptop": "laptop",
+    "ster": "ster",
+    "star": "star",
+    "noord": "noord",
+    "north": "north",
+    "ochtend": "ochtend",
+    "morning": "morning"
+   },
+   "guessed": [],
+   "names": [
+    "sterrecht.nl",
+    "noorddesk.nl",
+    "ochtendlaptop.nl",
+    "computernoord.nl",
+    "deskster.nl",
+    "laptopochtend.nl",
+    "starrecht.nl",
+    "northrecht.nl",
+    "morningcomputer.nl",
+    "sterdesk.nl",
+    "stercomputer.nl",
+    "sterlaptop.nl",
+    "noordrecht.nl",
+    "desknoord.nl",
+    "noordcomputer.nl",
+    "noordlaptop.nl"
+   ]
+  },
+  {
+   "city": "Munich",
+   "country": "Germany",
+   "language": "German",
+   "ends": [
+    ".de",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "geraet",
+    "werkzeug",
+    "computer",
+    "software"
+   ],
+   "forms": {
+    "zitrone": "lemon",
+    "lemon": "lemon",
+    "magie": "magic",
+    "magic": "magic"
+   },
+   "spelling": {
+    "geraet": "gerät",
+    "werkzeug": "werkzeug",
+    "computer": "computer",
+    "software": "software",
+    "zitrone": "zitrone",
+    "lemon": "lemon",
+    "magie": "magie",
+    "magic": "magic"
+   },
+   "guessed": [],
+   "names": [
+    "geraetzitrone.de",
+    "werkzeugmagie.de",
+    "lemoncomputer.de",
+    "softwaremagie.de",
+    "zitronewerkzeug.de",
+    "computermagic.de",
+    "magiecomputer.de",
+    "softwarelemon.de",
+    "lemonwerkzeug.de",
+    "geraetmagie.de",
+    "computermagie.de",
+    "geraetemagie.de",
+    "zitronecomputer.de",
+    "computerzitrone.de",
+    "zitronesoftware.de",
+    "werkzeuglemon.com"
+   ]
+  },
+  {
+   "city": "Turin",
+   "country": "Italy",
+   "language": "Italian",
+   "ends": [
+    ".it",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "pizza",
+    "telefono",
+    "computer",
+    "macchina"
+   ],
+   "forms": {
+    "retro": "vintage",
+    "vintage": "vintage"
+   },
+   "spelling": {
+    "pizza": "pizza",
+    "telefono": "telefono",
+    "computer": "computer",
+    "macchina": "macchina",
+    "retro": "retro",
+    "vintage": "vintage"
+   },
+   "guessed": [],
+   "names": [
+    "retropizza.it",
+    "telefonoretro.it",
+    "computerretro.it",
+    "vintagepizza.it",
+    "macchinaretro.it",
+    "pizzaretro.it",
+    "retrocomputer.it",
+    "retromacchina.it",
+    "retrotelefono.com",
+    "pizzavintage.it",
+    "vintagetelefono.it",
+    "telefonovintage.it",
+    "vintagecomputer.it"
+   ]
+  },
+  {
+   "city": "Delhi",
+   "country": "India",
+   "language": "English",
+   "ends": [
+    ".in",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "surf",
+    "waves",
+    "board",
+    "sunscreen"
+   ],
+   "forms": {
+    "slow": "slow",
+    "sea": "sea"
+   },
+   "spelling": {
+    "surf": "surf",
+    "waves": "waves",
+    "board": "board",
+    "sunscreen": "sunscreen",
+    "slow": "slow",
+    "sea": "sea"
+   },
+   "guessed": [],
+   "names": [
+    "slowsurf.in",
+    "seawaves.in",
+    "boardslow.in",
+    "seasunscreen.in",
+    "surfslow.in",
+    "wavessea.in",
+    "sunscreenslow.in",
+    "seaboard.in",
+    "slowwaves.in",
+    "wavesslow.in",
+    "slowboard.in",
+    "surfsea.in",
+    "boardsea.in",
+    "sunscreensea.in",
+    "waveslow.in",
+    "slowsunscreen.co"
+   ]
+  },
+  {
+   "city": "Dublin",
+   "country": "Ireland",
+   "language": "English",
+   "ends": [
+    ".ie",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "law",
+    "document",
+    "contract",
+    "brief"
+   ],
+   "forms": {
+    "smart": "smart"
+   },
+   "spelling": {
+    "law": "law",
+    "document": "document",
+    "contract": "contract",
+    "brief": "brief",
+    "smart": "smart"
+   },
+   "guessed": [],
+   "names": [
+    "smartlaw.ie",
+    "documentsmart.ie",
+    "contractsmart.ie",
+    "briefsmart.ie",
+    "smartdocument.ie",
+    "smartcontract.ie",
+    "smartbrief.ie",
+    "lawsmart.ie",
+    "document.ie",
+    "contract.ie"
+   ]
+  },
+  {
+   "city": "Leeds",
+   "country": "United Kingdom",
+   "language": "English",
+   "ends": [
+    ".co.uk",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "pottery",
+    "clay",
+    "wheel",
+    "kiln"
+   ],
+   "forms": {
+    "fox": "fox"
+   },
+   "spelling": {
+    "pottery": "pottery",
+    "clay": "clay",
+    "wheel": "wheel",
+    "kiln": "kiln",
+    "fox": "fox"
+   },
+   "guessed": [],
+   "names": [
+    "foxpottery.co.uk",
+    "clayfox.co.uk",
+    "foxwheel.co.uk",
+    "foxkiln.co.uk",
+    "kilnfox.co.uk",
+    "potteryfox.co.uk",
+    "wheelfox.co.uk",
+    "foxclay.com"
+   ]
+  },
+  {
+   "city": "Nantes",
+   "country": "France",
+   "language": "French",
+   "ends": [
+    ".fr",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "loi",
+    "stylo",
+    "tablette",
+    "ordinateur"
+   ],
+   "forms": {
+    "gorgee": "sip",
+    "sip": "sip",
+    "nuage": "cloud",
+    "cloud": "cloud",
+    "jardin": "garden",
+    "garden": "garden"
+   },
+   "spelling": {
+    "loi": "loi",
+    "stylo": "stylo",
+    "tablette": "tablette",
+    "ordinateur": "ordinateur",
+    "gorgee": "gorgée",
+    "sip": "sip",
+    "nuage": "nuage",
+    "cloud": "cloud",
+    "jardin": "jardin",
+    "garden": "garden"
+   },
+   "guessed": [],
+   "names": [
+    "loigorgee.fr",
+    "nuagestylo.fr",
+    "jardintablette.fr",
+    "stylogorgee.fr",
+    "loinuage.fr",
+    "ordinateurjardin.fr",
+    "sipordinateur.fr",
+    "gardentablette.fr",
+    "cloudloi.fr",
+    "gorgeetablette.fr",
+    "tablettenuage.fr",
+    "loijardin.fr",
+    "sipstylo.fr",
+    "stylonuage.fr",
+    "nuagetablette.fr",
+    "jardinloi.fr"
+   ]
+  },
+  {
+   "city": "Mumbai",
+   "country": "India",
+   "language": "English",
+   "ends": [
+    ".in",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "surf",
+    "waves",
+    "lesson",
+    "foam"
+   ],
+   "forms": {
+    "modern": "modern"
+   },
+   "spelling": {
+    "surf": "surf",
+    "waves": "waves",
+    "lesson": "lesson",
+    "foam": "foam",
+    "modern": "modern"
+   },
+   "guessed": [],
+   "names": [
+    "modernsurf.in",
+    "lessonmodern.in",
+    "foammodern.in",
+    "modernwaves.in",
+    "modernlesson.in",
+    "modernfoam.in",
+    "surfmodern.com",
+    "wavesmodern.com",
+    "surfbare.com",
+    "lessonsurf.in",
+    "wavesurf.com",
+    "surfmumbai.com",
+    "wavesurftail.com"
+   ]
+  },
+  {
+   "city": "Seattle",
+   "country": "United States",
+   "language": "English",
+   "ends": [
+    ".com",
+    ".co"
+   ],
+   "refused": "",
+   "words": [
+    "coffee",
+    "espresso",
+    "cup",
+    "beans"
+   ],
+   "forms": {
+    "little": "little",
+    "sea": "sea"
+   },
+   "spelling": {
+    "coffee": "coffee",
+    "espresso": "espresso",
+    "cup": "cup",
+    "beans": "beans",
+    "little": "little",
+    "sea": "sea"
+   },
+   "guessed": [],
+   "names": [
+    "littlecoffee.com",
+    "seaespresso.com",
+    "cuplittle.com",
+    "seabeans.com",
+    "coffeelittle.com",
+    "espressosea.com",
+    "beanslittle.com",
+    "seacup.com",
+    "littleespresso.com",
+    "espressolittle.com",
+    "littlecup.com",
+    "littlebeans.com",
+    "seacoffee.com"
+   ]
+  },
+  {
+   "city": "Puebla",
+   "country": "Mexico",
+   "language": "Spanish",
+   "ends": [
+    ".mx",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "ceramica",
+    "vaso",
+    "bota",
+    "herramienta"
+   ],
+   "forms": {
+    "rio": "river",
+    "river": "river",
+    "corazon": "heart",
+    "heart": "heart"
+   },
+   "spelling": {
+    "ceramica": "cerámica",
+    "vaso": "vaso",
+    "bota": "bota",
+    "herramienta": "herramienta",
+    "rio": "río",
+    "river": "river",
+    "corazon": "corazón",
+    "heart": "heart"
+   },
+   "guessed": [],
+   "names": [
+    "rioceramica.mx",
+    "corazonvaso.mx",
+    "riobota.mx",
+    "vasocorazon.mx",
+    "herramientarioheart.mx",
+    "ceramicario.mx",
+    "riverherramienta.mx",
+    "botacorazon.mx",
+    "vasorio.mx",
+    "corazonbota.mx",
+    "corazonceramica.mx",
+    "ceramicacorazon.mx",
+    "corazonherramienta.mx",
+    "herramientacorazon.mx",
+    "riovaso.com",
+    "rioherramienta.com",
+    "ceramicaheart.mx",
+    "vasoheart.mx"
+   ]
+  },
+  {
+   "city": "Lyon",
+   "country": "France",
+   "language": "French",
+   "ends": [
+    ".fr",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "cafe",
+    "table",
+    "boisson",
+    "sucre"
+   ],
+   "forms": {
+    "reve": "dream",
+    "dream": "dream",
+    "renard": "fox",
+    "fox": "fox"
+   },
+   "spelling": {
+    "cafe": "café",
+    "table": "table",
+    "boisson": "boisson",
+    "sucre": "sucre",
+    "reve": "rêve",
+    "dream": "dream",
+    "renard": "renard",
+    "fox": "fox"
+   },
+   "guessed": [],
+   "names": [
+    "revecafe.fr",
+    "renardtable.fr",
+    "boissonreve.fr",
+    "sucrerenard.fr",
+    "dreamsucre.fr",
+    "foxboisson.fr",
+    "cafereve.fr",
+    "tablerenard.fr",
+    "revetable.fr",
+    "tablereve.fr",
+    "reveboisson.fr",
+    "revesucre.fr",
+    "renardcafe.fr",
+    "renardboisson.fr",
+    "sucrereve.com",
+    "caferenard.com"
+   ]
+  },
+  {
+   "city": "Dublin",
+   "country": "Ireland",
+   "language": "English",
+   "ends": [
+    ".ie",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "law",
+    "contracts",
+    "documents",
+    "files"
+   ],
+   "forms": {
+    "modern": "modern",
+    "stone": "stone",
+    "heart": "heart"
+   },
+   "spelling": {
+    "law": "law",
+    "contracts": "contracts",
+    "documents": "documents",
+    "files": "files",
+    "modern": "modern",
+    "stone": "stone",
+    "heart": "heart"
+   },
+   "guessed": [],
+   "names": [
+    "modernlaw.ie",
+    "stonedocuments.ie",
+    "heartcontracts.ie",
+    "filesmodern.ie",
+    "lawstone.ie",
+    "contractsheart.ie",
+    "documentsstone.ie",
+    "lawmodern.ie",
+    "lawheart.ie",
+    "modernfiles.ie",
+    "stonelaw.ie",
+    "stonefiles.ie",
+    "filesstone.ie",
+    "heartlaw.ie",
+    "heartdocuments.ie",
+    "documentsheart.ie"
+   ]
+  },
+  {
+   "city": "Portland",
+   "country": "United States",
+   "language": "English",
+   "ends": [
+    ".com",
+    ".co"
+   ],
+   "refused": "",
+   "words": [
+    "bike",
+    "tools",
+    "parts",
+    "repairs"
+   ],
+   "forms": {
+    "magic": "magic",
+    "heart": "heart"
+   },
+   "spelling": {
+    "bike": "bike",
+    "tools": "tools",
+    "parts": "parts",
+    "repairs": "repairs",
+    "magic": "magic",
+    "heart": "heart"
+   },
+   "guessed": [],
+   "names": [
+    "magicbike.com",
+    "hearttools.com",
+    "partsmagic.com",
+    "repairsheart.com",
+    "bikemagic.com",
+    "toolsheart.co",
+    "toolsmagic.com",
+    "magicparts.com",
+    "repairsmagic.com",
+    "heartbike.com",
+    "bikeheart.com",
+    "heartparts.com",
+    "partsheart.com",
+    "magicrepairshop.com",
+    "heartrepairsoda.com",
+    "magictools.co",
+    "toolshake.com",
+    "repairspark.com"
+   ]
+  },
+  {
+   "city": "Salvador",
+   "country": "Brazil",
+   "language": "Portuguese",
+   "ends": [
+    ".com.br",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "surf",
+    "barco",
+    "onibus",
+    "wave"
+   ],
+   "forms": {
+    "azul": "blue",
+    "blue": "blue",
+    "passaro": "bird",
+    "bird": "bird"
+   },
+   "spelling": {
+    "surf": "surf",
+    "barco": "barco",
+    "onibus": "ônibus",
+    "wave": "wave",
+    "azul": "azul",
+    "blue": "blue",
+    "passaro": "pássaro",
+    "bird": "bird"
+   },
+   "guessed": [],
+   "names": [
+    "azulsurf.com.br",
+    "barcopassaro.com.br",
+    "onibusazul.com.br",
+    "passarowave.com.br",
+    "bluebarco.com.br",
+    "wavebird.com.br",
+    "surfazul.com.br",
+    "birdsurf.com.br",
+    "azulbarco.com.br",
+    "barcoazul.com.br",
+    "azulonibus.com.br",
+    "azulwave.com.br",
+    "passarosurf.com.br",
+    "onibuspassaro.com.br",
+    "waveazul.com",
+    "surfpassaro.com"
+   ]
+  },
+  {
+   "city": "Nantes",
+   "country": "France",
+   "language": "French",
+   "ends": [
+    ".fr",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "loi",
+    "ordinateur",
+    "bureau",
+    "telephone"
+   ],
+   "forms": {},
+   "spelling": {
+    "loi": "loi",
+    "ordinateur": "ordinateur",
+    "bureau": "bureau",
+    "telephone": "téléphone"
+   },
+   "guessed": [],
+   "names": [
+    "ordinateurhop.fr",
+    "bureaujouet.fr",
+    "loijeanne.fr",
+    "telephonelegale.fr",
+    "hopbureau.fr",
+    "loiporte.com",
+    "maliceloi.com",
+    "bureaueclat.fr",
+    "telephonelegume.fr",
+    "loijeu.fr",
+    "zestetelephone.fr",
+    "bureauhop.fr",
+    "telephonevoisin.fr",
+    "bureaulegume.fr",
+    "pirouettebureau.fr",
+    "telephonepotager.co"
+   ]
+  },
+  {
+   "city": "Utrecht",
+   "country": "Netherlands",
+   "language": "Dutch",
+   "ends": [
+    ".nl",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "machine",
+    "robot",
+    "camera",
+    "software"
+   ],
+   "forms": {
+    "familie": "family",
+    "family": "family"
+   },
+   "spelling": {
+    "machine": "machine",
+    "robot": "robot",
+    "camera": "camera",
+    "software": "software",
+    "familie": "familie",
+    "family": "family"
+   },
+   "guessed": [],
+   "names": [
+    "familiemachine.nl",
+    "robotfamilie.nl",
+    "camerafamily.nl",
+    "machinefamilie.nl",
+    "softwarefamily.nl",
+    "familierobot.nl",
+    "familiecamera.nl",
+    "camerafamilie.nl",
+    "softwarefamilie.nl",
+    "familiesoftware.com",
+    "familymachine.nl",
+    "familyrobot.nl",
+    "familycamera.nl"
+   ]
+  },
+  {
+   "city": "Portland",
+   "country": "United States",
+   "language": "English",
+   "ends": [
+    ".com",
+    ".co"
+   ],
+   "refused": "",
+   "words": [
+    "wine",
+    "cork",
+    "glasses",
+    "bottles"
+   ],
+   "forms": {
+    "cloud": "cloud"
+   },
+   "spelling": {
+    "wine": "wine",
+    "cork": "cork",
+    "glasses": "glasses",
+    "bottles": "bottles",
+    "cloud": "cloud"
+   },
+   "guessed": [],
+   "names": [
+    "corkcloud.com",
+    "cloudglasses.com",
+    "bottlescloud.com",
+    "winecloud.com",
+    "glassescloud.com",
+    "cloudbottles.com",
+    "cloudwine.co",
+    "cloudcork.co",
+    "bottlesilk.com",
+    "glassesilk.com"
+   ]
+  },
+  {
+   "city": "Salzburg",
+   "country": "Austria",
+   "language": "German",
+   "ends": [
+    ".at",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "surfen",
+    "board",
+    "wave",
+    "karten"
+   ],
+   "forms": {
+    "morgen": "morning",
+    "morning": "morning",
+    "retro": "vintage",
+    "vintage": "vintage",
+    "lokal": "local",
+    "local": "local"
+   },
+   "spelling": {
+    "surfen": "surfen",
+    "board": "board",
+    "wave": "wave",
+    "karten": "karten",
+    "morgen": "morgen",
+    "morning": "morning",
+    "retro": "retro",
+    "vintage": "vintage",
+    "lokal": "lokal",
+    "local": "local"
+   },
+   "guessed": [],
+   "names": [
+    "morgensurfen.at",
+    "retroboard.at",
+    "lokalwave.at",
+    "kartenmorgen.at",
+    "boardretro.at",
+    "wavelokal.at",
+    "morningkarten.at",
+    "localsurfen.at",
+    "vintagewave.at",
+    "surfenlocal.at",
+    "boardmorgen.at",
+    "morgenkarten.at",
+    "retrosurfen.at"
+   ]
+  },
+  {
+   "city": "Chennai",
+   "country": "India",
+   "language": "English",
+   "ends": [
+    ".in",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "pottery",
+    "clay",
+    "wheel",
+    "glaze"
+   ],
+   "forms": {
+    "dream": "dream",
+    "sea": "sea"
+   },
+   "spelling": {
+    "pottery": "pottery",
+    "clay": "clay",
+    "wheel": "wheel",
+    "glaze": "glaze",
+    "dream": "dream",
+    "sea": "sea"
+   },
+   "guessed": [],
+   "names": [
+    "dreampottery.in",
+    "claysea.in",
+    "seawheel.in",
+    "glazedream.in",
+    "potterydream.in",
+    "seaglaze.in",
+    "wheeldream.in",
+    "claydream.in",
+    "dreamwheel.in",
+    "seapottery.in",
+    "potterysea.in",
+    "glazesea.in",
+    "dreamclay.com",
+    "dreamglaze.com",
+    "seaclay.com",
+    "wheelsea.com"
+   ]
+  },
+  {
+   "city": "Barcelona",
+   "country": "Spain",
+   "language": "Spanish",
+   "ends": [
+    ".es",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "software",
+    "computadora",
+    "laptop",
+    "television"
+   ],
+   "forms": {
+    "norte": "north",
+    "north": "north",
+    "rio": "river",
+    "river": "river"
+   },
+   "spelling": {
+    "software": "software",
+    "computadora": "computadora",
+    "laptop": "laptop",
+    "television": "televisión",
+    "norte": "norte",
+    "north": "north",
+    "rio": "río",
+    "river": "river"
+   },
+   "guessed": [],
+   "names": [
+    "nortesoftware.es",
+    "riocomputadora.es",
+    "riolaptop.es",
+    "softwarenorte.es",
+    "televisionnorth.es",
+    "riverlaptop.es",
+    "computadorario.es",
+    "laptopnorte.es",
+    "nortelaptop.es",
+    "riosoftware.es",
+    "softwarerio.es",
+    "laptoprio.es",
+    "riotelevision.es"
+   ]
+  },
+  {
+   "city": "Seattle",
+   "country": "United States",
+   "language": "English",
+   "ends": [
+    ".com",
+    ".co"
+   ],
+   "refused": "",
+   "words": [
+    "bike",
+    "parts",
+    "tools",
+    "oil"
+   ],
+   "forms": {
+    "forest": "forest"
+   },
+   "spelling": {
+    "bike": "bike",
+    "parts": "parts",
+    "tools": "tools",
+    "oil": "oil",
+    "forest": "forest"
+   },
+   "guessed": [],
+   "names": [
+    "forestparts.com",
+    "toolsforest.com",
+    "partsforest.com",
+    "bikeforest.co",
+    "foresttools.com",
+    "forestoil.com",
+    "forestbike.co",
+    "oilforest.co",
+    "toolspark.co",
+    "toolshroom.co"
+   ]
+  },
+  {
+   "city": "Zürich",
+   "country": "Switzerland",
+   "language": "German",
+   "ends": [
+    ".ch",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "geraete",
+    "werkzeug",
+    "software",
+    "werkstoffe"
+   ],
+   "forms": {},
+   "spelling": {
+    "geraete": "geräte",
+    "werkzeug": "werkzeug",
+    "software": "software",
+    "werkstoffe": "werkstoffe"
+   },
+   "guessed": [],
+   "names": [
+    "geraeteimpuls.ch",
+    "werkzeug.ch",
+    "softwarepracht.ch",
+    "seidegeraete.ch",
+    "samtwerkstoffe.com",
+    "kronewerkzeug.com",
+    "prachtwerkstoffe.com",
+    "softwarezuerich.ch",
+    "geraetezuerich.ch",
+    "werkstoffeins.com",
+    "softwarezukunft.ch",
+    "softwaregold.com",
+    "geraetechnik.ch"
+   ]
+  },
+  {
+   "city": "Manchester",
+   "country": "United Kingdom",
+   "language": "English",
+   "ends": [
+    ".co.uk",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "data",
+    "technology",
+    "algorithms",
+    "software"
+   ],
+   "forms": {
+    "night": "night",
+    "heaven": "heaven"
+   },
+   "spelling": {
+    "data": "data",
+    "technology": "technology",
+    "algorithms": "algorithms",
+    "software": "software",
+    "night": "night",
+    "heaven": "heaven"
+   },
+   "guessed": [],
+   "names": [
+    "nightsoftware.co.uk",
+    "heavendata.co.uk",
+    "technologynight.co.uk",
+    "dataheaven.co.uk",
+    "algorithmsnight.co.uk",
+    "softwareheaven.co.uk",
+    "heavensoftware.co.uk",
+    "heaventechnology.co.uk",
+    "technologyheaven.co.uk",
+    "heavenalgorithms.co.uk",
+    "nightdata.com",
+    "datanight.com",
+    "softwarenight.com"
+   ]
+  },
+  {
+   "city": "Liège",
+   "country": "Belgium",
+   "language": "French",
+   "ends": [
+    ".be",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "vase",
+    "pate",
+    "poterie",
+    "couteau"
+   ],
+   "forms": {
+    "renard": "fox",
+    "fox": "fox",
+    "citron": "lemon",
+    "lemon": "lemon"
+   },
+   "spelling": {
+    "vase": "vase",
+    "pate": "pâte",
+    "poterie": "poterie",
+    "couteau": "couteau",
+    "renard": "renard",
+    "fox": "fox",
+    "citron": "citron",
+    "lemon": "lemon"
+   },
+   "guessed": [],
+   "names": [
+    "renardvase.be",
+    "citronpate.be",
+    "poterielemon.be",
+    "couteaurenard.be",
+    "vasecitron.be",
+    "foxcouteau.be",
+    "lemonvase.be",
+    "paterenard.be",
+    "vaserenard.be",
+    "renardpate.be",
+    "poterierenard.be",
+    "renardcouteau.be",
+    "patecitron.be",
+    "citronpoterie.be",
+    "citroncouteau.be",
+    "couteaucitron.be"
+   ]
+  },
+  {
+   "city": "Edinburgh",
+   "country": "United Kingdom",
+   "language": "English",
+   "ends": [
+    ".co.uk",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "pottery",
+    "clay",
+    "wheel",
+    "glaze"
+   ],
+   "forms": {
+    "north": "north",
+    "craft": "craft"
+   },
+   "spelling": {
+    "pottery": "pottery",
+    "clay": "clay",
+    "wheel": "wheel",
+    "glaze": "glaze",
+    "north": "north",
+    "craft": "craft"
+   },
+   "guessed": [],
+   "names": [
+    "northpottery.co.uk",
+    "craftclay.co.uk",
+    "glazenorth.co.uk",
+    "potterycraft.co.uk",
+    "wheelnorth.co.uk",
+    "claycraft.co.uk",
+    "northclay.co.uk",
+    "claynorth.co.uk",
+    "northwheel.co.uk",
+    "northglaze.co.uk",
+    "craftwheel.co.uk",
+    "craftglaze.co.uk",
+    "potterynorth.co.uk"
+   ]
+  },
+  {
+   "city": "Barcelona",
+   "country": "Spain",
+   "language": "Spanish",
+   "ends": [
+    ".es",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "ceramica",
+    "taza",
+    "herramienta",
+    "lapiz"
+   ],
+   "forms": {
+    "magia": "magic",
+    "magic": "magic",
+    "pajaro": "bird",
+    "bird": "bird"
+   },
+   "spelling": {
+    "ceramica": "cerámica",
+    "taza": "taza",
+    "herramienta": "herramienta",
+    "lapiz": "lápiz",
+    "magia": "magia",
+    "magic": "magic",
+    "pajaro": "pájaro",
+    "bird": "bird"
+   },
+   "guessed": [],
+   "names": [
+    "magiaceramica.es",
+    "pajarotaza.es",
+    "ceramicamagia.es",
+    "tazapajaro.es",
+    "lapizmagic.es",
+    "birdlapiz.es",
+    "herramientamagia.es",
+    "magiataza.es",
+    "tazamagia.es",
+    "magialapiz.es",
+    "pajaroceramica.es",
+    "ceramicapajaro.es",
+    "pajarolapiz.es",
+    "magiaherramienta.es",
+    "pajaroherramienta.es",
+    "herramientapajaro.es",
+    "lapizmagia.com",
+    "lapizpajaro.com"
+   ]
+  },
+  {
+   "city": "Sydney",
+   "country": "Australia",
+   "language": "English",
+   "ends": [
+    ".com.au",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "coffee",
+    "creamer",
+    "espresso",
+    "napkin"
+   ],
+   "forms": {},
+   "spelling": {
+    "coffee": "coffee",
+    "creamer": "creamer",
+    "espresso": "espresso",
+    "napkin": "napkin"
+   },
+   "guessed": [],
+   "names": [
+    "coffeefell.com.au",
+    "espressoline.com.au",
+    "napkinline.com.au",
+    "creamercoffee.com.au",
+    "barenapkin.com.au",
+    "linecoffee.com.au",
+    "pureespresso.com",
+    "simplenapkin.shop",
+    "espressobare.com.au",
+    "creamerline.com",
+    "coffeebare.com.au",
+    "napkinsteepleaf.com",
+    "creamerist.com"
+   ]
+  },
+  {
+   "city": "Valencia",
+   "country": "Spain",
+   "language": "Spanish",
+   "ends": [
+    ".es",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "libreria",
+    "cafe",
+    "regalo",
+    "boligrafo"
+   ],
+   "forms": {
+    "cielo": "heaven",
+    "heaven": "heaven"
+   },
+   "spelling": {
+    "libreria": "librería",
+    "cafe": "café",
+    "regalo": "regalo",
+    "boligrafo": "bolígrafo",
+    "cielo": "cielo",
+    "heaven": "heaven"
+   },
+   "guessed": [],
+   "names": [
+    "libreriacielo.es",
+    "cielocafe.es",
+    "heavenregalo.es",
+    "cafecielo.es",
+    "regaloheaven.es",
+    "cieloregalo.es",
+    "boligrafo.es",
+    "cielolibreria.com",
+    "regalocielo.com",
+    "cieloboligrafo.studio",
+    "boligrafocielo.com",
+    "heavenlibreria.es",
+    "heavencafe.es"
+   ]
+  },
+  {
+   "city": "Málaga",
+   "country": "Spain",
+   "language": "Spanish",
+   "ends": [
+    ".es",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "ceramica",
+    "herramienta",
+    "vaso",
+    "otra"
+   ],
+   "forms": {
+    "pajaro": "bird",
+    "bird": "bird",
+    "sol": "sun",
+    "sun": "sun",
+    "noche": "night",
+    "night": "night"
+   },
+   "spelling": {
+    "ceramica": "cerámica",
+    "herramienta": "herramienta",
+    "vaso": "vaso",
+    "otra": "otra",
+    "pajaro": "pájaro",
+    "bird": "bird",
+    "sol": "sol",
+    "sun": "sun",
+    "noche": "noche",
+    "night": "night"
+   },
+   "guessed": [],
+   "names": [
+    "pajaroceramica.es",
+    "solherramienta.es",
+    "nochevaso.es",
+    "otrapajaro.es",
+    "solceramica.es",
+    "vasonoche.es",
+    "herramientasun.es",
+    "birdceramica.es",
+    "nightvaso.es",
+    "ceramicapajaro.es",
+    "pajarovaso.es",
+    "herramientasol.es",
+    "vasosol.es",
+    "otrasol.es",
+    "nocheceramica.es",
+    "ceramicanoche.es"
+   ]
+  },
+  {
+   "city": "Eindhoven",
+   "country": "Netherlands",
+   "language": "Dutch",
+   "ends": [
+    ".nl",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "rijbewijs",
+    "bike",
+    "wheel",
+    "part"
+   ],
+   "forms": {
+    "bos": "forest",
+    "forest": "forest"
+   },
+   "spelling": {
+    "rijbewijs": "rijbewijs",
+    "bike": "bike",
+    "wheel": "wheel",
+    "part": "part",
+    "bos": "bos",
+    "forest": "forest"
+   },
+   "guessed": [],
+   "names": [
+    "bosrijbewijs.nl",
+    "bikeforest.nl",
+    "boswheel.nl",
+    "forestpart.nl",
+    "bosbike.nl",
+    "wheelforest.nl",
+    "forestwheel.nl",
+    "partforest.nl",
+    "forestrijbewijs.nl",
+    "rijbewijsforest.nl",
+    "rijbewijsbos.com",
+    "bikebos.com",
+    "bospartij.com"
+   ]
+  },
+  {
+   "city": "Graz",
+   "country": "Austria",
+   "language": "German",
+   "ends": [
+    ".at",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "bike",
+    "werkzeug",
+    "repair",
+    "rahmen"
+   ],
+   "forms": {
+    "schluck": "sip",
+    "sip": "sip",
+    "wald": "forest",
+    "forest": "forest"
+   },
+   "spelling": {
+    "bike": "bike",
+    "werkzeug": "werkzeug",
+    "repair": "repair",
+    "rahmen": "rahmen",
+    "schluck": "schluck",
+    "sip": "sip",
+    "wald": "wald",
+    "forest": "forest"
+   },
+   "guessed": [],
+   "names": [
+    "schluckbike.at",
+    "werkzeugwald.at",
+    "repairforest.at",
+    "rahmenschluck.at",
+    "waldrepair.at",
+    "sipwerkzeug.at",
+    "bikeforest.at",
+    "siprepair.at",
+    "forestwerkzeug.at",
+    "bikeschluck.at",
+    "schluckrepair.at",
+    "repairschluck.at",
+    "repairwald.at",
+    "waldrahmen.at",
+    "rahmenwald.at",
+    "werkzeugforest.at",
+    "schluckwerkzeug.at",
+    "schluckrahmen.com"
+   ]
+  },
+  {
+   "city": "Amsterdam",
+   "country": "Netherlands",
+   "language": "Dutch",
+   "ends": [
+    ".nl",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "wijn",
+    "bottle",
+    "glass",
+    "cork"
+   ],
+   "forms": {},
+   "spelling": {
+    "wijn": "wijn",
+    "bottle": "bottle",
+    "glass": "glass",
+    "cork": "cork"
+   },
+   "guessed": [],
+   "names": [
+    "bottlewine.nl",
+    "wijnamsterdam.nl",
+    "glassamsterdam.nl",
+    "corkamsterdam.nl",
+    "mosbottle.nl",
+    "aardebottle.nl",
+    "wijnkroon.nl",
+    "groenbottle.com",
+    "bladbottle.com",
+    "wijnblad.nl",
+    "bottleamsterdam.nl",
+    "wijnbram.com",
+    "wijnamalie.nl"
+   ]
+  },
+  {
+   "city": "Barcelona",
+   "country": "Spain",
+   "language": "Spanish",
+   "ends": [
+    ".es",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "leyes",
+    "abogado",
+    "telefono",
+    "letrero"
+   ],
+   "forms": {
+    "norte": "north",
+    "north": "north",
+    "moderno": "modern",
+    "modern": "modern",
+    "listo": "smart",
+    "smart": "smart"
+   },
+   "spelling": {
+    "leyes": "leyes",
+    "abogado": "abogado",
+    "telefono": "teléfono",
+    "letrero": "letrero",
+    "norte": "norte",
+    "north": "north",
+    "moderno": "moderno",
+    "modern": "modern",
+    "listo": "listo",
+    "smart": "smart"
+   },
+   "guessed": [],
+   "names": [
+    "norteleyes.es",
+    "modernoabogado.es",
+    "telefonolisto.es",
+    "letreronorte.es",
+    "abogadomoderno.es",
+    "listoleyes.es",
+    "smartletrero.es",
+    "leyesnorte.es",
+    "moderntelefono.es",
+    "norteabogado.es",
+    "abogadonorte.es",
+    "telefononorte.es",
+    "norteletrero.es"
+   ]
+  },
+  {
+   "city": "Paris",
+   "country": "France",
+   "language": "French",
+   "ends": [
+    ".fr",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "librairie",
+    "livre",
+    "table",
+    "papier"
+   ],
+   "forms": {
+    "quartier": "local",
+    "local": "local"
+   },
+   "spelling": {
+    "librairie": "librairie",
+    "livre": "livre",
+    "table": "table",
+    "papier": "papier",
+    "quartier": "quartier",
+    "local": "local"
+   },
+   "guessed": [],
+   "names": [
+    "quartierlivre.fr",
+    "locallibrairie.fr",
+    "tablequartier.fr",
+    "papierlocal.fr",
+    "livrequartier.fr",
+    "librairielocal.fr",
+    "quartierpapier.fr",
+    "locallivre.fr",
+    "livrelocal.fr",
+    "localtableau.fr",
+    "localpapier.fr",
+    "tablelocal.fr",
+    "quartierlibrairie.fr"
+   ]
+  },
+  {
+   "city": "Curitiba",
+   "country": "Brazil",
+   "language": "Portuguese",
+   "ends": [
+    ".com.br",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "wave",
+    "board",
+    "agua",
+    "sand"
+   ],
+   "forms": {
+    "ponte": "bridge",
+    "bridge": "bridge"
+   },
+   "spelling": {
+    "wave": "wave",
+    "board": "board",
+    "agua": "água",
+    "sand": "sand",
+    "ponte": "ponte",
+    "bridge": "bridge"
+   },
+   "guessed": [],
+   "names": [
+    "pontewave.com.br",
+    "boardponte.com.br",
+    "bridgeagua.com.br",
+    "sandponte.com.br",
+    "wavebridge.com.br",
+    "waveponte.com.br",
+    "ponteboard.com.br",
+    "ponteagua.com.br",
+    "aguaponte.com",
+    "sandosponte.com",
+    "bridgeboard.com.br",
+    "boardbridge.com.br",
+    "aguabridge.com.br",
+    "sandbridge.com.br",
+    "bridgewave.com",
+    "pontesandu.com.br"
+   ]
+  },
+  {
+   "city": "Stuttgart",
+   "country": "Germany",
+   "language": "German",
+   "ends": [
+    ".de",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "recht",
+    "table",
+    "chair",
+    "haus"
+   ],
+   "forms": {},
+   "spelling": {
+    "recht": "recht",
+    "table": "table",
+    "chair": "chair",
+    "haus": "haus"
+   },
+   "guessed": [],
+   "names": [
+    "chairstuttgart.de",
+    "hausweiss.de",
+    "recht.de",
+    "munterhaus.de",
+    "tablestuttgart.com",
+    "frohchair.com",
+    "rechtstern.de",
+    "hopphaus.com",
+    "hausgreta.de",
+    "chair.com",
+    "quirlrecht.de",
+    "tablettetisch.de",
+    "rechtwolke.com",
+    "hauswolke.com",
+    "rechtstuttgart.com",
+    "tablettewurzel.de"
+   ]
+  },
+  {
+   "city": "Bristol",
+   "country": "United Kingdom",
+   "language": "English",
+   "ends": [
+    ".co.uk",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "coffee",
+    "creamer",
+    "espresso",
+    "beans"
+   ],
+   "forms": {
+    "magic": "magic"
+   },
+   "spelling": {
+    "coffee": "coffee",
+    "creamer": "creamer",
+    "espresso": "espresso",
+    "beans": "beans",
+    "magic": "magic"
+   },
+   "guessed": [],
+   "names": [
+    "coffeemagic.co.uk",
+    "magiccreamer.co.uk",
+    "espressomagic.co.uk",
+    "beansmagic.co.uk",
+    "creamermagic.co.uk",
+    "magicespresso.co.uk",
+    "magicbeans.co.uk",
+    "magiccoffee.com",
+    "beanspark.co.uk"
+   ]
+  },
+  {
+   "city": "Eindhoven",
+   "country": "Netherlands",
+   "language": "Dutch",
+   "ends": [
+    ".nl",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "pot",
+    "glas",
+    "clay",
+    "wheel"
+   ],
+   "forms": {},
+   "spelling": {
+    "pot": "pot",
+    "glas": "glas",
+    "clay": "clay",
+    "wheel": "wheel"
+   },
+   "guessed": [],
+   "names": [
+    "glasimpuls.nl",
+    "wheelpotter.nl",
+    "claykroon.nl",
+    "potager.nl",
+    "vakmanclay.nl",
+    "meesterclay.nl",
+    "wheelimpuls.nl",
+    "potageren.nl",
+    "kantoorclay.com",
+    "glasvormer.com",
+    "wheelprofiel.nl",
+    "clayeindhoven.com",
+    "poterijgroep.nl",
+    "glas.com",
+    "partnerpoter.nl",
+    "glaspot.nl"
+   ]
+  },
+  {
+   "city": "Bengaluru",
+   "country": "India",
+   "language": "English",
+   "ends": [
+    ".in",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "technology",
+    "innovation",
+    "data",
+    "design"
+   ],
+   "forms": {
+    "corner": "corner"
+   },
+   "spelling": {
+    "technology": "technology",
+    "innovation": "innovation",
+    "data": "data",
+    "design": "design",
+    "corner": "corner"
+   },
+   "guessed": [],
+   "names": [
+    "cornerdesign.in",
+    "datacorner.in",
+    "technologycorner.in",
+    "innovationcorner.in",
+    "designcorner.in",
+    "cornerinnovation.in",
+    "cornerdata.com",
+    "cornertechnology.com"
+   ]
+  },
+  {
+   "city": "Denver",
+   "country": "United States",
+   "language": "English",
+   "ends": [
+    ".com",
+    ".co"
+   ],
+   "refused": "",
+   "words": [
+    "data",
+    "technology",
+    "machine",
+    "algorithm"
+   ],
+   "forms": {
+    "heaven": "heaven"
+   },
+   "spelling": {
+    "data": "data",
+    "technology": "technology",
+    "machine": "machine",
+    "algorithm": "algorithm",
+    "heaven": "heaven"
+   },
+   "guessed": [],
+   "names": [
+    "heavendata.com",
+    "machineheaven.com",
+    "dataheaven.com",
+    "technologyheaven.com",
+    "heavenmachine.com",
+    "heaventechnology.com",
+    "heavenalgorithm.com",
+    "algorithmheaven.com",
+    "data.com",
+    "technology.com"
+   ]
+  },
+  {
+   "city": "Basel",
+   "country": "Switzerland",
+   "language": "German",
+   "ends": [
+    ".ch",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "geraete",
+    "verkauf",
+    "artikel",
+    "daten"
+   ],
+   "forms": {
+    "nacht": "night",
+    "night": "night"
+   },
+   "spelling": {
+    "geraete": "geräte",
+    "verkauf": "verkauf",
+    "artikel": "artikel",
+    "daten": "daten",
+    "nacht": "nacht",
+    "night": "night"
+   },
+   "guessed": [],
+   "names": [
+    "geraetenacht.ch",
+    "nachtverkauf.ch",
+    "nightartikel.ch",
+    "datennacht.ch",
+    "verkaufnight.ch",
+    "verkaufnacht.ch",
+    "nachtartikel.ch",
+    "artikelnacht.ch",
+    "nachtdaten.ch",
+    "datenacht.ch",
+    "nachtgeraete.com",
+    "geraetenight.ch",
+    "artikelnight.ch",
+    "nightgeraete.com",
+    "nightverkauf.com",
+    "nightdaten.com"
+   ]
+  },
+  {
+   "city": "Lille",
+   "country": "France",
+   "language": "French",
+   "ends": [
+    ".fr",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "vin",
+    "bouteille",
+    "nappe",
+    "cuisine"
+   ],
+   "forms": {
+    "pont": "bridge",
+    "bridge": "bridge",
+    "dore": "golden",
+    "golden": "golden"
+   },
+   "spelling": {
+    "vin": "vin",
+    "bouteille": "bouteille",
+    "nappe": "nappe",
+    "cuisine": "cuisine",
+    "pont": "pont",
+    "bridge": "bridge",
+    "dore": "doré",
+    "golden": "golden"
+   },
+   "guessed": [],
+   "names": [
+    "pontvin.fr",
+    "dorenappe.fr",
+    "bouteillepont.fr",
+    "cuisinedore.com",
+    "goldenvin.fr",
+    "nappepont.fr",
+    "bridgebouteille.fr",
+    "vingolden.fr",
+    "vinpont.fr",
+    "pontnappe.fr",
+    "cuisinepont.fr",
+    "dorevin.fr",
+    "pontbouteille.com",
+    "pontcuisine.com",
+    "dorebouteille.shop",
+    "bouteilledore.com"
+   ]
+  },
+  {
+   "city": "Bristol",
+   "country": "United Kingdom",
+   "language": "English",
+   "ends": [
+    ".co.uk",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "coffee",
+    "creamer",
+    "sugar",
+    "napkin"
+   ],
+   "forms": {
+    "golden": "golden"
+   },
+   "spelling": {
+    "coffee": "coffee",
+    "creamer": "creamer",
+    "sugar": "sugar",
+    "napkin": "napkin",
+    "golden": "golden"
+   },
+   "guessed": [],
+   "names": [
+    "coffeegolden.co.uk",
+    "goldencreamer.co.uk",
+    "sugargolden.co.uk",
+    "napkingolden.co.uk",
+    "creamergolden.co.uk",
+    "goldensugar.co.uk",
+    "goldennapkin.co.uk",
+    "goldencoffee.com",
+    "napkinoble.co.uk"
+   ]
+  },
+  {
+   "city": "Munich",
+   "country": "Germany",
+   "language": "German",
+   "ends": [
+    ".de",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "porzellan",
+    "keramik",
+    "werkzeug",
+    "glas"
+   ],
+   "forms": {},
+   "spelling": {
+    "porzellan": "porzellan",
+    "keramik": "keramik",
+    "werkzeug": "werkzeug",
+    "glas": "glas"
+   },
+   "guessed": [],
+   "names": [
+    "werkzeug.de",
+    "glas.de",
+    "porzellan.de",
+    "keramikmuenchen.de",
+    "seideglas.de",
+    "prachtwerkzeug.de",
+    "samtporzellan.de",
+    "kronewerkzeug.de",
+    "glasmuenchen.de",
+    "porzellanmuenchen.de",
+    "keramikhopp.com",
+    "werkzeugmuenchen.de",
+    "porzellanhandwerk.de",
+    "glasware.com"
+   ]
+  },
+  {
+   "city": "Curitiba",
+   "country": "Brazil",
+   "language": "Portuguese",
+   "ends": [
+    ".com.br",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "vinho",
+    "barra",
+    "doces",
+    "mesa"
+   ],
+   "forms": {
+    "norte": "north",
+    "north": "north",
+    "casa": "home",
+    "home": "home"
+   },
+   "spelling": {
+    "vinho": "vinho",
+    "barra": "barra",
+    "doces": "doces",
+    "mesa": "mesa",
+    "norte": "norte",
+    "north": "north",
+    "casa": "casa",
+    "home": "home"
+   },
+   "guessed": [],
+   "names": [
+    "vinhonorte.com.br",
+    "casabarra.com.br",
+    "nortemesa.com.br",
+    "docescasa.com.br",
+    "homemesa.com",
+    "barranorte.com.br",
+    "mesacasa.com.br",
+    "northvinho.com.br",
+    "nortebarra.com.br",
+    "mesanorte.com.br",
+    "casavinho.com.br",
+    "barracasa.com.br",
+    "casadoces.com.br",
+    "casamesa.com.br",
+    "nortevinho.com",
+    "nortedocesaria.com",
+    "docesnorte.com",
+    "vinhocasa.com"
+   ]
+  },
+  {
+   "city": "Chicago",
+   "country": "United States",
+   "language": "English",
+   "ends": [
+    ".com",
+    ".co"
+   ],
+   "refused": "",
+   "words": [
+    "bookshop",
+    "shelves",
+    "magazines",
+    "bookshelves"
+   ],
+   "forms": {
+    "honey": "honey",
+    "corner": "corner"
+   },
+   "spelling": {
+    "bookshop": "bookshop",
+    "shelves": "shelves",
+    "magazines": "magazines",
+    "bookshelves": "bookshelves",
+    "honey": "honey",
+    "corner": "corner"
+   },
+   "guessed": [],
+   "names": [
+    "honeybookshop.com",
+    "cornershelves.com",
+    "magazineshoney.com",
+    "bookshopcorner.com",
+    "shelveshoney.com",
+    "bookshophoney.com",
+    "honeyshelves.com",
+    "honeymagazines.com",
+    "cornerbookshop.com",
+    "shelvescorner.com",
+    "bookshelveshoney.com",
+    "cornermagazines.com",
+    "magazinescorner.com"
+   ]
+  },
+  {
+   "city": "Köln",
+   "country": "Germany",
+   "language": "German",
+   "ends": [
+    ".de",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "wein",
+    "flasche",
+    "bier",
+    "kellner"
+   ],
+   "forms": {
+    "schluck": "sip",
+    "sip": "sip",
+    "rot": "red",
+    "red": "red"
+   },
+   "spelling": {
+    "wein": "wein",
+    "flasche": "flasche",
+    "bier": "bier",
+    "kellner": "kellner",
+    "schluck": "schluck",
+    "sip": "sip",
+    "rot": "rot",
+    "red": "red"
+   },
+   "guessed": [],
+   "names": [
+    "schluckwein.de",
+    "rotflasche.de",
+    "bierschluck.de",
+    "rotkellner.de",
+    "sipkellner.de",
+    "flaschered.de",
+    "weinrot.de",
+    "kellnerschluck.de",
+    "schluckbier.de",
+    "schluckkellner.de",
+    "flascherot.de",
+    "rotbier.de",
+    "bierrot.de"
+   ]
+  },
+  {
+   "city": "Brisbane",
+   "country": "Australia",
+   "language": "English",
+   "ends": [
+    ".com.au",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "technology",
+    "innovation",
+    "data",
+    "algorithm"
+   ],
+   "forms": {
+    "heart": "heart",
+    "fresh": "fresh",
+    "fast": "fast"
+   },
+   "spelling": {
+    "technology": "technology",
+    "innovation": "innovation",
+    "data": "data",
+    "algorithm": "algorithm",
+    "heart": "heart",
+    "fresh": "fresh",
+    "fast": "fast"
+   },
+   "guessed": [],
+   "names": [
+    "heartdata.com.au",
+    "freshalgorithm.com.au",
+    "fasttechnology.com.au",
+    "dataheart.com.au",
+    "innovationfresh.com.au",
+    "algorithmfast.com.au",
+    "technologyfresh.com.au",
+    "heartinnovation.com.au",
+    "heartalgorithm.com.au",
+    "algorithmheart.com.au",
+    "freshdata.com.au",
+    "fastalgorithm.com.au",
+    "datafresh.com.au",
+    "algorithmfresh.com.au",
+    "hearttechnology.com.au",
+    "freshtechnology.com.au"
+   ]
+  },
+  {
+   "city": "Munich",
+   "country": "Germany",
+   "language": "German",
+   "ends": [
+    ".de",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "kleidung",
+    "buecher",
+    "books",
+    "buch"
+   ],
+   "forms": {
+    "morgen": "morning",
+    "morning": "morning",
+    "herz": "heart",
+    "heart": "heart",
+    "modern": "modern"
+   },
+   "spelling": {
+    "kleidung": "kleidung",
+    "buecher": "bücher",
+    "books": "books",
+    "buch": "buch",
+    "morgen": "morgen",
+    "morning": "morning",
+    "herz": "herz",
+    "heart": "heart",
+    "modern": "modern"
+   },
+   "guessed": [],
+   "names": [
+    "kleidungmorgen.de",
+    "herzbuecher.de",
+    "modernbooks.de",
+    "buchmorgen.de",
+    "booksherz.de",
+    "morningbuch.de",
+    "heartbuecher.de",
+    "kleidungmodern.de",
+    "morgenbuecher.de",
+    "buechermorgen.de",
+    "morgenbooks.de",
+    "booksmorgen.de",
+    "herzkleidung.de"
+   ]
+  },
+  {
+   "city": "Chennai",
+   "country": "India",
+   "language": "English",
+   "ends": [
+    ".in",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "law",
+    "contracts",
+    "documents",
+    "folders"
+   ],
+   "forms": {
+    "blue": "blue"
+   },
+   "spelling": {
+    "law": "law",
+    "contracts": "contracts",
+    "documents": "documents",
+    "folders": "folders",
+    "blue": "blue"
+   },
+   "guessed": [],
+   "names": [
+    "bluelaw.in",
+    "documentsblue.in",
+    "lawblue.in",
+    "bluecontracts.in",
+    "bluedocuments.in",
+    "bluefolders.in",
+    "contractsblue.com",
+    "foldersblue.com",
+    "lawgreen.com",
+    "contractsun.in",
+    "documentshield.in",
+    "foldershield.in",
+    "contractsake.in",
+    "documentsky.in",
+    "foldersky.com"
+   ]
+  },
+  {
+   "city": "Bengaluru",
+   "country": "India",
+   "language": "English",
+   "ends": [
+    ".in",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "law",
+    "desk",
+    "briefcase",
+    "documents"
+   ],
+   "forms": {},
+   "spelling": {
+    "law": "law",
+    "desk": "desk",
+    "briefcase": "briefcase",
+    "documents": "documents"
+   },
+   "guessed": [],
+   "names": [
+    "documentsharp.in",
+    "deskfuture.in",
+    "lawpulse.in",
+    "briefcase.in",
+    "futurelaw.in",
+    "pulsebriefcase.in",
+    "nextdesk.in",
+    "labdesk.in",
+    "lawfirst.com",
+    "documentshift.in",
+    "deskprime.in",
+    "lawprime.com",
+    "briefcasebangalore.com",
+    "documentshadow.in",
+    "documentsmile.in",
+    "desknext.com",
+    "deskpulse.com",
+    "briefcasebengaluru.in"
+   ]
+  },
+  {
+   "city": "Mérida",
+   "country": "Mexico",
+   "language": "Spanish",
+   "ends": [
+    ".mx",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "cafe",
+    "computadora",
+    "software",
+    "ordenador"
+   ],
+   "forms": {
+    "veloz": "fast",
+    "fast": "fast"
+   },
+   "spelling": {
+    "cafe": "café",
+    "computadora": "computadora",
+    "software": "software",
+    "ordenador": "ordenador",
+    "veloz": "veloz",
+    "fast": "fast"
+   },
+   "guessed": [],
+   "names": [
+    "velozcafe.mx",
+    "ordenadorveloz.mx",
+    "fastsoftware.mx",
+    "cafeveloz.mx",
+    "softwarefast.mx",
+    "velozsoftware.mx",
+    "velozordenador.mx",
+    "velozcomputadora.mx",
+    "computadoraveloz.mx",
+    "softwareveloz.com",
+    "fastcafe.mx",
+    "fastordenador.mx",
+    "ordenadorfast.mx",
+    "cafefast.mx",
+    "fastcomputadora.mx",
+    "computadorafast.com"
+   ]
+  },
+  {
+   "city": "Melbourne",
+   "country": "Australia",
+   "language": "English",
+   "ends": [
+    ".com.au",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "wine",
+    "cork",
+    "glasses",
+    "bottles"
+   ],
+   "forms": {
+    "bear": "bear",
+    "home": "home"
+   },
+   "spelling": {
+    "wine": "wine",
+    "cork": "cork",
+    "glasses": "glasses",
+    "bottles": "bottles",
+    "bear": "bear",
+    "home": "home"
+   },
+   "guessed": [],
+   "names": [
+    "bearwine.com.au",
+    "corkhome.com.au",
+    "glassesbear.com.au",
+    "homebottles.com.au",
+    "winebear.com.au",
+    "bottleshome.com.au",
+    "bearcork.com.au",
+    "corkbear.com.au",
+    "bearglasses.com.au",
+    "bearbottles.com.au",
+    "homeglasses.com.au",
+    "glasseshome.com.au",
+    "bottlesbear.com",
+    "homewine.com",
+    "winehome.com",
+    "homecork.com"
+   ]
+  },
+  {
+   "city": "Namur",
+   "country": "Belgium",
+   "language": "French",
+   "ends": [
+    ".be",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "cycle",
+    "maintenance",
+    "roue",
+    "cable"
+   ],
+   "forms": {},
+   "spelling": {
+    "cycle": "cycle",
+    "maintenance": "maintenance",
+    "roue": "roue",
+    "cable": "câble"
+   },
+   "guessed": [],
+   "names": [
+    "cycleessentiel.be",
+    "rouepeigne.be",
+    "maintenancefil.be",
+    "cableessentiel.be",
+    "essentielroue.be",
+    "blanccable.be",
+    "cyclevite.be",
+    "maintenancepur.be",
+    "traitcable.com",
+    "rouebleu.be",
+    "cablegaston.be",
+    "cyclecoucou.be",
+    "rouejeanne.be",
+    "maintenancenord.be",
+    "cablebougie.be",
+    "roueessentiel.be"
+   ]
+  },
+  {
+   "city": "Zürich",
+   "country": "Switzerland",
+   "language": "German",
+   "ends": [
+    ".ch",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "recht",
+    "computer",
+    "table",
+    "tisch"
+   ],
+   "forms": {
+    "schnell": "fast",
+    "fast": "fast",
+    "herz": "heart",
+    "heart": "heart"
+   },
+   "spelling": {
+    "recht": "recht",
+    "computer": "computer",
+    "table": "table",
+    "tisch": "tisch",
+    "schnell": "schnell",
+    "fast": "fast",
+    "herz": "herz",
+    "heart": "heart"
+   },
+   "guessed": [],
+   "names": [
+    "schnellrecht.ch",
+    "herzcomputer.ch",
+    "tableschnell.ch",
+    "tischherz.ch",
+    "fastrecht.ch",
+    "hearttisch.ch",
+    "computerherz.ch",
+    "rechtschnell.ch",
+    "herzrecht.ch",
+    "rechtherz.ch",
+    "herztablet.ch",
+    "tableherz.ch",
+    "schnellcomputer.ch",
+    "computerschnell.ch",
+    "tischschnell.com",
+    "herztisch.com",
+    "schnelltischler.com",
+    "rechtfast.ch"
+   ]
+  },
+  {
+   "city": "Barcelona",
+   "country": "Spain",
+   "language": "Spanish",
+   "ends": [
+    ".es",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "bicicleta",
+    "reparacion",
+    "rueda",
+    "repuesto"
+   ],
+   "forms": {
+    "rojo": "red",
+    "red": "red",
+    "luna": "moon",
+    "moon": "moon"
+   },
+   "spelling": {
+    "bicicleta": "bicicleta",
+    "reparacion": "reparación",
+    "rueda": "rueda",
+    "repuesto": "repuesto",
+    "rojo": "rojo",
+    "red": "red",
+    "luna": "luna",
+    "moon": "moon"
+   },
+   "guessed": [],
+   "names": [
+    "rojobicicleta.es",
+    "lunareparacion.es",
+    "ruedarojo.es",
+    "repuestoluna.es",
+    "redrepuesto.es",
+    "moonbicicleta.es",
+    "reparacionrojo.es",
+    "bicicletaluna.es",
+    "bicicletarojo.es",
+    "rojoreparacion.es",
+    "rojorueda.es",
+    "repuestorojo.es",
+    "lunabicicleta.es"
+   ]
+  },
+  {
+   "city": "Mumbai",
+   "country": "India",
+   "language": "English",
+   "ends": [
+    ".in",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "law",
+    "documents",
+    "contracts",
+    "files"
+   ],
+   "forms": {
+    "sun": "sun"
+   },
+   "spelling": {
+    "law": "law",
+    "documents": "documents",
+    "contracts": "contracts",
+    "files": "files",
+    "sun": "sun"
+   },
+   "guessed": [],
+   "names": [
+    "sunlaw.in",
+    "sundocuments.in",
+    "suncontracts.in",
+    "sunfiles.in",
+    "lawsun.in",
+    "documentssun.in",
+    "contractssun.in",
+    "documentsun.in",
+    "contractsun.in",
+    "filesun.in",
+    "filessun.com"
+   ]
+  },
+  {
+   "city": "Austin",
+   "country": "United States",
+   "language": "English",
+   "ends": [
+    ".com",
+    ".co"
+   ],
+   "refused": "",
+   "words": [
+    "wine",
+    "cork",
+    "glasses",
+    "bottles"
+   ],
+   "forms": {
+    "sun": "sun"
+   },
+   "spelling": {
+    "wine": "wine",
+    "cork": "cork",
+    "glasses": "glasses",
+    "bottles": "bottles",
+    "sun": "sun"
+   },
+   "guessed": [],
+   "names": [
+    "sunwine.com",
+    "suncork.com",
+    "glassessun.com",
+    "sunbottles.com",
+    "winesun.com",
+    "corksun.com",
+    "bottlessun.com",
+    "bottlesun.com",
+    "winepulse.com",
+    "glassesun.com",
+    "sunglassesilk.co",
+    "winefuture.com"
+   ]
+  },
+  {
+   "city": "Valencia",
+   "country": "Spain",
+   "language": "Spanish",
+   "ends": [
+    ".es",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "wave",
+    "board",
+    "manguera",
+    "piscina"
+   ],
+   "forms": {
+    "manana": "morning",
+    "morning": "morning",
+    "sol": "sun",
+    "sun": "sun",
+    "casa": "home",
+    "home": "home"
+   },
+   "spelling": {
+    "wave": "wave",
+    "board": "board",
+    "manguera": "manguera",
+    "piscina": "piscina",
+    "manana": "mañana",
+    "morning": "morning",
+    "sol": "sol",
+    "sun": "sun",
+    "casa": "casa",
+    "home": "home"
+   },
+   "guessed": [],
+   "names": [
+    "mananawave.es",
+    "solboard.es",
+    "casamanguera.es",
+    "piscinamanana.es",
+    "solwave.es",
+    "mangueracasa.es",
+    "morningpiscina.es",
+    "boardsol.es",
+    "homemanguera.es",
+    "wavesun.es",
+    "mananaboard.es",
+    "boardmanana.es",
+    "mananamanguera.es",
+    "mangueramanana.es",
+    "mananapiscina.es",
+    "wavesol.es",
+    "manguerasol.es",
+    "solpiscina.es"
+   ]
+  },
+  {
+   "city": "Dublin",
+   "country": "Ireland",
+   "language": "English",
+   "ends": [
+    ".ie",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "law",
+    "documents",
+    "contracts",
+    "files"
+   ],
+   "forms": {
+    "home": "home",
+    "modern": "modern"
+   },
+   "spelling": {
+    "law": "law",
+    "documents": "documents",
+    "contracts": "contracts",
+    "files": "files",
+    "home": "home",
+    "modern": "modern"
+   },
+   "guessed": [],
+   "names": [
+    "homelaw.ie",
+    "modernfiles.ie",
+    "documentshome.ie",
+    "lawmodern.ie",
+    "contractshome.ie",
+    "filesmodern.ie",
+    "homedocuments.ie",
+    "homecontracts.ie",
+    "homefiles.ie",
+    "fileshome.ie",
+    "modernlaw.ie",
+    "lawhome.ie",
+    "moderndocuments.ie",
+    "documentsmodern.ie",
+    "contractsmodern.ie",
+    "moderncontracts.com"
+   ]
+  },
+  {
+   "city": "Chicago",
+   "country": "United States",
+   "language": "English",
+   "ends": [
+    ".com",
+    ".co"
+   ],
+   "refused": "",
+   "words": [
+    "surf",
+    "waves",
+    "foam",
+    "wipeout"
+   ],
+   "forms": {
+    "corner": "corner",
+    "night": "night",
+    "bridge": "bridge"
+   },
+   "spelling": {
+    "surf": "surf",
+    "waves": "waves",
+    "foam": "foam",
+    "wipeout": "wipeout",
+    "corner": "corner",
+    "night": "night",
+    "bridge": "bridge"
+   },
+   "guessed": [],
+   "names": [
+    "cornersurf.com",
+    "nightfoam.com",
+    "bridgewaves.com",
+    "wipeoutcorner.com",
+    "surfnight.com",
+    "wavesbridge.com",
+    "foamcorner.com",
+    "bridgewipeout.com",
+    "cornerwaves.com",
+    "cornerfoam.com",
+    "cornerwipeout.com",
+    "surfbridge.com",
+    "bridgefoam.com"
+   ]
+  },
+  {
+   "city": "Dresden",
+   "country": "Germany",
+   "language": "German",
+   "ends": [
+    ".de",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "board",
+    "wave",
+    "schwimmbad",
+    "skizze"
+   ],
+   "forms": {},
+   "spelling": {
+    "board": "board",
+    "wave": "wave",
+    "schwimmbad": "schwimmbad",
+    "skizze": "skizze"
+   },
+   "guessed": [],
+   "names": [
+    "boarddresden.de",
+    "skizzehopp.de",
+    "wavegold.de",
+    "schwimmbadkoerper.de",
+    "prachtboard.de",
+    "kroneskizze.de",
+    "edelwave.de",
+    "samtschwimmbad.com",
+    "skizze.de",
+    "boardpur.de",
+    "wavekoerper.de",
+    "schwimmbadluft.com",
+    "wavehopp.com"
+   ]
+  },
+  {
+   "city": "Hamburg",
+   "country": "Germany",
+   "language": "German",
+   "ends": [
+    ".de",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "wein",
+    "flasche",
+    "bier",
+    "tisch"
+   ],
+   "forms": {
+    "vogel": "bird",
+    "bird": "bird"
+   },
+   "spelling": {
+    "wein": "wein",
+    "flasche": "flasche",
+    "bier": "bier",
+    "tisch": "tisch",
+    "vogel": "vogel",
+    "bird": "bird"
+   },
+   "guessed": [],
+   "names": [
+    "vogelwein.de",
+    "flaschevogel.de",
+    "bierbird.de",
+    "tischvogel.de",
+    "birdflasche.de",
+    "vogelflasche.de",
+    "vogelbier.de",
+    "biervogel.de",
+    "vogeltisch.de",
+    "weinvogel.com",
+    "flaschebird.de",
+    "tischbird.de",
+    "weinbird.de",
+    "birdwein.com",
+    "birdbier.com",
+    "birdtisch.com",
+    "flaschebirne.de",
+    "bierhopp.com"
+   ]
+  },
+  {
+   "city": "Graz",
+   "country": "Austria",
+   "language": "German",
+   "ends": [
+    ".at",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "recht",
+    "table",
+    "pen",
+    "computer"
+   ],
+   "forms": {
+    "gruen": "green",
+    "green": "green",
+    "handwerk": "craft",
+    "craft": "craft"
+   },
+   "spelling": {
+    "recht": "recht",
+    "table": "table",
+    "pen": "pen",
+    "computer": "computer",
+    "gruen": "grün",
+    "green": "green",
+    "handwerk": "handwerk",
+    "craft": "craft"
+   },
+   "guessed": [],
+   "names": [
+    "gruenrecht.at",
+    "rechthandwerk.at",
+    "tablegruen.at",
+    "handwerkcomputer.at",
+    "greenpen.at",
+    "craftpen.at",
+    "computergruen.at",
+    "pencraft.at",
+    "rechtgruen.at",
+    "pengruen.at",
+    "gruencomputer.at",
+    "gruentable.com",
+    "handwerkrecht.com"
+   ]
+  },
+  {
+   "city": "Málaga",
+   "country": "Spain",
+   "language": "Spanish",
+   "ends": [
+    ".es",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "ley",
+    "escritorio",
+    "documento",
+    "libro"
+   ],
+   "forms": {
+    "dorado": "golden",
+    "golden": "golden"
+   },
+   "spelling": {
+    "ley": "ley",
+    "escritorio": "escritorio",
+    "documento": "documento",
+    "libro": "libro",
+    "dorado": "dorado",
+    "golden": "golden"
+   },
+   "guessed": [],
+   "names": [
+    "doradoley.es",
+    "goldenlibro.es",
+    "leydorado.es",
+    "escritoriogolden.es",
+    "documentodorado.es",
+    "librogolden.es",
+    "doradolibro.es",
+    "librodorado.es",
+    "goldenley.es",
+    "leygolden.es",
+    "doradoescritorio.es",
+    "escritoriodorado.es",
+    "doradodocumento.es"
+   ]
+  },
+  {
+   "city": "Köln",
+   "country": "Germany",
+   "language": "German",
+   "ends": [
+    ".de",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "werkzeug",
+    "keramik",
+    "kerze",
+    "pott"
+   ],
+   "forms": {
+    "golden": "golden",
+    "stern": "star",
+    "star": "star",
+    "handwerk": "craft",
+    "craft": "craft"
+   },
+   "spelling": {
+    "werkzeug": "werkzeug",
+    "keramik": "keramik",
+    "kerze": "kerze",
+    "pott": "pott",
+    "golden": "golden",
+    "stern": "stern",
+    "star": "star",
+    "handwerk": "handwerk",
+    "craft": "craft"
+   },
+   "guessed": [],
+   "names": [
+    "keramikgolden.de",
+    "sternwerkzeug.de",
+    "handwerkkerze.de",
+    "pottstern.de",
+    "kerzehandwerk.de",
+    "goldenkeramik.com",
+    "craftwerkzeug.de",
+    "werkzeugstern.de",
+    "starpotters.de",
+    "sternkeramik.de",
+    "keramikstern.de",
+    "sternkerze.de",
+    "kerzestern.de"
+   ]
+  },
+  {
+   "city": "Leeds",
+   "country": "United Kingdom",
+   "language": "English",
+   "ends": [
+    ".co.uk",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "data",
+    "technology",
+    "innovation",
+    "algorithm"
+   ],
+   "forms": {
+    "lemon": "lemon",
+    "moon": "moon"
+   },
+   "spelling": {
+    "data": "data",
+    "technology": "technology",
+    "innovation": "innovation",
+    "algorithm": "algorithm",
+    "lemon": "lemon",
+    "moon": "moon"
+   },
+   "guessed": [],
+   "names": [
+    "lemondata.co.uk",
+    "mooninnovation.co.uk",
+    "algorithmlemon.co.uk",
+    "datamoon.co.uk",
+    "technologylemon.co.uk",
+    "innovationmoon.co.uk",
+    "lemonalgorithm.co.uk",
+    "moondata.co.uk",
+    "moonalgorithm.co.uk",
+    "algorithmmoon.co.uk",
+    "lemontechnology.co.uk",
+    "lemoninnovation.co.uk",
+    "datalemon.com"
+   ]
+  },
+  {
+   "city": "Porto",
+   "country": "Portugal",
+   "language": "Portuguese",
+   "ends": [
+    ".pt",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "computador",
+    "laptop",
+    "tecnologia",
+    "cafe"
+   ],
+   "forms": {},
+   "spelling": {
+    "computador": "computador",
+    "laptop": "laptop",
+    "tecnologia": "tecnologia",
+    "cafe": "café"
+   },
+   "guessed": [],
+   "names": [
+    "computadorouvi.pt",
+    "laptopouro.pt",
+    "cafeporto.pt",
+    "tecnologiaouro.pt",
+    "realtecnologia.pt",
+    "sedatecnologia.pt",
+    "laptopporto.pt",
+    "computadoria.pt",
+    "nobretecnologia.pt",
+    "tecnologiaporto.pt",
+    "computadoristo.pt",
+    "veludolaptop.pt",
+    "computadorporto.pt"
+   ]
+  },
+  {
+   "city": "Chicago",
+   "country": "United States",
+   "language": "English",
+   "ends": [
+    ".com",
+    ".co"
+   ],
+   "refused": "",
+   "words": [
+    "bookshop",
+    "shelves",
+    "titles",
+    "magazines"
+   ],
+   "forms": {
+    "bird": "bird"
+   },
+   "spelling": {
+    "bookshop": "bookshop",
+    "shelves": "shelves",
+    "titles": "titles",
+    "magazines": "magazines",
+    "bird": "bird"
+   },
+   "guessed": [],
+   "names": [
+    "bookshopbird.com",
+    "birdshelves.com",
+    "titlesbird.com",
+    "magazinesbird.com",
+    "birdtitles.com",
+    "birdmagazines.com",
+    "birdbookshop.co",
+    "shelvesbird.co",
+    "shelvespuzzle.com",
+    "titlespark.com",
+    "magazineshift.com",
+    "shelvesing.com",
+    "titleshift.co"
+   ]
+  },
+  {
+   "city": "Recife",
+   "country": "Brazil",
+   "language": "Portuguese",
+   "ends": [
+    ".com.br",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "computador",
+    "cafe",
+    "software",
+    "tecnologia"
+   ],
+   "forms": {
+    "azul": "blue",
+    "blue": "blue"
+   },
+   "spelling": {
+    "computador": "computador",
+    "cafe": "café",
+    "software": "software",
+    "tecnologia": "tecnologia",
+    "azul": "azul",
+    "blue": "blue"
+   },
+   "guessed": [],
+   "names": [
+    "azulcomputador.com.br",
+    "softwareazul.com.br",
+    "bluecafe.com.br",
+    "tecnologiaazul.com.br",
+    "computadorblue.com.br",
+    "computadorazul.com.br",
+    "azultecnologia.com.br",
+    "azulcafe.com",
+    "cafeazul.com",
+    "azulsoftware.com",
+    "bluecomputador.com.br",
+    "tecnologiablue.com.br",
+    "softwareblue.com.br"
+   ]
+  },
+  {
+   "city": "Cork",
+   "country": "Ireland",
+   "language": "English",
+   "ends": [
+    ".ie",
+    ".com"
+   ],
+   "refused": "",
+   "words": [
+    "law",
+    "contracts",
+    "documents",
+    "folders"
+   ],
+   "forms": {
+    "fox": "fox",
+    "sky": "sky"
+   },
+   "spelling": {
+    "law": "law",
+    "contracts": "contracts",
+    "documents": "documents",
+    "folders": "folders",
+    "fox": "fox",
+    "sky": "sky"
+   },
+   "guessed": [],
+   "names": [
+    "lawfox.ie",
+    "skycontracts.ie",
+    "foxdocuments.ie",
+    "folderssky.ie",
+    "contractsfox.ie",
+    "lawsky.ie",
+    "skydocuments.ie",
+    "foldersfox.ie",
+    "contractssky.ie",
+    "foldersky.ie",
+    "contractsky.ie",
+    "documentsky.ie",
+    "foxlaw.com"
+   ]
+  },
+  {
+   "city": "Boston",
+   "country": "United States",
+   "language": "English",
+   "ends": [
+    ".com",
+    ".co"
+   ],
+   "refused": "",
+   "words": [
+    "pottery",
+    "clay",
+    "wheel",
+    "glaze"
+   ],
+   "forms": {
+    "magic": "magic",
+    "modern": "modern"
+   },
+   "spelling": {
+    "pottery": "pottery",
+    "clay": "clay",
+    "wheel": "wheel",
+    "glaze": "glaze",
+    "magic": "magic",
+    "modern": "modern"
+   },
+   "guessed": [],
+   "names": [
+    "potterymagic.com",
+    "modernclay.com",
+    "magicwheel.com",
+    "glazemodern.com",
+    "claymagic.com",
+    "wheelmodern.com",
+    "magicclay.com",
+    "magicglaze.com",
+    "glazemagic.com",
+    "potterymodern.com",
+    "claymodern.com",
+    "modernwheel.com",
+    "modernglaze.com",
+    "magicpottery.co",
+    "wheelmagic.co",
+    "modernpottery.co"
+   ]
+  }
+ ]
+}
