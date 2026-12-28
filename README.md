@@ -123,3 +123,9 @@ python -m src.v2.evaluate_live --unlisted
 - `adapters/`: the fine-tuned Qwen adapters
 - `space/` and `docs/`: the live demo app and its website
 - `archive/`: a first dataset attempt, kept for reference
+
+## Credits
+
+- City data: [GeoNames](https://www.geonames.org/) (CC BY 4.0), through geonamescache
+- Word frequencies: [wordfreq](https://github.com/rspeer/wordfreq) (code Apache 2.0, data CC BY-SA 4.0)
+- Base models: Qwen2.5 0.5B and 1.5B Instruct, Mistral-7B-Instruct-v0.1 (Apache 2.0)

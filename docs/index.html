@@ -101,6 +101,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:20px}
 footer :focus-visible{outline-color:var(--yellow)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #swap{margin-bottom:60px}
+.credits{flex-basis:100%;margin:14px 0 0;font-size:15px}
 .swaps{display:grid;gap:26px;margin-top:24px}
 .swaps h3{margin:0 0 10px;font-size:19px;font-weight:500}
 .swaps div{display:flex;flex-wrap:wrap;gap:10px}
@@ -172,7 +173,7 @@ I'm opening a <label><span class="vh">Business</span><input id="biz" maxlength="
 </section>
 </div></div>
 </main>
-<footer><div class="wrap"><span>Made by Priyanka Sirikonda, AI engineer in Paris</span><nav><a href="https://priyankasirikonda.github.io/Portfolio/">Portfolio</a><a href="https://github.com/PriyankaSIRIKONDA/domain-llm">GitHub</a><a href="https://www.linkedin.com/in/sirikonda-priyanka-0208b7a8">LinkedIn</a></nav></div></footer>
+<footer><div class="wrap"><span>Made by Priyanka Sirikonda, AI engineer in Paris</span><nav><a href="https://priyankasirikonda.github.io/Portfolio/">Portfolio</a><a href="https://github.com/PriyankaSIRIKONDA/domain-llm">GitHub</a><a href="https://www.linkedin.com/in/sirikonda-priyanka-0208b7a8">LinkedIn</a></nav><p class="credits">City data from <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0). Dictionary check with <a href="https://github.com/rspeer/wordfreq">wordfreq</a> (CC BY-SA 4.0). Built on Qwen2.5 (Apache 2.0).</p></div></footer>
 <script type="module">
 const $=id=>document.getElementById(id), SPACE="priyankasirikonda/domain-name-generator";
 const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
